@@ -4129,26 +4129,13 @@
   },
   {
    "mention": {
-    "text": "20",
-    "value": 20.0,
-    "kind": "number",
-    "decimals": 0,
-    "start": 2052,
-    "claim_id": null,
-    "group": null,
-    "group_ids": []
-   },
-   "status": "unlinked"
-  },
-  {
-   "mention": {
     "text": "17.5%",
     "value": 17.5,
     "kind": "percent",
     "decimals": 1,
     "start": 2145,
     "claim_id": "kc8",
-    "group": 97,
+    "group": 96,
     "group_ids": [
      "kc8"
     ]
@@ -4163,7 +4150,7 @@
     "decimals": 0,
     "start": 2172,
     "claim_id": "kc9",
-    "group": 99,
+    "group": 98,
     "group_ids": [
      "kc9"
     ]
@@ -4178,7 +4165,7 @@
     "decimals": 2,
     "start": 2261,
     "claim_id": "kc14",
-    "group": 102,
+    "group": 101,
     "group_ids": [
      "kc14"
     ]
@@ -4193,7 +4180,7 @@
     "decimals": 0,
     "start": 2285,
     "claim_id": "kc15",
-    "group": 104,
+    "group": 103,
     "group_ids": [
      "kc15"
     ]
@@ -4208,7 +4195,7 @@
     "decimals": 0,
     "start": 2310,
     "claim_id": "kc16",
-    "group": 106,
+    "group": 105,
     "group_ids": [
      "kc16"
     ]
@@ -4223,7 +4210,7 @@
     "decimals": 1,
     "start": 2349,
     "claim_id": "kc19",
-    "group": 109,
+    "group": 108,
     "group_ids": [
      "kc19"
     ]
@@ -4238,7 +4225,7 @@
     "decimals": 0,
     "start": 2365,
     "claim_id": "kc20",
-    "group": 111,
+    "group": 110,
     "group_ids": [
      "kc20"
     ]
@@ -4253,7 +4240,7 @@
     "decimals": 1,
     "start": 2512,
     "claim_id": "ic2",
-    "group": 114,
+    "group": 113,
     "group_ids": [
      "ic2"
     ]
@@ -4268,7 +4255,7 @@
     "decimals": 0,
     "start": 2538,
     "claim_id": "ic3",
-    "group": 116,
+    "group": 115,
     "group_ids": [
      "ic3"
     ]
@@ -4283,7 +4270,7 @@
     "decimals": 1,
     "start": 2613,
     "claim_id": "ic5",
-    "group": 119,
+    "group": 118,
     "group_ids": [
      "ic5"
     ]
@@ -4298,7 +4285,7 @@
     "decimals": 0,
     "start": 2638,
     "claim_id": "ic6",
-    "group": 121,
+    "group": 120,
     "group_ids": [
      "ic6"
     ]
@@ -4313,7 +4300,7 @@
     "decimals": 1,
     "start": 2801,
     "claim_id": "ic10",
-    "group": 126,
+    "group": 125,
     "group_ids": [
      "ic10"
     ]
@@ -4328,7 +4315,7 @@
     "decimals": 0,
     "start": 2829,
     "claim_id": "ic11",
-    "group": 128,
+    "group": 127,
     "group_ids": [
      "ic11"
     ]
@@ -4343,7 +4330,7 @@
     "decimals": 1,
     "start": 2895,
     "claim_id": "ic13",
-    "group": 131,
+    "group": 130,
     "group_ids": [
      "ic13"
     ]
@@ -4358,7 +4345,7 @@
     "decimals": 1,
     "start": 3184,
     "claim_id": "mc1",
-    "group": 135,
+    "group": 134,
     "group_ids": [
      "mc1"
     ]
@@ -4373,7 +4360,7 @@
     "decimals": 0,
     "start": 3216,
     "claim_id": "mc2",
-    "group": 137,
+    "group": 136,
     "group_ids": [
      "mc2"
     ]
@@ -4388,7 +4375,7 @@
     "decimals": 1,
     "start": 3265,
     "claim_id": "mc3",
-    "group": 139,
+    "group": 138,
     "group_ids": [
      "mc3"
     ]
@@ -4403,7 +4390,7 @@
     "decimals": 0,
     "start": 3295,
     "claim_id": "mc4",
-    "group": 141,
+    "group": 140,
     "group_ids": [
      "mc4"
     ]
@@ -4418,7 +4405,7 @@
     "decimals": 1,
     "start": 3440,
     "claim_id": "mc6",
-    "group": 145,
+    "group": 144,
     "group_ids": [
      "mc6"
     ]
@@ -4433,7 +4420,7 @@
     "decimals": 1,
     "start": 3497,
     "claim_id": "mc7",
-    "group": 147,
+    "group": 146,
     "group_ids": [
      "mc7"
     ]
@@ -4448,7 +4435,7 @@
     "decimals": 0,
     "start": 3517,
     "claim_id": "mc8",
-    "group": 149,
+    "group": 148,
     "group_ids": [
      "mc8"
     ]
@@ -4463,7 +4450,7 @@
     "decimals": 1,
     "start": 3549,
     "claim_id": "mc9",
-    "group": 151,
+    "group": 150,
     "group_ids": [
      "mc9"
     ]
@@ -4478,7 +4465,7 @@
     "decimals": 0,
     "start": 3566,
     "claim_id": "mc10",
-    "group": 153,
+    "group": 152,
     "group_ids": [
      "mc10"
     ]
@@ -4493,7 +4480,7 @@
     "decimals": 2,
     "start": 3671,
     "claim_id": "mc11",
-    "group": 156,
+    "group": 155,
     "group_ids": [
      "mc11"
     ]
@@ -4508,7 +4495,7 @@
     "decimals": 2,
     "start": 3735,
     "claim_id": "mc12",
-    "group": 158,
+    "group": 157,
     "group_ids": [
      "mc12"
     ]
@@ -4523,7 +4510,7 @@
     "decimals": 0,
     "start": 3752,
     "claim_id": "mc13",
-    "group": 160,
+    "group": 159,
     "group_ids": [
      "mc13"
     ]
@@ -4538,7 +4525,7 @@
     "decimals": 1,
     "start": 3834,
     "claim_id": "mc14",
-    "group": 163,
+    "group": 162,
     "group_ids": [
      "mc14"
     ]
@@ -4553,7 +4540,7 @@
     "decimals": 0,
     "start": 3862,
     "claim_id": "mc15",
-    "group": 165,
+    "group": 164,
     "group_ids": [
      "mc15"
     ]
