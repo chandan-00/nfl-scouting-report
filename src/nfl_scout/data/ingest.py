@@ -25,8 +25,24 @@ SEASONAL_TABLES: dict[str, Callable[[list[int]], pl.DataFrame]] = {
     "rosters_weekly": lambda s: nfl.load_rosters_weekly(seasons=s),
     "injuries": lambda s: nfl.load_injuries(seasons=s),
     "snap_counts": lambda s: nfl.load_snap_counts(seasons=s),
-    "ftn_charting": lambda s: nfl.load_ftn_charting(seasons=s),
+    "ftn_charting": lambda s: concat_seasons([nfl.load_ftn_charting(seasons=[y]) for y in s]),
 }
+
+
+def concat_seasons(frames: list[pl.DataFrame]) -> pl.DataFrame:
+    """Combine one frame per season. nflverse labels the same UTC timestamps "UTC" in one season's
+    file and "Etc/UTC" in another, which polars refuses to combine, so all become "UTC"."""
+    unified = [
+        df.with_columns(
+            pl.col(c).dt.convert_time_zone("UTC")
+            for c, t in df.schema.items()
+            if isinstance(t, pl.Datetime) and t.time_zone is not None
+        )
+        for df in frames
+    ]
+    return pl.concat(unified, how="diagonal_relaxed")
+
+
 STATIC_TABLES: dict[str, Callable[[], pl.DataFrame]] = {
     "teams": nfl.load_teams,
 }
