@@ -1,0 +1,8142 @@
+{
+ "config": "full_st",
+ "repeat": 1,
+ "created_at": "2026-12-06T17:18:02+00:00",
+ "models": {
+  "planner": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "offense_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "defense_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "injury_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "matchup_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  },
+  "fact_checker": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "editor": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  },
+  "single_agent": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  }
+ },
+ "max_revision_loops": 2,
+ "request": {
+  "team": "ARI",
+  "opponent": "PHI",
+  "season": 2026,
+  "week": 13,
+  "home": "ARI",
+  "through_week": 12
+ },
+ "plan": {
+  "offense_focus": [
+   "Does PHI lean on the run or the pass on early downs, and how does that split change on 3rd and long?",
+   "Where does PHI's pass rate over expected spike, and does that match its play action or screen usage?",
+   "Which PHI targets take the largest target share, and how deep does their average target sit against ARI's coverage shells?",
+   "Does PHI generate explosive plays more through the run or the pass, and from which run directions?",
+   "How efficient is PHI in the red zone and on third down (EPA and success rate), and does ARI's pressure proxy (sacks plus QB hits) disrupt those drives?"
+  ],
+  "defense_focus": [
+   "How does PHI's defense perform in EPA and success rate against the run versus the pass, and where does it give up explosive plays?",
+   "Does PHI's pass rush generate sacks and QB hits at a rate that could hold ARI's passing game, and who are its key pass rushers?",
+   "How often does PHI blitz, and does ARI's offense exploit high blitz rates with play action, screens, or RPOs?",
+   "Does PHI's box count stay light against ARI's rushing run directions, and where does ARI's run game gain the most yards?",
+   "How does PHI's defense rank in third down and red zone defense, and does ARI's depth of target stretch those units?"
+  ],
+  "injury_focus": [
+   "Which PHI starters on the offensive line, at receiver, or at pass rusher are on the latest injury report, and what are their snap shares?",
+   "Which ARI starters on the offensive line, at receiver, or in the secondary are limited or out, and how would their absence change ARI's target and rush shares?",
+   "Are any PHI players with high target or rush shares limited, and would their backups absorb those shares without changing PHI's run or pass tendencies?",
+   "Are any ARI defensive pass rushers or defensive backs limited, and how much pressure proxy and explosive-play risk does that add against PHI?"
+  ]
+ },
+ "draft": {
+  "defense_analyst": {
+   "role": "defense_analyst",
+   "prose": "PHI's defense is leakier through the air than on the ground. Opponents average 0.12 EPA per pass play [dc1] over 419 dropbacks [dc2] with a 44.4% success rate [dc3], while run plays allowed sit at 0.00 EPA [dc4] on 304 carries [dc5] with a 42.1% success rate [dc6]. Explosive rates are close, 9.1% on passes [dc7] and 8.6% on runs [dc8], so ARI's shot plays can come either way and the run game should not be abandoned. The pass rush is steady rather than dominant. PHI sacks 5.7% of dropbacks [dc9] and its pressure proxy (sacks plus QB hits) is 12.6% [dc10]. It sends five or more rushers on 23.9% of dropbacks [dc11] and averages 4.2 rushers per dropback [dc12]. ARI's passing offense is at -0.08 EPA per play [dc13] over 475 plays [dc14], so protection schemes must handle both the four-man rush and the frequent five-plus looks. PHI keeps 6.4 defenders in the box on runs [dc15] over 304 run plays [dc16], while ARI's rushing EPA is -0.04 per play [dc17] on 276 carries [dc18], so the run game needs numbers-advantage looks rather than base runs into light boxes. PHI allows conversions on 40.2% of third downs [dc19] over 164 plays [dc20], ranking 17th in the league [dc21]. In the red zone it allows touchdowns on 61.5% of drives [dc22], but that is a small sample of 39 drives [dc23] and ranks 21st [dc24]. ARI's average depth of target ranks 26th among the 32 teams [dc25], so the offense is not built to stretch PHI's defense deep and should aim to keep drives in manageable, short-to-intermediate windows.",
+   "claims": [
+    {
+     "claim_id": "dc1",
+     "text": "PHI defense EPA per pass play allowed",
+     "stated_value": 0.12,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc2",
+     "text": "PHI defense pass plays sample size for EPA allowed",
+     "stated_value": 419.0,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc3",
+     "text": "PHI defense pass success rate allowed (share of pass plays with EPA > 0)",
+     "stated_value": 44.4,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc4",
+     "text": "PHI defense EPA per run play allowed",
+     "stated_value": 0.0,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc5",
+     "text": "PHI defense run plays sample size for EPA allowed",
+     "stated_value": 304.0,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc6",
+     "text": "PHI defense run success rate allowed (share of run plays with EPA > 0)",
+     "stated_value": 42.1,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc7",
+     "text": "PHI defense explosive pass plays allowed (20+ yards)",
+     "stated_value": 9.1,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc8",
+     "text": "PHI defense explosive run plays allowed (10+ yards)",
+     "stated_value": 8.6,
+     "tool_call_id": "d6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc9",
+     "text": "PHI defense sack rate (sacks made per dropback)",
+     "stated_value": 5.7,
+     "tool_call_id": "d7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc10",
+     "text": "PHI defense pressure proxy rate (dropbacks with a sack or QB hit)",
+     "stated_value": 12.6,
+     "tool_call_id": "d8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc11",
+     "text": "PHI defense blitz rate (share of dropbacks with 5+ pass rushers)",
+     "stated_value": 23.9,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc12",
+     "text": "PHI average pass rushers per dropback",
+     "stated_value": 4.2,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc13",
+     "text": "ARI offense EPA per pass play",
+     "stated_value": -0.08,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc14",
+     "text": "ARI offense pass plays sample size for EPA",
+     "stated_value": 475.0,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc15",
+     "text": "PHI defense average defenders in the box on run plays",
+     "stated_value": 6.4,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc16",
+     "text": "PHI defense run plays sample size for box count",
+     "stated_value": 304.0,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc17",
+     "text": "ARI offense EPA per run play",
+     "stated_value": -0.04,
+     "tool_call_id": "d14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc18",
+     "text": "ARI offense run plays sample size for EPA",
+     "stated_value": 276.0,
+     "tool_call_id": "d14",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc19",
+     "text": "PHI defense third-down conversion rate allowed",
+     "stated_value": 40.2,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc20",
+     "text": "PHI defense third-down plays sample size",
+     "stated_value": 164.0,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc21",
+     "text": "PHI defense third-down conversion allowed rank (1 = lowest)",
+     "stated_value": 17.0,
+     "tool_call_id": "d20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc22",
+     "text": "PHI defense red zone drives ending in a touchdown allowed",
+     "stated_value": 61.5,
+     "tool_call_id": "d13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc23",
+     "text": "PHI defense red zone drives sample size",
+     "stated_value": 39.0,
+     "tool_call_id": "d13",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc24",
+     "text": "PHI defense red zone TD allowed rank (1 = lowest)",
+     "stated_value": 21.0,
+     "tool_call_id": "d21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc25",
+     "text": "ARI average depth of target league rank (1 = highest depth)",
+     "stated_value": 26.0,
+     "tool_call_id": "d22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "injury_analyst": {
+   "role": "injury_analyst",
+   "prose": "PHI's week 12 report lists LB Arnold Ebiketie as Out with an oblique [ic1]. He played 46.4% of snaps per game [ic2] over 10 games [ic3], so his absence shifts edge pass-rush snaps to backups and is the main availability loss. CB Jonathan Jones is also Out with an ankle [ic4], but he is a rotational corner at 15.4% of snaps [ic5] over 8 games [ic6]. No PHI player with a high target or rush share is listed. ARI's week 12 report lists QB Carson Beck Out with a back injury [ic7] and G Jon Gaines II Out with an ankle [ic8]. Gaines was on the field for 59.7% of snaps [ic9] over 6 games [ic10], but that data ends at week 6, so treat his role as uncertain. DT Zachary Carter is Out with a knee [ic11]. LB Cody Simon [ic12], TE Hunter Long [ic13] and LB Karson Sharar [ic14] are Questionable. No ARI defensive back or pass rusher is listed.",
+   "claims": [
+    {
+     "claim_id": "ic1",
+     "text": "PHI LB Arnold Ebiketie injury status on the week 12 report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic2",
+     "text": "PHI LB Arnold Ebiketie mean snap share per game, weeks 1-12",
+     "stated_value": 46.4,
+     "tool_call_id": "i3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic3",
+     "text": "Games in Ebiketie snap share sample",
+     "stated_value": 10.0,
+     "tool_call_id": "i3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic4",
+     "text": "PHI CB Jonathan Jones injury status on the week 12 report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic5",
+     "text": "PHI CB Jonathan Jones mean snap share per game, weeks 1-12",
+     "stated_value": 15.4,
+     "tool_call_id": "i4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic6",
+     "text": "Games in Jones snap share sample",
+     "stated_value": 8.0,
+     "tool_call_id": "i4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic7",
+     "text": "ARI QB Carson Beck injury status on the week 12 report",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic8",
+     "text": "ARI G Jon Gaines II injury status on the week 12 report",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic9",
+     "text": "ARI G Jon Gaines II mean snap share per game, weeks 1-6",
+     "stated_value": 59.7,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic10",
+     "text": "Games in Gaines snap share sample",
+     "stated_value": 6.0,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic11",
+     "text": "ARI DT Zachary Carter injury status on the week 12 report",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic12",
+     "text": "ARI LB Cody Simon injury status on the week 12 report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic13",
+     "text": "ARI TE Hunter Long injury status on the week 12 report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic14",
+     "text": "ARI LB Karson Sharar injury status on the week 12 report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "offense_analyst": {
+   "role": "offense_analyst",
+   "prose": "PHI is a pass-first team on early downs, dropping back on 57.3% of first and second-down plays [oc1] over 475 plays [oc2]. On 3rd-and-long it is nearly all pass, at 96.2% dropbacks [oc3] over 78 plays [oc4], so ARI should expect obvious passing downs and can pin its rush on those snaps. Overall PHI runs -2.5 points versus expected pass rate [oc5] over 644 plays [oc6], so there is no broad over-passing signal. Play action is its main deception tool at 17.7% of dropbacks [oc7] over 417 dropbacks [oc8]; screens are rare at 4.3% [oc9], so ARI's run fits should carry through to play-action keys rather than screen traps. Target share is concentrated: D.Smith 19.9% [oc10] and M.Lemon 18.8% [oc11] over 336 team targets [oc12], then D.Goedert 13.1% [oc13] and D.Cooper 11.6% [oc14]. The average target sits at 8.3 air yards [oc15] over 354 attempts [oc16], so this is a short-to-intermediate passing game that wants to win after the catch. PHI's explosives come more from the pass, 6.5% of pass plays [oc17], than the run, 4.8% over 227 runs [oc18]. Its designed runs split almost evenly left (38.2%) [oc19] and right (37.8%) [oc20], with middle at 24.0% [oc21]. PHI is efficient in the red zone with TDs on 70.8% of drives [oc22], but that is a small sample of 24 drives [oc23]. Third-down conversion is 35.3% [oc24] over 150 plays [oc25]. ARI's pressure proxy (sacks plus QB hits) is 13.7% [oc26] over 393 dropbacks [oc27]; that is the lever to use on third down, since PHI's passing EPA is -0.07 [oc28] over 417 plays [oc29] and its running EPA is -0.12 [oc30].",
+   "claims": [
+    {
+     "claim_id": "oc1",
+     "text": "PHI offense dropback rate on early downs (1st and 2nd)",
+     "stated_value": 57.3,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc2",
+     "text": "PHI early-down plays in the pass-rate sample",
+     "stated_value": 475.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc3",
+     "text": "PHI offense dropback rate on 3rd and long (8+ yards)",
+     "stated_value": 96.2,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc4",
+     "text": "PHI plays in the 3rd and long sample",
+     "stated_value": 78.0,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc5",
+     "text": "PHI offense pass rate over expected, all downs (percentage points)",
+     "stated_value": -2.5,
+     "tool_call_id": "o3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc6",
+     "text": "PHI plays in the pass rate over expected sample",
+     "stated_value": 644.0,
+     "tool_call_id": "o3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc7",
+     "text": "PHI offense play action rate per dropback",
+     "stated_value": 17.7,
+     "tool_call_id": "o4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc8",
+     "text": "PHI dropbacks in the play action and screen sample",
+     "stated_value": 417.0,
+     "tool_call_id": "o4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc9",
+     "text": "PHI offense screen rate per dropback",
+     "stated_value": 4.3,
+     "tool_call_id": "o5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc10",
+     "text": "D.Smith share of PHI targets",
+     "stated_value": 19.9,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc11",
+     "text": "D.Lemon... M.Lemon share of PHI targets",
+     "stated_value": 18.8,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc12",
+     "text": "PHI team targets in the target share sample",
+     "stated_value": 336.0,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc13",
+     "text": "D.Goedert share of PHI targets",
+     "stated_value": 13.1,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc14",
+     "text": "D.Cooper share of PHI targets",
+     "stated_value": 11.6,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc15",
+     "text": "PHI offense average depth of target (air yards per attempt)",
+     "stated_value": 8.3,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc16",
+     "text": "PHI pass attempts in the average depth of target sample",
+     "stated_value": 354.0,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc17",
+     "text": "PHI offense explosive pass play rate (20+ yards)",
+     "stated_value": 6.5,
+     "tool_call_id": "o9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc18",
+     "text": "PHI offense explosive run play rate (10+ yards)",
+     "stated_value": 4.8,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc19",
+     "text": "PHI designed runs to the left",
+     "stated_value": 38.2,
+     "tool_call_id": "o10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc20",
+     "text": "PHI designed runs to the right",
+     "stated_value": 37.8,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc21",
+     "text": "PHI designed runs to the middle",
+     "stated_value": 24.0,
+     "tool_call_id": "o11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc22",
+     "text": "PHI offense red zone drive TD rate",
+     "stated_value": 70.8,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc23",
+     "text": "PHI red zone drives in the sample",
+     "stated_value": 24.0,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc24",
+     "text": "PHI offense third-down conversion rate",
+     "stated_value": 35.3,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc25",
+     "text": "PHI third-down plays in the conversion sample",
+     "stated_value": 150.0,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc26",
+     "text": "ARI defense pressure proxy (sacks plus QB hits per dropback)",
+     "stated_value": 13.7,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc27",
+     "text": "ARI defense dropbacks in the pressure proxy sample",
+     "stated_value": 393.0,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc28",
+     "text": "PHI offense EPA per pass play",
+     "stated_value": -0.07,
+     "tool_call_id": "o15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc29",
+     "text": "PHI pass plays in the EPA sample",
+     "stated_value": 417.0,
+     "tool_call_id": "o15",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc30",
+     "text": "PHI offense EPA per run play",
+     "stated_value": -0.12,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "special_teams_analyst": {
+   "role": "special_teams_analyst",
+   "prose": "PHI has used one kicker, J.Elliott, all season, so there is no kicker change to prepare for. He has made 92.9% [kc1] of 14 field goal tries [kc2] and 100.0% [kc3] of 5 from 50-plus [kc4], so a long attempt is a real option late, though that sample is small. Net punting is only 42.8 yards [kc5] on 56 punts [kc6], with 42.9% [kc7] landing inside the 20, so ARI should expect longer fields after PHI punts. Touchbacks come on 22.9% [kc8] of 48 kickoffs [kc9], and kick returns allowed average 25.0 yards [kc10] on 34 returns [kc11], so ARI should not assume a kickoff return is dead. PHI's special-teams EPA is 0.03 [kc12] on 303 plays [kc13] against ARI's -0.05 [kc14] on 323 plays [kc15], an edge for PHI in the kicking game.",
+   "claims": [
+    {
+     "claim_id": "kc1",
+     "text": "PHI field goal make rate, all distances, all kickers",
+     "stated_value": 92.9,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc2",
+     "text": "PHI field goal attempts, all distances",
+     "stated_value": 14.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc3",
+     "text": "PHI field goal make rate on 50-plus yard attempts",
+     "stated_value": 100.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc4",
+     "text": "PHI 50-plus yard field goal attempts",
+     "stated_value": 5.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc5",
+     "text": "PHI punting net average, yards",
+     "stated_value": 42.8,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc6",
+     "text": "PHI punts counted for net average and inside-20 rate",
+     "stated_value": 56.0,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc7",
+     "text": "PHI punts inside the 20 as a share of punts",
+     "stated_value": 42.9,
+     "tool_call_id": "k5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc8",
+     "text": "PHI kickoff touchback rate, percent of kickoffs",
+     "stated_value": 22.9,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc9",
+     "text": "PHI kickoffs counted for touchback rate",
+     "stated_value": 48.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc10",
+     "text": "Yards per kickoff return allowed by PHI coverage unit",
+     "stated_value": 25.0,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc11",
+     "text": "Kickoff returns allowed by PHI coverage unit",
+     "stated_value": 34.0,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc12",
+     "text": "PHI special-teams EPA per play, from PHI's side",
+     "stated_value": 0.03,
+     "tool_call_id": "k9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc13",
+     "text": "PHI special-teams plays counted for EPA",
+     "stated_value": 303.0,
+     "tool_call_id": "k9",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc14",
+     "text": "ARI special-teams EPA per play, from ARI's side",
+     "stated_value": -0.05,
+     "tool_call_id": "k10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc15",
+     "text": "ARI special-teams plays counted for EPA",
+     "stated_value": 323.0,
+     "tool_call_id": "k10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "matchup_analyst": {
+   "role": "matchup_analyst",
+   "prose": "The first matchup is third down. PHI is almost all pass on 3rd-and-long, dropping back on 96.2% [mc1] over 78 plays [mc2], and converts 35.3% of third downs [mc3], while its defense allows 40.2% [mc4], 17th in the league [mc5]. ARI's pressure proxy of 13.7% [mc6] is the lever, so ARI should bring pressure on those snaps. The second matchup is the run game against a loaded box. PHI keeps 6.4 defenders in the box on runs [mc7] over 304 run plays [mc8], and ARI's rushing EPA is -0.04 [mc9]. ARI needs numbers-advantage looks, not base runs into light boxes. The third matchup is pass protection against PHI's rush. PHI sends five or more rushers on 23.9% of dropbacks [mc10] and averages 4.2 pass rushers per dropback [mc11], while ARI's passing EPA is -0.08 [mc12]. With Carson Beck listed Out, ARI should keep throws short to intermediate, since its average depth of target ranks 26th [mc14]. The fourth matchup is PHI's target tree. D.Smith takes 19.9% of targets [mc15] and M.Lemon 18.8% [mc16], and play action is 17.7% of dropbacks [mc17]. ARI's play-action keys and tackling after the catch will decide it. Jon Gaines II's status is uncertain, so confirm the interior line before kickoff.",
+   "claims": [
+    {
+     "claim_id": "mc1",
+     "text": "PHI offense dropback rate on 3rd and long (8+ yards)",
+     "stated_value": 96.2,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc2",
+     "text": "PHI plays in the 3rd and long sample",
+     "stated_value": 78.0,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc3",
+     "text": "PHI offense third-down conversion rate",
+     "stated_value": 35.3,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc4",
+     "text": "PHI defense third-down conversion rate allowed",
+     "stated_value": 40.2,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc5",
+     "text": "PHI defense third-down conversion allowed rank (1 = lowest)",
+     "stated_value": 17.0,
+     "tool_call_id": "d20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc6",
+     "text": "ARI defense pressure proxy rate (sacks plus QB hits per dropback)",
+     "stated_value": 13.7,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc7",
+     "text": "PHI defense average defenders in the box on run plays",
+     "stated_value": 6.4,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc8",
+     "text": "PHI defense run plays sample size for box count",
+     "stated_value": 304.0,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc9",
+     "text": "ARI offense EPA per run play",
+     "stated_value": -0.04,
+     "tool_call_id": "d14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc10",
+     "text": "PHI defense blitz rate (share of dropbacks with 5+ pass rushers)",
+     "stated_value": 23.9,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc11",
+     "text": "PHI average pass rushers per dropback",
+     "stated_value": 4.2,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc12",
+     "text": "ARI offense EPA per pass play",
+     "stated_value": -0.08,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc14",
+     "text": "ARI average depth of target league rank (1 = highest depth)",
+     "stated_value": 26.0,
+     "tool_call_id": "d22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc15",
+     "text": "D.Smith share of PHI targets",
+     "stated_value": 19.9,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc16",
+     "text": "M.Lemon share of PHI targets",
+     "stated_value": 18.8,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc17",
+     "text": "PHI offense play action rate per dropback",
+     "stated_value": 17.7,
+     "tool_call_id": "o4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  }
+ },
+ "sections": {
+  "defense_analyst": {
+   "role": "defense_analyst",
+   "prose": "PHI's defense is leakier through the air than on the ground. Opponents average 0.12 EPA per pass play [dc1] over 419 dropbacks [dc2] with a 44.4% success rate [dc3], while run plays allowed sit at 0.00 EPA [dc4] on 304 carries [dc5] with a 42.1% success rate [dc6]. Explosive rates are close, 9.1% on passes [dc7] and 8.6% on runs [dc8], so ARI's shot plays can come either way and the run game should not be abandoned. The pass rush is steady rather than dominant. PHI sacks 5.7% of dropbacks [dc9] and its pressure proxy (sacks plus QB hits) is 12.6% [dc10]. It sends five or more rushers on 23.9% of dropbacks [dc11] and averages 4.2 rushers per dropback [dc12]. ARI's passing offense is at -0.08 EPA per play [dc13] over 475 plays [dc14], so protection schemes must handle both the four-man rush and the frequent five-plus looks. PHI keeps 6.4 defenders in the box on runs [dc15] over 304 run plays [dc16], while ARI's rushing EPA is -0.04 per play [dc17] on 276 carries [dc18], so the run game needs numbers-advantage looks rather than base runs into light boxes. PHI allows conversions on 40.2% of third downs [dc19] over 164 plays [dc20], ranking 17th in the league [dc21]. In the red zone it allows touchdowns on 61.5% of drives [dc22], but that is a small sample of 39 drives [dc23] and ranks 21st [dc24]. ARI's average depth of target ranks 26th among the 32 teams [dc25], so the offense is not built to stretch PHI's defense deep and should aim to keep drives in manageable, short-to-intermediate windows.",
+   "claims": [
+    {
+     "claim_id": "dc1",
+     "text": "PHI defense EPA per pass play allowed",
+     "stated_value": 0.12,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc2",
+     "text": "PHI defense pass plays sample size for EPA allowed",
+     "stated_value": 419.0,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc3",
+     "text": "PHI defense pass success rate allowed (share of pass plays with EPA > 0)",
+     "stated_value": 44.4,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc4",
+     "text": "PHI defense EPA per run play allowed",
+     "stated_value": 0.0,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc5",
+     "text": "PHI defense run plays sample size for EPA allowed",
+     "stated_value": 304.0,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc6",
+     "text": "PHI defense run success rate allowed (share of run plays with EPA > 0)",
+     "stated_value": 42.1,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc7",
+     "text": "PHI defense explosive pass plays allowed (20+ yards)",
+     "stated_value": 9.1,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc8",
+     "text": "PHI defense explosive run plays allowed (10+ yards)",
+     "stated_value": 8.6,
+     "tool_call_id": "d6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc9",
+     "text": "PHI defense sack rate (sacks made per dropback)",
+     "stated_value": 5.7,
+     "tool_call_id": "d7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc10",
+     "text": "PHI defense pressure proxy rate (dropbacks with a sack or QB hit)",
+     "stated_value": 12.6,
+     "tool_call_id": "d8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc11",
+     "text": "PHI defense blitz rate (share of dropbacks with 5+ pass rushers)",
+     "stated_value": 23.9,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc12",
+     "text": "PHI average pass rushers per dropback",
+     "stated_value": 4.2,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc13",
+     "text": "ARI offense EPA per pass play",
+     "stated_value": -0.08,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc14",
+     "text": "ARI offense pass plays sample size for EPA",
+     "stated_value": 475.0,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc15",
+     "text": "PHI defense average defenders in the box on run plays",
+     "stated_value": 6.4,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc16",
+     "text": "PHI defense run plays sample size for box count",
+     "stated_value": 304.0,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc17",
+     "text": "ARI offense EPA per run play",
+     "stated_value": -0.04,
+     "tool_call_id": "d14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc18",
+     "text": "ARI offense run plays sample size for EPA",
+     "stated_value": 276.0,
+     "tool_call_id": "d14",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc19",
+     "text": "PHI defense third-down conversion rate allowed",
+     "stated_value": 40.2,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc20",
+     "text": "PHI defense third-down plays sample size",
+     "stated_value": 164.0,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc21",
+     "text": "PHI defense third-down conversion allowed rank (1 = lowest)",
+     "stated_value": 17.0,
+     "tool_call_id": "d20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc22",
+     "text": "PHI defense red zone drives ending in a touchdown allowed",
+     "stated_value": 61.5,
+     "tool_call_id": "d13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc23",
+     "text": "PHI defense red zone drives sample size",
+     "stated_value": 39.0,
+     "tool_call_id": "d13",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc24",
+     "text": "PHI defense red zone TD allowed rank (1 = lowest)",
+     "stated_value": 21.0,
+     "tool_call_id": "d21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc25",
+     "text": "ARI average depth of target league rank (1 = highest depth)",
+     "stated_value": 26.0,
+     "tool_call_id": "d22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "injury_analyst": {
+   "role": "injury_analyst",
+   "prose": "PHI's latest report, from week 12 [ic1], lists LB Arnold Ebiketie Out [ic2] with an oblique and CB Jonathan Jones Out [ic3] with an ankle. Ebiketie has played 46.4% of snaps per game [ic4] over 10 games [ic5], so edge rush snaps shift to backups; he is the main loss. Jones is rotational at 15.4% of snaps per game [ic6] over 8 games [ic7]. No PHI player with a high target or rush share is listed. ARI's latest report, also from week 12 [ic8], lists QB Carson Beck Out [ic9] with a back injury, G Jon Gaines II Out [ic10] with an ankle and DT Zachary Carter Out [ic11] with a knee. Gaines played 59.7% of snaps per game [ic12] over 6 games [ic13], all through week 6 [ic14], so his current role is unmeasured. LB Cody Simon, TE Hunter Long and LB Karson Sharar are Questionable [ic15]. No ARI defensive back or pass rusher is listed.",
+   "claims": [
+    {
+     "claim_id": "ic2",
+     "text": "PHI LB Arnold Ebiketie injury status on the latest report",
+     "stated_value": "Out",
+     "tool_call_id": "i11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic3",
+     "text": "PHI CB Jonathan Jones injury status on the latest report",
+     "stated_value": "Out",
+     "tool_call_id": "i11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic4",
+     "text": "PHI LB Arnold Ebiketie mean snap share per game this season",
+     "stated_value": 46.4,
+     "tool_call_id": "i13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic5",
+     "text": "Games in Ebiketie snap share sample",
+     "stated_value": 10.0,
+     "tool_call_id": "i13",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic6",
+     "text": "PHI CB Jonathan Jones mean snap share per game this season",
+     "stated_value": 15.4,
+     "tool_call_id": "i14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic7",
+     "text": "Games in Jones snap share sample",
+     "stated_value": 8.0,
+     "tool_call_id": "i14",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic9",
+     "text": "ARI QB Carson Beck injury status on the latest report",
+     "stated_value": "Out",
+     "tool_call_id": "i12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic10",
+     "text": "ARI G Jon Gaines II injury status on the latest report",
+     "stated_value": "Out",
+     "tool_call_id": "i12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic11",
+     "text": "ARI DT Zachary Carter injury status on the latest report",
+     "stated_value": "Out",
+     "tool_call_id": "i12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic12",
+     "text": "ARI G Jon Gaines II mean snap share per game, weeks 1-6",
+     "stated_value": 59.7,
+     "tool_call_id": "i15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic13",
+     "text": "Games in Gaines snap share sample",
+     "stated_value": 6.0,
+     "tool_call_id": "i15",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic15",
+     "text": "ARI LB Cody Simon, TE Hunter Long and LB Karson Sharar injury status on the latest report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "offense_analyst": {
+   "role": "offense_analyst",
+   "prose": "PHI is a pass-first team on early downs, dropping back on 57.3% of first- and second-down plays [oc1] over 475 plays [oc2]. On 3rd-and-long it is nearly all pass at 96.2% [oc3] over 78 plays [oc4], so ARI can commit to pass-rush calls on those snaps. Overall PHI runs 2.5 points below its expected pass rate [oc5] over 644 plays [oc6], so there is no broad over-passing tell. Play action is its main deception at 17.7% of dropbacks [oc7] over 417 dropbacks [oc8]; screens are rare at 4.3% [oc9], so ARI's run fits should carry into play-action keys. Targets concentrate on D.Smith at 19.9% [oc10] and M.Lemon at 18.8% [oc11], then D.Goedert at 13.1% [oc12] and D.Cooper at 11.6% [oc13] over 336 team targets [oc14]. The average target sits at 8.3 air yards [oc15] over 354 attempts [oc16], a short-to-intermediate game that wants yards after the catch, so ARI's shells must tackle in space. Explosives come more from the pass, 6.5% of pass plays [oc17], than the run, 4.8% [oc18] over 227 run plays [oc19]. Designed runs split left at 38.2% [oc20] and right at 37.8% [oc21], with middle at 24.0% [oc22]. PHI scores touchdowns on 70.8% of red-zone drives [oc23], but that is a small sample of 24 drives [oc24]. Third-down conversion is 35.3% [oc25] over 150 plays [oc26]. ARI's pressure proxy (sacks plus QB hits) is 13.7% [oc27] over 393 dropbacks [oc28]; PHI's passing EPA is -0.07 [oc29] over 417 plays [oc30] and its running EPA is -0.12 [oc31], so pressure on third down is the lever.",
+   "claims": [
+    {
+     "claim_id": "oc1",
+     "text": "PHI offense dropback rate on early downs (1st and 2nd), all plays",
+     "stated_value": 57.3,
+     "tool_call_id": "o18",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc2",
+     "text": "PHI early-down plays in the pass-rate sample",
+     "stated_value": 475.0,
+     "tool_call_id": "o18",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc3",
+     "text": "PHI offense dropback rate on 3rd and long (8+ yards)",
+     "stated_value": 96.2,
+     "tool_call_id": "o19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc4",
+     "text": "PHI plays in the 3rd and long sample",
+     "stated_value": 78.0,
+     "tool_call_id": "o19",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc5",
+     "text": "PHI offense pass rate over expected, all downs (percentage points)",
+     "stated_value": -2.5,
+     "tool_call_id": "o20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc6",
+     "text": "PHI plays in the pass rate over expected sample",
+     "stated_value": 644.0,
+     "tool_call_id": "o20",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc7",
+     "text": "PHI offense play action rate per dropback",
+     "stated_value": 17.7,
+     "tool_call_id": "o21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc8",
+     "text": "PHI dropbacks in the play action sample",
+     "stated_value": 417.0,
+     "tool_call_id": "o21",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc9",
+     "text": "PHI offense screen rate per dropback",
+     "stated_value": 4.3,
+     "tool_call_id": "o22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc10",
+     "text": "D.Smith share of PHI targets",
+     "stated_value": 19.9,
+     "tool_call_id": "o23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc11",
+     "text": "M.Lemon share of PHI targets",
+     "stated_value": 18.8,
+     "tool_call_id": "o23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc12",
+     "text": "D.Goedert share of PHI targets",
+     "stated_value": 13.1,
+     "tool_call_id": "o23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc13",
+     "text": "D.Cooper share of PHI targets",
+     "stated_value": 11.6,
+     "tool_call_id": "o23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc14",
+     "text": "PHI team targets in the target share sample",
+     "stated_value": 336.0,
+     "tool_call_id": "o23",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc15",
+     "text": "PHI offense average depth of target (air yards per attempt)",
+     "stated_value": 8.3,
+     "tool_call_id": "o24",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc16",
+     "text": "PHI pass attempts in the average depth of target sample",
+     "stated_value": 354.0,
+     "tool_call_id": "o24",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc17",
+     "text": "PHI offense explosive pass play rate (20+ yards)",
+     "stated_value": 6.5,
+     "tool_call_id": "o25",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc18",
+     "text": "PHI offense explosive run play rate (10+ yards)",
+     "stated_value": 4.8,
+     "tool_call_id": "o26",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc19",
+     "text": "PHI run plays in the explosive run sample",
+     "stated_value": 227.0,
+     "tool_call_id": "o26",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc20",
+     "text": "PHI designed runs to the left",
+     "stated_value": 38.2,
+     "tool_call_id": "o27",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc21",
+     "text": "PHI designed runs to the right",
+     "stated_value": 37.8,
+     "tool_call_id": "o28",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc22",
+     "text": "PHI designed runs to the middle",
+     "stated_value": 24.0,
+     "tool_call_id": "o29",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc23",
+     "text": "PHI offense red zone drive TD rate",
+     "stated_value": 70.8,
+     "tool_call_id": "o30",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc24",
+     "text": "PHI red zone drives in the sample",
+     "stated_value": 24.0,
+     "tool_call_id": "o30",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc25",
+     "text": "PHI offense third-down conversion rate",
+     "stated_value": 35.3,
+     "tool_call_id": "o31",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc26",
+     "text": "PHI third-down plays in the conversion sample",
+     "stated_value": 150.0,
+     "tool_call_id": "o31",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc27",
+     "text": "ARI defense pressure proxy rate (sacks plus QB hits per dropback)",
+     "stated_value": 13.7,
+     "tool_call_id": "o32",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc28",
+     "text": "ARI defense dropbacks in the pressure proxy sample",
+     "stated_value": 393.0,
+     "tool_call_id": "o32",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc29",
+     "text": "PHI offense EPA per pass play",
+     "stated_value": -0.07,
+     "tool_call_id": "o33",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc30",
+     "text": "PHI pass plays in the EPA sample",
+     "stated_value": 417.0,
+     "tool_call_id": "o33",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc31",
+     "text": "PHI offense EPA per run play",
+     "stated_value": -0.12,
+     "tool_call_id": "o34",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "special_teams_analyst": {
+   "role": "special_teams_analyst",
+   "prose": "PHI has used one kicker, J.Elliott, all season, so there is no kicker change to prepare for. He has made 92.9% [kc1] of 14 field goal tries [kc2] and 100.0% [kc3] of 5 from 50-plus [kc4], so a long attempt is a real option late, though that sample is small. Net punting is only 42.8 yards [kc5] on 56 punts [kc6], with 42.9% [kc7] landing inside the 20, so ARI should expect longer fields after PHI punts. Touchbacks come on 22.9% [kc8] of 48 kickoffs [kc9], and kick returns allowed average 25.0 yards [kc10] on 34 returns [kc11], so ARI should not assume a kickoff return is dead. PHI's special-teams EPA is 0.03 [kc12] on 303 plays [kc13] against ARI's -0.05 [kc14] on 323 plays [kc15], an edge for PHI in the kicking game.",
+   "claims": [
+    {
+     "claim_id": "kc1",
+     "text": "PHI field goal make rate, all distances, all kickers",
+     "stated_value": 92.9,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc2",
+     "text": "PHI field goal attempts, all distances",
+     "stated_value": 14.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc3",
+     "text": "PHI field goal make rate on 50-plus yard attempts",
+     "stated_value": 100.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc4",
+     "text": "PHI 50-plus yard field goal attempts",
+     "stated_value": 5.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc5",
+     "text": "PHI punting net average, yards",
+     "stated_value": 42.8,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc6",
+     "text": "PHI punts counted for net average and inside-20 rate",
+     "stated_value": 56.0,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc7",
+     "text": "PHI punts inside the 20 as a share of punts",
+     "stated_value": 42.9,
+     "tool_call_id": "k5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc8",
+     "text": "PHI kickoff touchback rate, percent of kickoffs",
+     "stated_value": 22.9,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc9",
+     "text": "PHI kickoffs counted for touchback rate",
+     "stated_value": 48.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc10",
+     "text": "Yards per kickoff return allowed by PHI coverage unit",
+     "stated_value": 25.0,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc11",
+     "text": "Kickoff returns allowed by PHI coverage unit",
+     "stated_value": 34.0,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc12",
+     "text": "PHI special-teams EPA per play, from PHI's side",
+     "stated_value": 0.03,
+     "tool_call_id": "k9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc13",
+     "text": "PHI special-teams plays counted for EPA",
+     "stated_value": 303.0,
+     "tool_call_id": "k9",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc14",
+     "text": "ARI special-teams EPA per play, from ARI's side",
+     "stated_value": -0.05,
+     "tool_call_id": "k10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc15",
+     "text": "ARI special-teams plays counted for EPA",
+     "stated_value": 323.0,
+     "tool_call_id": "k10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "matchup_analyst": {
+   "role": "matchup_analyst",
+   "prose": "The first matchup is third down. PHI is almost all pass on 3rd-and-long, dropping back on 96.2% [mc1] over 78 plays [mc2], and converts 35.3% of third downs [mc3], while its defense allows 40.2% [mc4], 17th in the league [mc5]. ARI's pressure proxy of 13.7% [mc6] is the lever, so ARI should bring pressure on those snaps. The second matchup is the run game against a loaded box. PHI keeps 6.4 defenders in the box on runs [mc7] over 304 run plays [mc8], and ARI's rushing EPA is -0.04 [mc9]. ARI needs numbers-advantage looks, not base runs into light boxes. The third matchup is pass protection against PHI's rush. PHI sends five or more rushers on 23.9% of dropbacks [mc10] and averages 4.2 pass rushers per dropback [mc11], while ARI's passing EPA is -0.08 [mc12]. With Carson Beck listed Out, ARI should keep throws short to intermediate, since its average depth of target ranks 26th [mc14]. The fourth matchup is PHI's target tree. D.Smith takes 19.9% of targets [mc15] and M.Lemon 18.8% [mc16], and play action is 17.7% of dropbacks [mc17]. ARI's play-action keys and tackling after the catch will decide it. Jon Gaines II's status is uncertain, so confirm the interior line before kickoff.",
+   "claims": [
+    {
+     "claim_id": "mc1",
+     "text": "PHI offense dropback rate on 3rd and long (8+ yards)",
+     "stated_value": 96.2,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc2",
+     "text": "PHI plays in the 3rd and long sample",
+     "stated_value": 78.0,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc3",
+     "text": "PHI offense third-down conversion rate",
+     "stated_value": 35.3,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc4",
+     "text": "PHI defense third-down conversion rate allowed",
+     "stated_value": 40.2,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc5",
+     "text": "PHI defense third-down conversion allowed rank (1 = lowest)",
+     "stated_value": 17.0,
+     "tool_call_id": "d20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc6",
+     "text": "ARI defense pressure proxy rate (sacks plus QB hits per dropback)",
+     "stated_value": 13.7,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc7",
+     "text": "PHI defense average defenders in the box on run plays",
+     "stated_value": 6.4,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc8",
+     "text": "PHI defense run plays sample size for box count",
+     "stated_value": 304.0,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc9",
+     "text": "ARI offense EPA per run play",
+     "stated_value": -0.04,
+     "tool_call_id": "d14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc10",
+     "text": "PHI defense blitz rate (share of dropbacks with 5+ pass rushers)",
+     "stated_value": 23.9,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc11",
+     "text": "PHI average pass rushers per dropback",
+     "stated_value": 4.2,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc12",
+     "text": "ARI offense EPA per pass play",
+     "stated_value": -0.08,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc14",
+     "text": "ARI average depth of target league rank (1 = highest depth)",
+     "stated_value": 26.0,
+     "tool_call_id": "d22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc15",
+     "text": "D.Smith share of PHI targets",
+     "stated_value": 19.9,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc16",
+     "text": "M.Lemon share of PHI targets",
+     "stated_value": 18.8,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc17",
+     "text": "PHI offense play action rate per dropback",
+     "stated_value": 17.7,
+     "tool_call_id": "o4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  }
+ },
+ "checks": [
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc21",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc21",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc22",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc22",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc23",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc23",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc24",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc24",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc25",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc25",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "value",
+   "ok": false,
+   "detail": "names no player in the 2-player result"
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic8",
+   "check": "value",
+   "ok": false,
+   "detail": "names no player in the 6-player result"
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "value",
+   "ok": false,
+   "detail": "i15 snap_share gives 59.667 (n_plays 6); stated 6.0"
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc21",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc21",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc22",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc22",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc23",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc23",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc24",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc24",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc25",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc25",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc26",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc26",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc27",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc27",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc28",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc28",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc29",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc29",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc30",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc30",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc31",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc31",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "check_log": [
+  {
+   "round": 1,
+   "role": "injury_analyst",
+   "claim_id": "ic2",
+   "check": "wording",
+   "detail": "the text says weeks through 12, the data runs through week 11",
+   "text": "PHI LB Arnold Ebiketie mean snap share per game, weeks 1-12",
+   "stated_value": 46.4
+  },
+  {
+   "round": 1,
+   "role": "injury_analyst",
+   "claim_id": "ic5",
+   "check": "wording",
+   "detail": "the text says weeks through 12, the data runs through week 11",
+   "text": "PHI CB Jonathan Jones mean snap share per game, weeks 1-12",
+   "stated_value": 15.4
+  },
+  {
+   "round": 1,
+   "role": "offense_analyst",
+   "claim_id": null,
+   "check": "prose",
+   "detail": "'227' in the prose: unlinked",
+   "text": null,
+   "stated_value": null
+  },
+  {
+   "round": 2,
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "value",
+   "detail": "names no player in the 2-player result",
+   "text": "PHI injury report week (report_week) for the latest report",
+   "stated_value": 12.0
+  },
+  {
+   "round": 2,
+   "role": "injury_analyst",
+   "claim_id": "ic6",
+   "check": "value",
+   "detail": "i8 snap_share gives 46.4 (n_plays 10); stated 11.0",
+   "text": "Last week of Ebiketie snap share sample",
+   "stated_value": 11.0
+  },
+  {
+   "round": 2,
+   "role": "injury_analyst",
+   "claim_id": "ic9",
+   "check": "value",
+   "detail": "names no player in the 6-player result",
+   "text": "ARI injury report week (report_week) for the latest report",
+   "stated_value": 12.0
+  },
+  {
+   "round": 2,
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "value",
+   "detail": "i10 snap_share gives 59.667 (n_plays 6); stated 6.0",
+   "text": "Last week of Gaines snap share data",
+   "stated_value": 6.0
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "value",
+   "detail": "names no player in the 2-player result",
+   "text": "PHI injury report week (report_week) for the latest report, weeks 12",
+   "stated_value": 12.0
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic8",
+   "check": "value",
+   "detail": "names no player in the 6-player result",
+   "text": "ARI injury report week (report_week) for the latest report",
+   "stated_value": 12.0
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "value",
+   "detail": "i15 snap_share gives 59.667 (n_plays 6); stated 6.0",
+   "text": "Last week of Gaines snap share data",
+   "stated_value": 6.0
+  }
+ ],
+ "checks_run": 3,
+ "dropped": [
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "value",
+   "detail": "names no player in the 2-player result",
+   "text": "PHI injury report week (report_week) for the latest report, weeks 12",
+   "stated_value": 12.0
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic8",
+   "check": "value",
+   "detail": "names no player in the 6-player result",
+   "text": "ARI injury report week (report_week) for the latest report",
+   "stated_value": 12.0
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "value",
+   "detail": "i15 snap_share gives 59.667 (n_plays 6); stated 6.0",
+   "text": "Last week of Gaines snap share data",
+   "stated_value": 6.0
+  }
+ ],
+ "report": {
+  "title": "Philadelphia Eagles at Arizona Cardinals: Week 13 Scouting Report",
+  "summary": "Third down decides this game: PHI is nearly all pass on 3rd-and-long [oc3] and converts 35.3% [oc25] of its third downs. ARI's pressure on those snaps, plus clean tackling after the catch, is the key to slowing PHI's short passing game. The run game still belongs in the plan but needs numbers-advantage looks against a heavy box [dc15]. Carson Beck is listed Out, which will shape how aggressive ARI can be through the air.",
+  "sections": [
+   {
+    "heading": "Opponent offense",
+    "body": "PHI leans on the pass on early downs, dropping back on 57.3% [oc1] of first- and second-down plays, and is nearly all pass on 3rd-and-long at 96.2% [oc3] over 78 [oc4] plays, so pass-rush calls fit those snaps. Play action is its main deception at 17.7% [oc7] of dropbacks, while screens are rare at 4.3% [oc9]. Targets concentrate on D.Smith at 19.9% [oc10] and M.Lemon at 18.8% [oc11], then D.Goedert at 13.1% [oc12]. The average target sits at 8.3 [oc15] air yards, a short-to-intermediate game that depends on yards after the catch, so ARI's defenders must tackle in space. Designed runs split left at 38.2% [oc20] and right at 37.8% [oc21]. PHI's passing EPA is -0.07 [oc29] and its running EPA is -0.12 [oc31], so pressure on third down is the lever. ARI's pressure proxy of 13.7% [oc27] is the tool to use."
+   },
+   {
+    "heading": "Opponent defense",
+    "body": "PHI's defense is leakier through the air. Opponents average 0.12 [dc1] EPA per pass play with a 44.4% [dc3] success rate, while run plays allowed sit at 0.00 [dc4] EPA. The pass rush is steady rather than dominant: PHI sacks 5.7% [dc9] of dropbacks and sends five or more rushers on 23.9% [dc11]. ARI's passing offense is at -0.08 [dc13] EPA per play, so protection must handle both the four-man rush and the frequent five-plus looks. PHI keeps 6.4 [dc15] defenders in the box on runs, while ARI's rushing EPA is -0.04 [dc17], so the run game needs numbers-advantage looks. PHI allows conversions on 40.2% [dc19] of third downs, ranking 17th [dc21] in the league, and touchdowns on 61.5% [dc22] of red-zone drives, ranking 21st [dc24]. ARI's average depth of target ranks 26th [dc25], so the offense should keep drives in short-to-intermediate windows."
+   },
+   {
+    "heading": "Special teams",
+    "body": "PHI has used J.Elliott as its only kicker all season. He has made 92.9% [kc1] of 14 [kc2] field goal tries and 100.0% [kc3] of 5 [kc4] from 50-plus, so a long attempt is a real option late. PHI's net punting is only 42.8 [kc5] yards, with 42.9% [kc7] landing inside the 20, so expect longer fields after PHI punts. Kick returns allowed average 25.0 [kc10] yards, so ARI should not assume a kickoff return is dead. PHI's special-teams EPA is 0.03 [kc12] against ARI's -0.05 [kc14], an edge for PHI in the kicking game."
+   },
+   {
+    "heading": "Injuries and availability",
+    "body": "PHI's latest report lists LB Arnold Ebiketie Out with an oblique and CB Jonathan Jones Out with an ankle. Ebiketie has played 46.4% [ic4] of snaps per game over 10 [ic5] games, so he is the main loss and edge rush snaps shift to backups. Jones is rotational at 15.4% [ic6] of snaps per game. ARI's latest report lists QB Carson Beck Out with a back injury, G Jon Gaines II Out with an ankle and DT Zachary Carter Out with a knee. Gaines played 59.7% [ic12] of snaps per game over 6 [ic13] games, so his current role is unmeasured. LB Cody Simon, TE Hunter Long and LB Karson Sharar are Questionable."
+   },
+   {
+    "heading": "Key matchups",
+    "body": "Third down comes first. PHI is almost all pass on 3rd-and-long, dropping back on 96.2% [mc1] over 78 [mc2] plays, and its defense allows 40.2% [mc4] of third downs, 17th [mc5] in the league. ARI's pressure proxy of 13.7% [mc6] is the lever. The run game meets a loaded box, with PHI keeping 6.4 [mc7] defenders in the box on runs and ARI's rushing EPA at -0.04 [mc9], so ARI needs numbers-advantage looks. Pass protection faces a blitzing front: PHI sends five or more rushers on 23.9% [mc10] of dropbacks and ARI's passing EPA is -0.08 [mc12], so keep throws short to intermediate, where ARI's depth ranks 26th [mc14]. Finally, D.Smith takes 19.9% [mc15] of targets and M.Lemon 18.8% [mc16], with play action at 17.7% [mc17], so play-action keys and tackling after the catch will decide it. Confirm the interior line before kickoff."
+   }
+  ]
+ },
+ "number_checks": [
+  {
+   "mention": {
+    "text": "35.3%",
+    "value": 35.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 88,
+    "claim_id": "oc25",
+    "group": 2,
+    "group_ids": [
+     "oc25"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "57.3%",
+    "value": 57.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 481,
+    "claim_id": "oc1",
+    "group": 9,
+    "group_ids": [
+     "oc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "96.2%",
+    "value": 96.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 568,
+    "claim_id": "oc3",
+    "group": 11,
+    "group_ids": [
+     "oc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "78",
+    "value": 78.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 585,
+    "claim_id": "oc4",
+    "group": 13,
+    "group_ids": [
+     "oc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "17.7%",
+    "value": 17.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 674,
+    "claim_id": "oc7",
+    "group": 16,
+    "group_ids": [
+     "oc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "4.3%",
+    "value": 4.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 726,
+    "claim_id": "oc9",
+    "group": 18,
+    "group_ids": [
+     "oc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "19.9%",
+    "value": 19.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 772,
+    "claim_id": "oc10",
+    "group": 21,
+    "group_ids": [
+     "oc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.8%",
+    "value": 18.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 800,
+    "claim_id": "oc11",
+    "group": 23,
+    "group_ids": [
+     "oc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "13.1%",
+    "value": 13.1,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 832,
+    "claim_id": "oc12",
+    "group": 25,
+    "group_ids": [
+     "oc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "8.3",
+    "value": 8.3,
+    "kind": "number",
+    "decimals": 1,
+    "start": 873,
+    "claim_id": "oc15",
+    "group": 28,
+    "group_ids": [
+     "oc15"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "38.2%",
+    "value": 38.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1032,
+    "claim_id": "oc20",
+    "group": 31,
+    "group_ids": [
+     "oc20"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "37.8%",
+    "value": 37.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1058,
+    "claim_id": "oc21",
+    "group": 33,
+    "group_ids": [
+     "oc21"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.07",
+    "value": -0.07,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1093,
+    "claim_id": "oc29",
+    "group": 36,
+    "group_ids": [
+     "oc29"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.12",
+    "value": -0.12,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1129,
+    "claim_id": "oc31",
+    "group": 38,
+    "group_ids": [
+     "oc31"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "13.7%",
+    "value": 13.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1207,
+    "claim_id": "oc27",
+    "group": 41,
+    "group_ids": [
+     "oc27"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.12",
+    "value": 0.12,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1301,
+    "claim_id": "dc1",
+    "group": 45,
+    "group_ids": [
+     "dc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "44.4%",
+    "value": 44.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1337,
+    "claim_id": "dc3",
+    "group": 47,
+    "group_ids": [
+     "dc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.00",
+    "value": 0.0,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1394,
+    "claim_id": "dc4",
+    "group": 49,
+    "group_ids": [
+     "dc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "5.7%",
+    "value": 5.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1466,
+    "claim_id": "dc9",
+    "group": 52,
+    "group_ids": [
+     "dc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "23.9%",
+    "value": 23.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1524,
+    "claim_id": "dc11",
+    "group": 54,
+    "group_ids": [
+     "dc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.08",
+    "value": -0.08,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1566,
+    "claim_id": "dc13",
+    "group": 57,
+    "group_ids": [
+     "dc13"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "6.4",
+    "value": 6.4,
+    "kind": "number",
+    "decimals": 1,
+    "start": 1686,
+    "claim_id": "dc15",
+    "group": 60,
+    "group_ids": [
+     "dc15"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.04",
+    "value": -0.04,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1754,
+    "claim_id": "dc17",
+    "group": 62,
+    "group_ids": [
+     "dc17"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "40.2%",
+    "value": 40.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1841,
+    "claim_id": "dc19",
+    "group": 65,
+    "group_ids": [
+     "dc19"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "17th",
+    "value": 17.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 1878,
+    "claim_id": "dc21",
+    "group": 67,
+    "group_ids": [
+     "dc21"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "61.5%",
+    "value": 61.5,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1923,
+    "claim_id": "dc22",
+    "group": 69,
+    "group_ids": [
+     "dc22"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "21st",
+    "value": 21.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 1964,
+    "claim_id": "dc24",
+    "group": 71,
+    "group_ids": [
+     "dc24"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "26th",
+    "value": 26.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 2013,
+    "claim_id": "dc25",
+    "group": 74,
+    "group_ids": [
+     "dc25"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "92.9%",
+    "value": 92.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2161,
+    "claim_id": "kc1",
+    "group": 78,
+    "group_ids": [
+     "kc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "14",
+    "value": 14.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2176,
+    "claim_id": "kc2",
+    "group": 80,
+    "group_ids": [
+     "kc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "100.0%",
+    "value": 100.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2206,
+    "claim_id": "kc3",
+    "group": 82,
+    "group_ids": [
+     "kc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "5",
+    "value": 5.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2222,
+    "claim_id": "kc4",
+    "group": 84,
+    "group_ids": [
+     "kc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "42.8",
+    "value": 42.8,
+    "kind": "number",
+    "decimals": 1,
+    "start": 2311,
+    "claim_id": "kc5",
+    "group": 87,
+    "group_ids": [
+     "kc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "42.9%",
+    "value": 42.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2334,
+    "claim_id": "kc7",
+    "group": 89,
+    "group_ids": [
+     "kc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "25.0",
+    "value": 25.0,
+    "kind": "number",
+    "decimals": 1,
+    "start": 2439,
+    "claim_id": "kc10",
+    "group": 92,
+    "group_ids": [
+     "kc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.03",
+    "value": 0.03,
+    "kind": "number",
+    "decimals": 2,
+    "start": 2536,
+    "claim_id": "kc12",
+    "group": 95,
+    "group_ids": [
+     "kc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.05",
+    "value": -0.05,
+    "kind": "number",
+    "decimals": 2,
+    "start": 2562,
+    "claim_id": "kc14",
+    "group": 97,
+    "group_ids": [
+     "kc14"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "46.4%",
+    "value": 46.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2740,
+    "claim_id": "ic4",
+    "group": 101,
+    "group_ids": [
+     "ic4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "10",
+    "value": 10.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2775,
+    "claim_id": "ic5",
+    "group": 103,
+    "group_ids": [
+     "ic5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "15.4%",
+    "value": 15.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2875,
+    "claim_id": "ic6",
+    "group": 106,
+    "group_ids": [
+     "ic6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "59.7%",
+    "value": 59.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3058,
+    "claim_id": "ic12",
+    "group": 110,
+    "group_ids": [
+     "ic12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "6",
+    "value": 6.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3094,
+    "claim_id": "ic13",
+    "group": 112,
+    "group_ids": [
+     "ic13"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "96.2%",
+    "value": 96.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3296,
+    "claim_id": "mc1",
+    "group": 117,
+    "group_ids": [
+     "mc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "78",
+    "value": 78.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3313,
+    "claim_id": "mc2",
+    "group": 119,
+    "group_ids": [
+     "mc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "40.2%",
+    "value": 40.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3352,
+    "claim_id": "mc4",
+    "group": 121,
+    "group_ids": [
+     "mc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "17th",
+    "value": 17.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 3380,
+    "claim_id": "mc5",
+    "group": 123,
+    "group_ids": [
+     "mc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "13.7%",
+    "value": 13.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3430,
+    "claim_id": "mc6",
+    "group": 126,
+    "group_ids": [
+     "mc6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "6.4",
+    "value": 6.4,
+    "kind": "number",
+    "decimals": 1,
+    "start": 3506,
+    "claim_id": "mc7",
+    "group": 129,
+    "group_ids": [
+     "mc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.04",
+    "value": -0.04,
+    "kind": "number",
+    "decimals": 2,
+    "start": 3570,
+    "claim_id": "mc9",
+    "group": 131,
+    "group_ids": [
+     "mc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "23.9%",
+    "value": 23.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3695,
+    "claim_id": "mc10",
+    "group": 134,
+    "group_ids": [
+     "mc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.08",
+    "value": -0.08,
+    "kind": "number",
+    "decimals": 2,
+    "start": 3746,
+    "claim_id": "mc12",
+    "group": 136,
+    "group_ids": [
+     "mc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "26th",
+    "value": 26.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 3822,
+    "claim_id": "mc14",
+    "group": 138,
+    "group_ids": [
+     "mc14"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "19.9%",
+    "value": 19.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3858,
+    "claim_id": "mc15",
+    "group": 141,
+    "group_ids": [
+     "mc15"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.8%",
+    "value": 18.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3894,
+    "claim_id": "mc16",
+    "group": 143,
+    "group_ids": [
+     "mc16"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "17.7%",
+    "value": 17.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3928,
+    "claim_id": "mc17",
+    "group": 145,
+    "group_ids": [
+     "mc17"
+    ]
+   },
+   "status": "ok"
+  }
+ ],
+ "name_problems": [],
+ "venue_problems": [],
+ "tool_calls": [
+  {
+   "call_id": "d1",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "PHI",
+    "side": "defense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 0.11759602402626944,
+    "n_plays": 419,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d2",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "PHI",
+    "side": "defense",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 0.0020527380841203788,
+    "n_plays": 304,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense",
+      "play_kind": "run"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per run play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d3",
+   "node": "defense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "PHI",
+    "side": "defense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 44.39140811455847,
+    "n_plays": 419,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense",
+      "play_kind": "pass"
+     },
+     "unit": "percent",
+     "definition": "Percent of pass plays with EPA > 0, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d4",
+   "node": "defense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "PHI",
+    "side": "defense",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 42.10526315789473,
+    "n_plays": 304,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense",
+      "play_kind": "run"
+     },
+     "unit": "percent",
+     "definition": "Percent of run plays with EPA > 0, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d5",
+   "node": "defense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "PHI",
+    "side": "defense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 9.069212410501192,
+    "n_plays": 419,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense",
+      "play_kind": "pass"
+     },
+     "unit": "percent",
+     "definition": "Percent of pass plays gaining 20+ yds (pass) or 10+ yds (run), allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d6",
+   "node": "defense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "PHI",
+    "side": "defense",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 8.552631578947368,
+    "n_plays": 304,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense",
+      "play_kind": "run"
+     },
+     "unit": "percent",
+     "definition": "Percent of run plays gaining 20+ yds (pass) or 10+ yds (run), allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d7",
+   "node": "defense_analyst",
+   "tool": "sack_rate",
+   "args": {
+    "team": "PHI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 5.727923627684964,
+    "n_plays": 419,
+    "query_meta": {
+     "tool": "sack_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks ending in a sack (defense).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d8",
+   "node": "defense_analyst",
+   "tool": "pressure_proxy_rate",
+   "args": {
+    "team": "PHI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 12.649164677804295,
+    "n_plays": 419,
+    "query_meta": {
+     "tool": "pressure_proxy_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Pressure proxy: percent of dropbacks with a sack or QB hit (defense). Not true pressure rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d9",
+   "node": "defense_analyst",
+   "tool": "blitz_rate",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 23.86634844868735,
+    "n_plays": 419,
+    "query_meta": {
+     "tool": "blitz_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks faced with 5+ pass rushers (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d10",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 4.238663484486874,
+    "n_plays": 419,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d11",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "PHI",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 6.444078947368421,
+    "n_plays": 304,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "play_kind": "run"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on run plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d12",
+   "node": "defense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "PHI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 40.243902439024396,
+    "n_plays": 164,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d13",
+   "node": "defense_analyst",
+   "tool": "red_zone_td_rate",
+   "args": {
+    "team": "PHI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 61.53846153846154,
+    "n_plays": 39,
+    "query_meta": {
+     "tool": "red_zone_td_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of red-zone drives ending in a TD, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d14",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "ARI",
+    "side": "offense",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": -0.04025851163628338,
+    "n_plays": 276,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense",
+      "play_kind": "run"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per run play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d15",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "ARI",
+    "side": "offense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": -0.07780618317463982,
+    "n_plays": 475,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d16",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "ARI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 4.376590330788804,
+    "n_plays": 393,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d17",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "PHI",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 5.966587112171838,
+    "n_plays": 419,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "play_kind": "pass"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on pass plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d18",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 4.238663484486874,
+    "n_plays": 419,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d19",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 6.167358229598894,
+    "n_plays": 723,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "play_kind": "all"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on all plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d20",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "third_down_conversion_rate",
+    "team": "PHI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 17,
+    "n_plays": 164,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "third_down_conversion_rate",
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense"
+     },
+     "unit": "rank",
+     "metric": "third_down_conversion_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [],
+     "rank_1_is": "best (lowest)",
+     "team_value": 40.243902439024396,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d21",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "red_zone_td_rate",
+    "team": "PHI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 21,
+    "n_plays": 39,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "red_zone_td_rate",
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense"
+     },
+     "unit": "rank",
+     "metric": "red_zone_td_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [],
+     "rank_1_is": "best (lowest)",
+     "team_value": 61.53846153846154,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d22",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "average_depth_of_target",
+    "team": "ARI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 26,
+    "n_plays": 430,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "average_depth_of_target",
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "rank",
+     "metric": "average_depth_of_target",
+     "metric_args": {},
+     "n_teams": 32,
+     "ignored_splits": [],
+     "rank_1_is": "highest",
+     "team_value": 7.258139534883721,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d23",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "PHI",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 28,
+    "n_plays": 723,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 0.06901350822210167,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i1",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Arnold Ebiketie",
+      "player_id": "00-0038116",
+      "position": "LB",
+      "status": "Out",
+      "injury": "Oblique",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Jonathan Jones",
+      "player_id": "00-0032580",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     }
+    ],
+    "n_plays": 2,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 12,
+     "weeks": [
+      12
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i2",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "ARI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Carson Beck",
+      "player_id": "00-0041561",
+      "position": "QB",
+      "status": "Out",
+      "injury": "Back",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Jon Gaines II",
+      "player_id": "00-0038571",
+      "position": "G",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Zachary Carter",
+      "player_id": "00-0037804",
+      "position": "DT",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "Full Participation in Practice"
+     },
+     {
+      "player": "Cody Simon",
+      "player_id": "00-0040645",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Calf",
+      "practice_status": "Limited Participation in Practice"
+     },
+     {
+      "player": "Hunter Long",
+      "player_id": "00-0037004",
+      "position": "TE",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Karson Sharar",
+      "player_id": "00-0041093",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Groin",
+      "practice_status": "Limited Participation in Practice"
+     }
+    ],
+    "n_plays": 6,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 12,
+     "weeks": [
+      12
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i3",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "PHI",
+    "player": "Arnold Ebiketie",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 46.4,
+    "n_plays": 10,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "player": "Arnold Ebiketie",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Arnold Ebiketie's mean snap share per game, weeks 1-12.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+     ],
+     "n_games": 10
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i4",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "PHI",
+    "player": "Jonathan Jones",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 15.375,
+    "n_plays": 8,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "player": "Jonathan Jones",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jonathan Jones's mean snap share per game, weeks 1-12.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      11
+     ],
+     "n_games": 8
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i5",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "ARI",
+    "player": "Jon Gaines II",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 59.66666666666667,
+    "n_plays": 6,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12,
+      "player": "Jon Gaines II",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jon Gaines's mean snap share per game, weeks 1-12.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "n_games": 6
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o1",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "PHI",
+    "early_downs_only": true,
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 57.263157894736835,
+    "n_plays": 475,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "down": null,
+      "distance": null,
+      "early_downs_only": true
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (early downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o2",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "PHI",
+    "down": 3,
+    "distance": "long",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 96.15384615384616,
+    "n_plays": 78,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "down": 3,
+      "distance": "long",
+      "early_downs_only": false
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (down 3, long distance).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o3",
+   "node": "offense_analyst",
+   "tool": "pass_rate_over_expected",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": -2.515807401921068,
+    "n_plays": 644,
+    "query_meta": {
+     "tool": "pass_rate_over_expected",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "early_downs_only": false
+     },
+     "unit": "percentage_points",
+     "definition": "Mean pass_oe (all downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o4",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "PHI",
+    "feature": "play_action",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 17.74580335731415,
+    "n_plays": 417,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "feature": "play_action"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks with play action (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o5",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "PHI",
+    "feature": "screen",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 4.316546762589928,
+    "n_plays": 417,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "feature": "screen"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks with screen (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o6",
+   "node": "offense_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "PHI",
+    "kind": "target",
+    "top_n": 4,
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": [
+     {
+      "player": "D.Smith",
+      "player_id": "00-0036912",
+      "count": 67,
+      "share": 19.94047619047619
+     },
+     {
+      "player": "M.Lemon",
+      "player_id": "00-0040867",
+      "count": 63,
+      "share": 18.75
+     },
+     {
+      "player": "D.Goedert",
+      "player_id": "00-0034351",
+      "count": 44,
+      "share": 13.095238095238095
+     },
+     {
+      "player": "D.Cooper",
+      "player_id": "00-0040024",
+      "count": 39,
+      "share": 11.607142857142858
+     }
+    ],
+    "n_plays": 336,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "kind": "target",
+      "top_n": 4
+     },
+     "unit": "players",
+     "definition": "Top 4 players by team targets.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o7",
+   "node": "offense_analyst",
+   "tool": "average_depth_of_target",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 8.265536723163843,
+    "n_plays": 354,
+    "query_meta": {
+     "tool": "average_depth_of_target",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "yards",
+     "definition": "Mean air yards per pass attempt.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o8",
+   "node": "offense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "PHI",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 4.845814977973569,
+    "n_plays": 227,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense",
+      "play_kind": "run"
+     },
+     "unit": "percent",
+     "definition": "Percent of run plays gaining 20+ yds (pass) or 10+ yds (run), by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o9",
+   "node": "offense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "PHI",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 6.474820143884892,
+    "n_plays": 417,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "percent",
+     "definition": "Percent of pass plays gaining 20+ yds (pass) or 10+ yds (run), by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o10",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "PHI",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 38.22222222222222,
+    "n_plays": 225,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "direction": "left"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the left.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o11",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "PHI",
+    "direction": "middle",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 24.0,
+    "n_plays": 225,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "direction": "middle"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the middle.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o12",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "PHI",
+    "direction": "right",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 37.77777777777778,
+    "n_plays": 225,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "direction": "right"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the right.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o13",
+   "node": "offense_analyst",
+   "tool": "red_zone_td_rate",
+   "args": {
+    "team": "PHI",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 70.83333333333334,
+    "n_plays": 24,
+    "query_meta": {
+     "tool": "red_zone_td_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Percent of red-zone drives ending in a TD, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o14",
+   "node": "offense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "PHI",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 35.333333333333336,
+    "n_plays": 150,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o15",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "PHI",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": -0.0734169426422108,
+    "n_plays": 417,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o16",
+   "node": "offense_analyst",
+   "tool": "pressure_proxy_rate",
+   "args": {
+    "team": "ARI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 13.740458015267176,
+    "n_plays": 393,
+    "query_meta": {
+     "tool": "pressure_proxy_rate",
+     "args": {
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Pressure proxy: percent of dropbacks with a sack or QB hit (defense). Not true pressure rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o17",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "PHI",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": -0.12004300422321341,
+    "n_plays": 227,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense",
+      "play_kind": "run"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per run play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k1",
+   "node": "special_teams_analyst",
+   "tool": "kicker_summary",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": [
+     {
+      "player": "J.Elliott",
+      "fg_attempts": 14,
+      "fg_made": 13,
+      "longest_made": 59.0,
+      "xp_attempts": 21,
+      "xp_made": 21,
+      "first_week": 1,
+      "last_week": 12
+     }
+    ],
+    "n_plays": 14,
+    "query_meta": {
+     "tool": "kicker_summary",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "players",
+     "definition": "Field goals and extra points by kicker.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k2",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "PHI",
+    "distance": "all",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 92.85714285714286,
+    "n_plays": 14,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "distance": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (all yards).",
+     "weeks": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 8
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k3",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "PHI",
+    "distance": "50_plus",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 100.0,
+    "n_plays": 5,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "distance": "50_plus"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (50 plus yards).",
+     "weeks": [
+      2,
+      4,
+      11,
+      12
+     ],
+     "n_games": 4
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k4",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "PHI",
+    "stat": "net_average",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 42.75,
+    "n_plays": 56,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "stat": "net_average"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting net average.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k5",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "PHI",
+    "stat": "inside_20_rate",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 42.857142857142854,
+    "n_plays": 56,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "stat": "inside_20_rate"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting inside 20 rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k6",
+   "node": "special_teams_analyst",
+   "tool": "kickoff_touchback_rate",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 22.916666666666664,
+    "n_plays": 48,
+    "query_meta": {
+     "tool": "kickoff_touchback_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "percent",
+     "definition": "Percent of kickoffs that are touchbacks.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k7",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "PHI",
+    "kind": "kickoff",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 21.70212765957447,
+    "n_plays": 47,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "kind": "kickoff",
+      "side": "offense"
+     },
+     "unit": "yards",
+     "definition": "Yards per kickoff return, by the return unit.",
+     "weeks": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 10
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k8",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "PHI",
+    "kind": "kickoff",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 25.029411764705884,
+    "n_plays": 34,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "kind": "kickoff",
+      "side": "defense"
+     },
+     "unit": "yards",
+     "definition": "Yards per kickoff return, allowed by the coverage unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12
+     ],
+     "n_games": 10
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k9",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 0.02891654413469084,
+    "n_plays": 303,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k10",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "ARI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": -0.049548171343926056,
+    "n_plays": 323,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i6",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Arnold Ebiketie",
+      "player_id": "00-0038116",
+      "position": "LB",
+      "status": "Out",
+      "injury": "Oblique",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Jonathan Jones",
+      "player_id": "00-0032580",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     }
+    ],
+    "n_plays": 2,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 12,
+     "weeks": [
+      12
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i7",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "ARI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Carson Beck",
+      "player_id": "00-0041561",
+      "position": "QB",
+      "status": "Out",
+      "injury": "Back",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Jon Gaines II",
+      "player_id": "00-0038571",
+      "position": "G",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Zachary Carter",
+      "player_id": "00-0037804",
+      "position": "DT",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "Full Participation in Practice"
+     },
+     {
+      "player": "Cody Simon",
+      "player_id": "00-0040645",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Calf",
+      "practice_status": "Limited Participation in Practice"
+     },
+     {
+      "player": "Hunter Long",
+      "player_id": "00-0037004",
+      "position": "TE",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Karson Sharar",
+      "player_id": "00-0041093",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Groin",
+      "practice_status": "Limited Participation in Practice"
+     }
+    ],
+    "n_plays": 6,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 12,
+     "weeks": [
+      12
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i8",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "PHI",
+    "player": "Arnold Ebiketie",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 46.4,
+    "n_plays": 10,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "player": "Arnold Ebiketie",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Arnold Ebiketie's mean snap share per game, weeks 1-12.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+     ],
+     "n_games": 10
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i9",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "PHI",
+    "player": "Jonathan Jones",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 15.375,
+    "n_plays": 8,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "player": "Jonathan Jones",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jonathan Jones's mean snap share per game, weeks 1-12.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      11
+     ],
+     "n_games": 8
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i10",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "ARI",
+    "player": "Jon Gaines II",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 59.66666666666667,
+    "n_plays": 6,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12,
+      "player": "Jon Gaines II",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jon Gaines's mean snap share per game, weeks 1-12.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "n_games": 6
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o18",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "PHI",
+    "early_downs_only": true,
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 57.263157894736835,
+    "n_plays": 475,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "down": null,
+      "distance": null,
+      "early_downs_only": true
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (early downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o19",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "PHI",
+    "down": 3,
+    "distance": "long",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 96.15384615384616,
+    "n_plays": 78,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "down": 3,
+      "distance": "long",
+      "early_downs_only": false
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (down 3, long distance).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o20",
+   "node": "offense_analyst",
+   "tool": "pass_rate_over_expected",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": -2.515807401921068,
+    "n_plays": 644,
+    "query_meta": {
+     "tool": "pass_rate_over_expected",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "early_downs_only": false
+     },
+     "unit": "percentage_points",
+     "definition": "Mean pass_oe (all downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o21",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "PHI",
+    "feature": "play_action",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 17.74580335731415,
+    "n_plays": 417,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "feature": "play_action"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks with play action (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o22",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "PHI",
+    "feature": "screen",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 4.316546762589928,
+    "n_plays": 417,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "feature": "screen"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks with screen (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o23",
+   "node": "offense_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "PHI",
+    "kind": "target",
+    "top_n": 4,
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": [
+     {
+      "player": "D.Smith",
+      "player_id": "00-0036912",
+      "count": 67,
+      "share": 19.94047619047619
+     },
+     {
+      "player": "M.Lemon",
+      "player_id": "00-0040867",
+      "count": 63,
+      "share": 18.75
+     },
+     {
+      "player": "D.Goedert",
+      "player_id": "00-0034351",
+      "count": 44,
+      "share": 13.095238095238095
+     },
+     {
+      "player": "D.Cooper",
+      "player_id": "00-0040024",
+      "count": 39,
+      "share": 11.607142857142858
+     }
+    ],
+    "n_plays": 336,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "kind": "target",
+      "top_n": 4
+     },
+     "unit": "players",
+     "definition": "Top 4 players by team targets.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o24",
+   "node": "offense_analyst",
+   "tool": "average_depth_of_target",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 8.265536723163843,
+    "n_plays": 354,
+    "query_meta": {
+     "tool": "average_depth_of_target",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "yards",
+     "definition": "Mean air yards per pass attempt.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o25",
+   "node": "offense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "PHI",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 6.474820143884892,
+    "n_plays": 417,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "percent",
+     "definition": "Percent of pass plays gaining 20+ yds (pass) or 10+ yds (run), by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o26",
+   "node": "offense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "PHI",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 4.845814977973569,
+    "n_plays": 227,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense",
+      "play_kind": "run"
+     },
+     "unit": "percent",
+     "definition": "Percent of run plays gaining 20+ yds (pass) or 10+ yds (run), by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o27",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "PHI",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 38.22222222222222,
+    "n_plays": 225,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "direction": "left"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the left.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o28",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "PHI",
+    "direction": "right",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 37.77777777777778,
+    "n_plays": 225,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "direction": "right"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the right.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o29",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "PHI",
+    "direction": "middle",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 24.0,
+    "n_plays": 225,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "direction": "middle"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the middle.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o30",
+   "node": "offense_analyst",
+   "tool": "red_zone_td_rate",
+   "args": {
+    "team": "PHI",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 70.83333333333334,
+    "n_plays": 24,
+    "query_meta": {
+     "tool": "red_zone_td_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Percent of red-zone drives ending in a TD, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o31",
+   "node": "offense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "PHI",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 35.333333333333336,
+    "n_plays": 150,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o32",
+   "node": "offense_analyst",
+   "tool": "pressure_proxy_rate",
+   "args": {
+    "team": "ARI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 13.740458015267176,
+    "n_plays": 393,
+    "query_meta": {
+     "tool": "pressure_proxy_rate",
+     "args": {
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Pressure proxy: percent of dropbacks with a sack or QB hit (defense). Not true pressure rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o33",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "PHI",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": -0.0734169426422108,
+    "n_plays": 417,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o34",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "PHI",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": -0.12004300422321341,
+    "n_plays": 227,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "side": "offense",
+      "play_kind": "run"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per run play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i11",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "PHI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Arnold Ebiketie",
+      "player_id": "00-0038116",
+      "position": "LB",
+      "status": "Out",
+      "injury": "Oblique",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Jonathan Jones",
+      "player_id": "00-0032580",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     }
+    ],
+    "n_plays": 2,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 12,
+     "weeks": [
+      12
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i12",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "ARI",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Carson Beck",
+      "player_id": "00-0041561",
+      "position": "QB",
+      "status": "Out",
+      "injury": "Back",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Jon Gaines II",
+      "player_id": "00-0038571",
+      "position": "G",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Zachary Carter",
+      "player_id": "00-0037804",
+      "position": "DT",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "Full Participation in Practice"
+     },
+     {
+      "player": "Cody Simon",
+      "player_id": "00-0040645",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Calf",
+      "practice_status": "Limited Participation in Practice"
+     },
+     {
+      "player": "Hunter Long",
+      "player_id": "00-0037004",
+      "position": "TE",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Karson Sharar",
+      "player_id": "00-0041093",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Groin",
+      "practice_status": "Limited Participation in Practice"
+     }
+    ],
+    "n_plays": 6,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 12,
+     "weeks": [
+      12
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i13",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "PHI",
+    "player": "Arnold Ebiketie",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 46.4,
+    "n_plays": 10,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "player": "Arnold Ebiketie",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Arnold Ebiketie's mean snap share per game, weeks 1-12.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+     ],
+     "n_games": 10
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i14",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "PHI",
+    "player": "Jonathan Jones",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 15.375,
+    "n_plays": 8,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "PHI",
+      "season": 2026,
+      "through_week": 12,
+      "player": "Jonathan Jones",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jonathan Jones's mean snap share per game, weeks 1-12.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      11
+     ],
+     "n_games": 8
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i15",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "ARI",
+    "player": "Jon Gaines II",
+    "season": 2026,
+    "through_week": 12
+   },
+   "result": {
+    "value": 59.66666666666667,
+    "n_plays": 6,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "ARI",
+      "season": 2026,
+      "through_week": 12,
+      "player": "Jon Gaines II",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jon Gaines's mean snap share per game, weeks 1-12.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "n_games": 6
+    }
+   },
+   "error": null
+  }
+ ],
+ "usage": [
+  {
+   "node": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 615,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 724,
+   "latency_s": 5.240355039015412
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1819,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 6406,
+   "latency_s": 8.307113391114399
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 693,
+   "cache_read_input_tokens": 6406,
+   "cache_creation_input_tokens": 4504,
+   "latency_s": 3.523722339887172
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 5100,
+   "cache_read_input_tokens": 10910,
+   "cache_creation_input_tokens": 1341,
+   "latency_s": 19.957457727054134
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 118,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 3482,
+   "latency_s": 4.74637217191048
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 638,
+   "cache_read_input_tokens": 3482,
+   "cache_creation_input_tokens": 878,
+   "latency_s": 3.3990265300963074
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2952,
+   "cache_read_input_tokens": 4360,
+   "cache_creation_input_tokens": 1032,
+   "latency_s": 12.152267055818811
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1647,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 7908,
+   "latency_s": 9.517832139041275
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4828,
+   "cache_read_input_tokens": 7908,
+   "cache_creation_input_tokens": 4117,
+   "latency_s": 18.21511315787211
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 801,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 4788,
+   "latency_s": 5.160763778025284
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3097,
+   "cache_read_input_tokens": 4788,
+   "cache_creation_input_tokens": 2167,
+   "latency_s": 13.333580303005874
+  },
+  {
+   "node": "matchup_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 4298,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 11621,
+   "latency_s": 18.69456559489481
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 449,
+   "cache_read_input_tokens": 2987,
+   "cache_creation_input_tokens": 1553,
+   "latency_s": 2.259135089116171
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3660,
+   "cache_read_input_tokens": 4540,
+   "cache_creation_input_tokens": 1597,
+   "latency_s": 13.14590563904494
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1544,
+   "cache_read_input_tokens": 7496,
+   "cache_creation_input_tokens": 2206,
+   "latency_s": 6.537394168088213
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 5302,
+   "cache_read_input_tokens": 9702,
+   "cache_creation_input_tokens": 4015,
+   "latency_s": 18.32679508207366
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 544,
+   "cache_read_input_tokens": 2987,
+   "cache_creation_input_tokens": 1748,
+   "latency_s": 3.719738060841337
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3272,
+   "cache_read_input_tokens": 4735,
+   "cache_creation_input_tokens": 1692,
+   "latency_s": 12.93590888590552
+  },
+  {
+   "node": "editor",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 6166,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 6811,
+   "latency_s": 22.99082205002196
+  },
+  {
+   "node": "editor",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 4035,
+   "cache_read_input_tokens": 6811,
+   "cache_creation_input_tokens": 6237,
+   "latency_s": 12.581707496196032
+  }
+ ],
+ "cost_usd": {
+  "total": 0.03592,
+  "by_node": [
+   {
+    "node": "planner",
+    "cost_usd": 0.000398
+   },
+   {
+    "node": "defense_analyst",
+    "cost_usd": 0.005511
+   },
+   {
+    "node": "injury_analyst",
+    "cost_usd": 0.007547
+   },
+   {
+    "node": "offense_analyst",
+    "cost_usd": 0.009194
+   },
+   {
+    "node": "special_teams_analyst",
+    "cost_usd": 0.002867
+   },
+   {
+    "node": "matchup_analyst",
+    "cost_usd": 0.003602
+   },
+   {
+    "node": "editor",
+    "cost_usd": 0.0068
+   }
+  ]
+ }
+}
