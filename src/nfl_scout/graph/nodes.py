@@ -25,7 +25,7 @@ from nfl_scout.graph.state import (
     parse_single,
 )
 from nfl_scout.names import team_name_problems, venue_problems
-from nfl_scout.numbers import check_numbers
+from nfl_scout.numbers import check_numbers, marker_problems
 
 # Model turns per analyst before giving up (each turn may hold several parallel tool calls).
 MAX_TURNS = 12
@@ -293,35 +293,45 @@ def editor(state: ScoutState, llm: LLM) -> dict[str, Any]:
         shorter = Report(**final_json(response))
         if report_words(shorter) < words:
             report = shorter
-    # One request fixes wrong team names and a backwards venue (only checked when the home team
-    # is known, so the eval's runs are unchanged).
-    check = report_checker(r.home, r.opponent if r.home == r.team else r.team)
-    names, venue = check(report)
-    if names or venue:
+    # One request fixes wrong team names, a backwards venue and claim markers that point at the
+    # wrong claim (the last two only checked when the home team is known, so the eval's runs are
+    # unchanged).
+    claims = [c for s in state["sections"].values() for c in s.claims]
+    check = report_checker(r.home, r.opponent if r.home == r.team else r.team, claims)
+    names, venue, markers = check(report)
+    if names or venue or markers:
         retry = [
             *messages,
             {"role": "assistant", "content": report.model_dump_json()},
-            {"role": "user", "content": prompts.editor_fix(names + venue)},
+            {"role": "user", "content": prompts.editor_fix(names + venue + markers)},
         ]
         response, usage = llm.call(
             "editor", system=prompts.EDITOR_SYSTEM, messages=retry, output_schema=REPORT_SCHEMA
         )
         usages.append(usage)
         fixed = Report(**final_json(response))
-        fixed_names, fixed_venue = check(fixed)
-        if len(fixed_names) + len(fixed_venue) < len(names) + len(venue):
-            report, names, venue = fixed, fixed_names, fixed_venue
+        fixed_problems = check(fixed)
+        if sum(map(len, fixed_problems)) < len(names) + len(venue) + len(markers):
+            report, (names, venue, markers) = fixed, fixed_problems
     report = report.model_copy(update={"title": with_week(report.title, r.week)})
-    return {"report": report, "usage": usages, "name_problems": names, "venue_problems": venue}
+    return {
+        "report": report,
+        "usage": usages,
+        "name_problems": names,
+        "venue_problems": venue,
+        "marker_problems": markers,
+    }
 
 
-def report_checker(home: str | None, away: str):
-    """(wrong team names, backwards venues) anywhere in a report, title included."""
+def report_checker(home: str | None, away: str, claims: list | None = None):
+    """(wrong team names, backwards venues, wrong claim markers) in a report. Names and venues
+    are checked in the title too; venues and markers only when the home team is known."""
 
-    def check(report: Report) -> tuple[list[str], list[str]]:
+    def check(report: Report) -> tuple[list[str], list[str], list[str]]:
         text = f"{report.title}\n\n{report.text()}"
         venue = venue_problems(text, home, away) if home else []
-        return team_name_problems(text), venue
+        markers = marker_problems(report.text(), claims or []) if home else []
+        return team_name_problems(text), venue, markers
 
     return check
 

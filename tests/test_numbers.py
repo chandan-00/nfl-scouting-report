@@ -1,7 +1,7 @@
 """Number extractor: every number in report prose, linked to the claim marker that follows it."""
 
 from nfl_scout.graph.state import Claim
-from nfl_scout.numbers import check_numbers, extract_numbers
+from nfl_scout.numbers import check_numbers, extract_numbers, marker_problems
 
 
 def values(text):
@@ -126,3 +126,26 @@ def test_ranked_n_of_32_keeps_the_rank_and_drops_the_league_size():
         ("32", 32.0, "number"),
         ("23", 23.0, "number"),
     ]
+
+
+def test_marker_problems_name_the_claim_that_states_the_number():
+    """The editor once shifted every marker by two: "76.7% [oc5]" where oc7 states 76.7."""
+    claims = [_claim("oc5", 3.2), _claim("oc7", 76.7)]
+    problems = marker_problems("Motion is used on 76.7% of plays [oc5].", claims)
+    assert problems == ['"76.7%" cites [oc5], but oc5 states 3.2 (oc7 states 76.7)']
+
+
+def test_marker_problems_flag_a_marker_with_no_claim():
+    problems = marker_problems("They pass on 50.0% of plays [oc9].", [_claim("oc1", 50.0)])
+    assert problems == ['"50.0%" cites [oc9], which is not a claim (oc1 states 50.0)']
+
+
+def test_marker_problems_ignore_correct_and_unlinked_numbers():
+    text = "They pass on 50.0% of plays [oc1] and rank second in the league."
+    assert marker_problems(text, [_claim("oc1", 50.0)]) == []
+
+
+def test_marker_problems_prefer_a_claim_from_the_same_section():
+    claims = [_claim("oc5", 3.2), _claim("ic8", 76.7), _claim("oc7", 76.7), _claim("mc6", 76.7)]
+    problems = marker_problems("Motion is used on 76.7% of plays [oc5].", claims)
+    assert problems == ['"76.7%" cites [oc5], but oc5 states 3.2 (oc7 states 76.7)']

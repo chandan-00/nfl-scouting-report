@@ -198,3 +198,31 @@ def check_numbers(text: str, claims: Iterable[Claim]) -> list[NumberCheck]:
             status = "ok"
         results.append(NumberCheck(m, status))
     return results
+
+
+def marker_problems(text: str, claims: Iterable[Claim]) -> list[str]:
+    """One message per number whose marker points at the wrong claim or at no claim, naming the
+    claims that do state the number, so the editor can correct the marker. Unlinked numbers
+    are left out: asking for a marker there invites one to be made up."""
+    claims = list(claims)
+    by_id = {c.claim_id: c for c in claims}
+    problems = []
+    for nc in check_numbers(text, claims):
+        if nc.status not in ("value_mismatch", "unknown_claim"):
+            continue
+        m = nc.mention
+        if nc.status == "value_mismatch":
+            stated = by_id[m.claim_id].stated_value
+            msg = f'"{m.text}" cites [{m.claim_id}], but {m.claim_id} states {stated}'
+        else:
+            msg = f'"{m.text}" cites [{m.claim_id}], which is not a claim'
+        matches = [c.claim_id for c in claims if _same(c.stated_value, m)]
+        # A claim from the cited marker's own section ("oc") is the likely one.
+        section = re.match(r"[a-z]+", m.claim_id, re.I).group(0)
+        matches = [cid for cid in matches if cid.startswith(section)] or matches
+        if matches:
+            msg += f" ({', '.join(matches)} {'states' if len(matches) == 1 else 'state'} " + (
+                f"{by_id[matches[0]].stated_value})"
+            )
+        problems.append(msg)
+    return problems
