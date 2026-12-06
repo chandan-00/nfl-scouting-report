@@ -45,6 +45,8 @@ MASKS = [
     # League size: "among 32 teams", "11th of 32" (but "10 of 32 attempts" is a count).
     re.compile(r"\b(?:all\s+)?32\s+(?:NFL\s+)?teams\b", re.I),
     re.compile(r"(?<=st|nd|rd|th)\s+(?:of|out\s+of)\s+32\b", re.I),
+    # "ranked 23 of 32": a plain-number rank; only the "of 32" part is masked.
+    re.compile(r"\brank(?:ed|s|ing)?\s+\d+(?P<mask>\s+(?:of|out\s+of)\s+32)\b", re.I),
 ]
 
 _WORD_ORD = "first second third fourth fifth sixth seventh eighth ninth tenth".split()
@@ -78,9 +80,18 @@ class NumberCheck:
     status: Status
 
 
+def _blank(m: re.Match) -> str:
+    """Spaces over the match, or over only its `mask` group when the pattern has one."""
+    if "mask" not in m.re.groupindex:
+        return " " * len(m.group(0))
+    start, end = m.span("mask")
+    s0 = m.start()
+    return m.group(0)[: start - s0] + " " * (end - start) + m.group(0)[end - s0 :]
+
+
 def _mask(text: str) -> str:
     for pattern in MASKS:
-        text = pattern.sub(lambda m: " " * len(m.group(0)), text)
+        text = pattern.sub(_blank, text)
     return text
 
 

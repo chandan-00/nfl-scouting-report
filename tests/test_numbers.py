@@ -119,3 +119,10 @@ def test_a_count_out_of_32_is_still_a_number():
         ("10", 10.0, "number"),
         ("32", 32.0, "number"),
     ]
+
+
+def test_ranked_n_of_32_keeps_the_rank_and_drops_the_league_size():
+    assert values("Ranked 32 of 32 [dc3] and ranks 23 out of 32 teams [dc17].") == [
+        ("32", 32.0, "number"),
+        ("23", 23.0, "number"),
+    ]
