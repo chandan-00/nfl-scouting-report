@@ -6,7 +6,7 @@ from typing import Literal
 
 import duckdb
 
-from nfl_scout.tools.base import PLAYS_CTE, Measure, measure_plays, tool
+from nfl_scout.tools.base import PLAYS_CTE, Measure, full_names, measure_plays, tool
 
 Distance = Literal["short", "medium", "long"]
 UsageKind = Literal["target", "rush"]
@@ -193,7 +193,8 @@ def player_share(
         _params(team, season, through_week, pid=pid),
         f"{name}'s percent of team {kind}s.",
     )
-    m.meta["player"] = {"id": pid, "name": name, "count": count}
+    full = full_names(con, [pid]).get(pid)
+    m.meta["player"] = {"id": pid, "name": name, "full_name": full, "count": count}
     return m
 
 
@@ -220,10 +221,12 @@ def usage_leaders(
     """
     rows = con.execute(sql, _params(team, season, through_week)).fetchall()
     total = int(rows[0][3]) if rows else 0
+    full = full_names(con, [pid for pid, *_ in rows[:top_n]])
     leaders = [
-        {"player": name, "player_id": pid, "count": n, "share": 100.0 * n / total}
+        {"player": name, "full_name": full.get(pid), "player_id": pid, "count": n,
+         "share": 100.0 * n / total}
         for pid, name, n, _, _ in rows[:top_n]
-    ]
+    ]  # fmt: skip
     weeks = sorted({w for *_, ws in rows for w in ws})
     meta = {"definition": f"Top {top_n} players by team {kind}s.", "weeks": weeks}
     return Measure(leaders, total, meta)

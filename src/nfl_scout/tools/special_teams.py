@@ -10,7 +10,7 @@ from typing import Literal
 
 import duckdb
 
-from nfl_scout.tools.base import Measure, Side, run_query, tool
+from nfl_scout.tools.base import Measure, Side, full_names, run_query, tool
 
 FgDistance = Literal["all", "under_40", "40_to_49", "50_plus"]
 PuntStat = Literal["gross_average", "net_average", "inside_20_rate", "touchback_rate"]
@@ -90,7 +90,7 @@ def kicker_summary(
     n_plays is the team's field goal attempts."""
     sql = f"""
         {KICKS_CTE}
-        SELECT k.kicker_player_name,
+        SELECT k.kicker_player_name, any_value(k.kicker_player_id),
                count(*) FILTER (WHERE k.play_type = 'field_goal'),
                count(*) FILTER (WHERE k.play_type = 'field_goal'
                                 AND k.field_goal_result = 'made'),
@@ -103,13 +103,15 @@ def kicker_summary(
         FROM kicks k
         WHERE k.play_type IN ('field_goal', 'extra_point') AND k.posteam = $team
           AND k.kicker_player_name IS NOT NULL
-        GROUP BY 1 ORDER BY 7, 1
+        GROUP BY 1 ORDER BY 8, 1
     """
     rows = con.execute(sql, _params(team, season, through_week)).fetchall()
+    full = full_names(con, [pid for _, pid, *_ in rows])
     kickers = [
-        {"player": name, "fg_attempts": fga, "fg_made": fgm, "longest_made": long_,
-         "xp_attempts": xpa, "xp_made": xpm, "first_week": first, "last_week": last}
-        for name, fga, fgm, long_, xpa, xpm, first, last in rows
+        {"player": name, "full_name": full.get(pid), "fg_attempts": fga, "fg_made": fgm,
+         "longest_made": long_, "xp_attempts": xpa, "xp_made": xpm, "first_week": first,
+         "last_week": last}
+        for name, pid, fga, fgm, long_, xpa, xpm, first, last in rows
     ]  # fmt: skip
     weeks = sorted({w for *_, first, last in rows for w in range(first, last + 1)})
     meta = {"definition": "Field goals and extra points by kicker.", "weeks": weeks}

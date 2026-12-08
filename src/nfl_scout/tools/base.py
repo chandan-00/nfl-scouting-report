@@ -153,6 +153,20 @@ def run_query(con: duckdb.DuckDBPyConnection, sql: str, params: dict[str, Any]) 
     return con.execute(sql, {k: v for k, v in params.items() if k in used}).fetchone()
 
 
+def full_names(con: duckdb.DuckDBPyConnection, ids: list[str | None]) -> dict[str, str]:
+    """Roster names ("Khalil Shakir") by gsis id. Play-by-play only has "K.Shakir", and analysts
+    given only an initial have guessed the first name. A name isn't play data, so no week cut."""
+    ids = [i for i in ids if i]
+    if not ids:
+        return {}
+    rows = con.execute(
+        "SELECT gsis_id, any_value(full_name ORDER BY season DESC, week DESC) FROM rosters_weekly "
+        "WHERE gsis_id IN (SELECT unnest($ids)) AND full_name IS NOT NULL GROUP BY 1",
+        {"ids": ids},
+    ).fetchall()
+    return dict(rows)
+
+
 def measure_plays(
     con: duckdb.DuckDBPyConnection,
     value_sql: str,

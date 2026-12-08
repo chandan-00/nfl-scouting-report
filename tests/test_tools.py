@@ -220,7 +220,12 @@ def test_player_share_by_name_or_id(con):
     assert (by_id.value, by_id.n_plays) == (approx(50.0), 4)
     by_name = t.player_share("KC", 2026, 1, player="w.one", kind="target", con=con)
     assert by_name.value == approx(50.0)
-    assert by_name.query_meta["player"] == {"id": "00-WR1", "name": "W.One", "count": 2}
+    assert by_name.query_meta["player"] == {
+        "id": "00-WR1",
+        "name": "W.One",
+        "full_name": None,
+        "count": 2,
+    }
     rush = t.player_share("KC", 2026, 1, player="R.One", kind="rush", con=con)
     assert (rush.value, rush.n_plays) == (approx(100.0), 1)
 
@@ -244,9 +249,11 @@ def test_usage_leaders(con):
     build_db(con, [{}, two, two, {}, two])
     r = t.usage_leaders("KC", 2026, 1, kind="target", con=con)
     assert r.value == [
-        {"player": "T.Two", "player_id": "00-TE1", "count": 3, "share": approx(60.0)},
-        {"player": "W.One", "player_id": "00-WR1", "count": 2, "share": approx(40.0)},
-    ]
+        {"player": "T.Two", "full_name": None, "player_id": "00-TE1", "count": 3,
+         "share": approx(60.0)},
+        {"player": "W.One", "full_name": None, "player_id": "00-WR1", "count": 2,
+         "share": approx(40.0)},
+    ]  # fmt: skip
     assert r.n_plays == 5
 
 
@@ -412,3 +419,13 @@ def test_league_rank_ignores_splits_the_metric_does_not_take_and_says_so(con):
     assert r.value == plain.value
     assert r.query_meta["ignored_splits"] == ["direction"]
     assert r.query_meta["metric_args"] == {}
+
+
+def test_player_tools_give_the_roster_full_name(con):
+    """Play-by-play says "K.Shakir"; analysts guessed first names from the initial ("Keiland")."""
+    roster = [{"gsis_id": "00-WR1", "full_name": "Khalil Shakir"}]
+    build_db(con, [{"receiver_player_name": "K.Shakir"}], roster=roster)
+    leaders = t.usage_leaders("KC", 2026, 1, kind="target", con=con)
+    assert leaders.value[0]["full_name"] == "Khalil Shakir"
+    share = t.player_share("KC", 2026, 1, player="K.Shakir", kind="target", con=con)
+    assert share.query_meta["player"]["full_name"] == "Khalil Shakir"

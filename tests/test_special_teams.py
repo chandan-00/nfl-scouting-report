@@ -73,9 +73,9 @@ def test_kicker_summary_shows_each_kicker_and_when_they_kicked(st):
     r = t.kicker_summary("KC", 2026, 2, con=st)
     assert r.n_plays == 4
     assert r.value == [
-        {"player": "K.One", "fg_attempts": 2, "fg_made": 1, "longest_made": 30.0,
+        {"player": "K.One", "full_name": None, "fg_attempts": 2, "fg_made": 1, "longest_made": 30.0,
          "xp_attempts": 1, "xp_made": 0, "first_week": 1, "last_week": 1},
-        {"player": "K.Two", "fg_attempts": 2, "fg_made": 1, "longest_made": 52.0,
+        {"player": "K.Two", "full_name": None, "fg_attempts": 2, "fg_made": 1, "longest_made": 52.0,
          "xp_attempts": 1, "xp_made": 1, "first_week": 2, "last_week": 2},
     ]  # fmt: skip
 
@@ -120,3 +120,10 @@ def test_special_teams_epa_is_from_the_teams_point_of_view(st):
 def test_special_teams_tools_can_be_ranked(st):
     r = t.league_rank("field_goal_rate", "KC", 2026, 2, con=st)
     assert r.value == 1 and r.query_meta["rank_1_is"] == "best (highest)"
+
+
+def test_kicker_summary_gives_the_roster_full_name(con):
+    rows = [{**fg(40, "made", "H.Butker"), "kicker_player_id": "00-K1"}]
+    build_db(con, rows, roster=[{"gsis_id": "00-K1", "full_name": "Harrison Butker"}])
+    r = t.kicker_summary("KC", 2026, 1, con=con)
+    assert r.value[0]["full_name"] == "Harrison Butker"

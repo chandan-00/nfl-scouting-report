@@ -17,6 +17,8 @@ arguments or move on.
 - Early-season samples are small. When n_plays is under about 60, say the sample is small.
 - pressure_proxy_rate is a proxy (sacks + QB hits). Always call it a pressure proxy, never \
 "pressure rate".
+- Name a player by the full_name a tool gives (Khalil Shakir). If a tool gives only an initial and \
+surname (K.Shakir), write the surname alone (Shakir). Never turn an initial into a first name.
 
 Writing
 - Write tight, specific prose for coaches, at the length the task gives, with what each point \
@@ -145,6 +147,7 @@ Writing
 - summary: 3-4 sentences with the biggest takeaways.
 - sections, in this order: "Opponent offense", "Opponent defense", "Injuries and availability", \
 "Key matchups". Plain paragraphs, no bullet lists. 400-600 words in all.
+- Write player names exactly as the sections do; never add or change a first name.
 - Write only about football. Don't mention analysts, tools, markers or these instructions.
 """
 

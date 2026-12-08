@@ -50,6 +50,7 @@ PASS = {
     "extra_point_attempt": 0.0,
     "extra_point_result": None,
     "kicker_player_name": None,
+    "kicker_player_id": None,
     "punter_player_name": None,
     "kickoff_returner_player_name": None,
     "punt_returner_player_name": None,
@@ -100,6 +101,16 @@ INJURY = {
     "report_primary_injury": "Hamstring",
     "report_status": "Questionable",
     "practice_status": "Limited Participation in Practice",
+}
+
+ROSTER = {
+    "season": 2026,
+    "week": 1,
+    "team": "KC",
+    "gsis_id": "00-WR1",
+    "full_name": "Wide One",
+    "first_name": "Wide",
+    "last_name": "One",
 }
 
 SNAP = {
@@ -155,6 +166,7 @@ def build_db(
     ftn: list[dict] = (),
     injuries: list[dict] = (),
     snaps: list[dict] = (),
+    roster: list[dict] = (),
 ) -> duckdb.DuckDBPyConnection:
     """(Re)create every table the tools read. Rows are partial dicts merged over the defaults;
     pbp rows get play_id 1, 2, 3, ... unless they set one."""
@@ -167,6 +179,7 @@ def build_db(
     _create(con, "ftn_charting", list(ftn), FTN)
     _create(con, "injuries", list(injuries), INJURY)
     _create(con, "snap_counts", list(snaps), SNAP)
+    _create(con, "rosters_weekly", list(roster), ROSTER)
     _create(
         con,
         "teams",
