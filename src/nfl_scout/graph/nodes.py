@@ -24,7 +24,12 @@ from nfl_scout.graph.state import (
     parse_section,
     parse_single,
 )
-from nfl_scout.names import team_name_problems, venue_problems
+from nfl_scout.names import (
+    player_name_problems,
+    players_in_results,
+    team_name_problems,
+    venue_problems,
+)
 from nfl_scout.numbers import check_numbers, marker_problems
 
 # Model turns per analyst before giving up (each turn may hold several parallel tool calls).
@@ -293,17 +298,18 @@ def editor(state: ScoutState, llm: LLM) -> dict[str, Any]:
         shorter = Report(**final_json(response))
         if report_words(shorter) < words:
             report = shorter
-    # One request fixes wrong team names, a backwards venue and claim markers that point at the
-    # wrong claim (the last two only checked when the home team is known, so the eval's runs are
-    # unchanged).
+    # One request fixes wrong team names, a backwards venue, claim markers that point at the wrong
+    # claim and invented player first names (all but team names only checked when the home team
+    # is known, so the eval's runs are unchanged).
     claims = [c for s in state["sections"].values() for c in s.claims]
-    check = report_checker(r.home, r.opponent if r.home == r.team else r.team, claims)
-    names, venue, markers = check(report)
-    if names or venue or markers:
+    players = players_in_results([c.result for c in state.get("tool_calls", [])])
+    check = report_checker(r.home, r.opponent if r.home == r.team else r.team, claims, players)
+    problems = check(report)
+    if any(problems):
         retry = [
             *messages,
             {"role": "assistant", "content": report.model_dump_json()},
-            {"role": "user", "content": prompts.editor_fix(names + venue + markers)},
+            {"role": "user", "content": prompts.editor_fix([p for ps in problems for p in ps])},
         ]
         response, usage = llm.call(
             "editor", system=prompts.EDITOR_SYSTEM, messages=retry, output_schema=REPORT_SCHEMA
@@ -311,8 +317,9 @@ def editor(state: ScoutState, llm: LLM) -> dict[str, Any]:
         usages.append(usage)
         fixed = Report(**final_json(response))
         fixed_problems = check(fixed)
-        if sum(map(len, fixed_problems)) < len(names) + len(venue) + len(markers):
-            report, (names, venue, markers) = fixed, fixed_problems
+        if sum(map(len, fixed_problems)) < sum(map(len, problems)):
+            report, problems = fixed, fixed_problems
+    names, venue, markers, player_names = problems
     report = report.model_copy(update={"title": with_week(report.title, r.week)})
     return {
         "report": report,
@@ -320,18 +327,23 @@ def editor(state: ScoutState, llm: LLM) -> dict[str, Any]:
         "name_problems": names,
         "venue_problems": venue,
         "marker_problems": markers,
+        "player_problems": player_names,
     }
 
 
-def report_checker(home: str | None, away: str, claims: list | None = None):
-    """(wrong team names, backwards venues, wrong claim markers) in a report. Names and venues
-    are checked in the title too; venues and markers only when the home team is known."""
+def report_checker(
+    home: str | None, away: str, claims: list | None = None, players: list[str] | None = None
+):
+    """(wrong team names, backwards venues, wrong claim markers, invented player first names) in
+    a report. Names are checked in the title too; all but team names only when the home team is
+    known."""
 
-    def check(report: Report) -> tuple[list[str], list[str], list[str]]:
+    def check(report: Report) -> tuple[list[str], list[str], list[str], list[str]]:
         text = f"{report.title}\n\n{report.text()}"
         venue = venue_problems(text, home, away) if home else []
         markers = marker_problems(report.text(), claims or []) if home else []
-        return team_name_problems(text), venue, markers
+        player_names = player_name_problems(text, players or []) if home else []
+        return team_name_problems(text), venue, markers, player_names
 
     return check
 

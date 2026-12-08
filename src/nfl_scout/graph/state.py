@@ -127,6 +127,7 @@ class ScoutState(TypedDict, total=False):
     name_problems: list[str]  # wrong team names left in the final report
     venue_problems: list[str]  # backwards venues left in the final report (live runs only)
     marker_problems: list[str]  # claim markers left pointing at the wrong claim (live runs only)
+    player_problems: list[str]  # invented player first names left in the report (live runs only)
     tool_calls: Annotated[list[ToolCall], operator.add]
     usage: Annotated[list[Usage], operator.add]
 

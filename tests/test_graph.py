@@ -729,6 +729,39 @@ def test_editor_skips_the_marker_check_without_a_home_team(con):
     assert out["marker_problems"] == []
 
 
+def test_editor_asks_once_to_fix_an_invented_player_first_name(con):
+    build_db(con, [{}, {**RUN}], injuries=[{}])  # the injury report lists "Wide One"
+    scripts = _scripts()
+    bad = _long_report(300, title="DEN at KC, Week 2")
+    bad["summary"] = "KC drops back on 50.0% of plays [oc1]; Wade One is questionable."
+    scripts["editor"] = [
+        text_response(bad),
+        text_response(_long_report(300, title="DEN at KC, Week 2")),
+    ]
+    client = FakeClient(scripts)
+    out = _run_home(con, client)
+
+    editor_calls = [
+        r for r in client.requests if "<role>editor</role>" in r["messages"][0]["content"]
+    ]
+    assert len(editor_calls) == 2
+    assert '"Wade One" is not a player' in editor_calls[1]["messages"][-1]["content"]
+    assert "write Wide One" in editor_calls[1]["messages"][-1]["content"]
+    assert out["player_problems"] == []
+
+
+def test_editor_skips_the_player_name_check_without_a_home_team(con):
+    """The eval's requests have no home team: their runs must not change."""
+    build_db(con, [{}, {**RUN}], injuries=[{}])
+    scripts = _scripts()
+    bad = _long_report(300)
+    bad["summary"] = "KC drops back on 50.0% of plays [oc1]; Wade One is questionable."
+    scripts["editor"] = [text_response(bad)]
+    out = _run(con, FakeClient(scripts))
+    assert sum(u.node == "editor" for u in out["usage"]) == 1
+    assert out["player_problems"] == []
+
+
 # --- Special teams (live reports only) ----------------------------------------------------------
 
 
