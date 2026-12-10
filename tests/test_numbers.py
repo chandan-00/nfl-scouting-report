@@ -149,3 +149,8 @@ def test_marker_problems_prefer_a_claim_from_the_same_section():
     claims = [_claim("oc5", 3.2), _claim("ic8", 76.7), _claim("oc7", 76.7), _claim("mc6", 76.7)]
     problems = marker_problems("Motion is used on 76.7% of plays [oc5].", claims)
     assert problems == ['"76.7%" cites [oc5], but oc5 states 3.2 (oc7 states 76.7)']
+
+
+def test_a_distance_range_in_words_is_a_threshold():
+    text = "He made 66.7% from 50 yards and beyond [kc3] and 90.0% [kc4] from 40 yards or longer."
+    assert values(text) == [("66.7%", 66.7, "percent"), ("90.0%", 90.0, "percent")]
