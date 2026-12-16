@@ -154,3 +154,12 @@ def test_marker_problems_prefer_a_claim_from_the_same_section():
 def test_a_distance_range_in_words_is_a_threshold():
     text = "He made 66.7% from 50 yards and beyond [kc3] and 90.0% [kc4] from 40 yards or longer."
     assert values(text) == [("66.7%", 66.7, "percent"), ("90.0%", 90.0, "percent")]
+
+
+def test_a_kick_distance_band_is_a_threshold():
+    text = "He is 66.7% [kc4] from beyond 50 and 57.1% [kc5] from 40 to 49 yards, 9 attempts [kc6]."
+    assert values(text) == [
+        ("66.7%", 66.7, "percent"),
+        ("57.1%", 57.1, "percent"),
+        ("9", 9.0, "number"),
+    ]

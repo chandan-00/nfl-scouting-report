@@ -36,6 +36,9 @@ MASKS = [
     re.compile(r"\d+(?:\+|-plus\b|\s+or\s+more\b)", re.I),
     # Distance ranges in words: "from 50 yards and beyond", "40 yards or longer".
     re.compile(r"\b\d+\s+yards?\s+(?:and|or)\s+(?:beyond|longer|more|out)\b", re.I),
+    # Kick distance bands: "from beyond 50", "from 40 to 49 yards".
+    re.compile(r"\bbeyond\s+\d+\b", re.I),
+    re.compile(r"\bfrom\s+\d+\s+to\s+\d+\s+yards?\b", re.I),
     re.compile(r"#\d+"),  # jersey numbers
     # Yard lines: "inside the 20", "inside the opponent's 20", "reaching the 20-yard line".
     re.compile(
