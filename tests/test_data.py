@@ -115,15 +115,16 @@ def test_ftn_coverage_counts_unmatched_plays(con):
     assert fields["n_blitzers"] == 1.0
 
 
-def test_concat_seasons_unifies_timezone_labels():
-    """nflverse's 2026 FTN file labels timestamps "Etc/UTC" while 2025 says "UTC", and polars
-    won't combine the two. Both are UTC, so the seasons are combined as plain UTC."""
+@pytest.mark.parametrize("label_2025", ["UTC", None])
+def test_concat_seasons_unifies_timezone_labels(label_2025):
+    """nflverse's 2026 FTN file labels timestamps "Etc/UTC" while 2025 has said "UTC" and, later,
+    nothing. Polars won't combine them. All are UTC, so the seasons are combined as plain UTC."""
     from datetime import datetime
 
     def season(year, tz):
         stamp = pl.Series([datetime(2026, 12, 1)]).dt.replace_time_zone(tz)
         return pl.DataFrame({"season": [year], "date_pulled": stamp})
 
-    df = concat_seasons([season(2025, "UTC"), season(2026, "Etc/UTC")])
+    df = concat_seasons([season(2025, label_2025), season(2026, "Etc/UTC")])
     assert df.height == 2
     assert df.schema["date_pulled"] == pl.Datetime("us", "UTC")

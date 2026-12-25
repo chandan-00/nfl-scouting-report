@@ -31,13 +31,15 @@ SEASONAL_TABLES: dict[str, Callable[[list[int]], pl.DataFrame]] = {
 
 def concat_seasons(frames: list[pl.DataFrame]) -> pl.DataFrame:
     """Combine one frame per season. nflverse labels the same UTC timestamps "UTC" in one season's
-    file and "Etc/UTC" in another, which polars refuses to combine, so all become "UTC"."""
+    file, "Etc/UTC" in another and nothing in a third, which polars refuses to combine, so all
+    become "UTC"."""
+
+    def as_utc(name: str, dtype: pl.Datetime) -> pl.Expr:
+        dt = pl.col(name).dt
+        return dt.convert_time_zone("UTC") if dtype.time_zone else dt.replace_time_zone("UTC")
+
     unified = [
-        df.with_columns(
-            pl.col(c).dt.convert_time_zone("UTC")
-            for c, t in df.schema.items()
-            if isinstance(t, pl.Datetime) and t.time_zone is not None
-        )
+        df.with_columns(as_utc(c, t) for c, t in df.schema.items() if isinstance(t, pl.Datetime))
         for df in frames
     ]
     return pl.concat(unified, how="diagonal_relaxed")
