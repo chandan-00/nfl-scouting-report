@@ -71,6 +71,7 @@ def save_run(
         "venue_problems": out.get("venue_problems", []),
         "marker_problems": out.get("marker_problems", []),
         "player_problems": out.get("player_problems", []),
+        "editor_retries": out.get("editor_retries", []),
         "tool_calls": _plain(out.get("tool_calls", [])),
         "usage": _plain(out.get("usage", [])),
         # by_node is a table (one row per node), so pd.DataFrame(by_node) reads it directly.

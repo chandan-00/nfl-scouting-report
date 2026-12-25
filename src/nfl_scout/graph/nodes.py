@@ -282,6 +282,7 @@ def editor(state: ScoutState, llm: LLM) -> dict[str, Any]:
         "editor", system=prompts.EDITOR_SYSTEM, messages=messages, output_schema=REPORT_SCHEMA
     )
     report, usages = Report(**final_json(response)), [usage]
+    retries: list[dict[str, Any]] = []  # why each extra editor call was made, for the run file
     words = report_words(report)
     special_teams = "special_teams_analyst" in state["sections"]
     if words > (EDITOR_MAX_WORDS_ST if special_teams else EDITOR_MAX_WORDS):
@@ -296,7 +297,9 @@ def editor(state: ScoutState, llm: LLM) -> dict[str, Any]:
         )
         usages.append(usage)
         shorter = Report(**final_json(response))
-        if report_words(shorter) < words:
+        kept = report_words(shorter) < words
+        retries.append({"reason": "shorten", "words": words, "kept": kept})
+        if kept:
             report = shorter
     # One request fixes wrong team names, a backwards venue, claim markers that point at the wrong
     # claim and invented player first names (all but team names only checked when the home team
@@ -317,7 +320,11 @@ def editor(state: ScoutState, llm: LLM) -> dict[str, Any]:
         usages.append(usage)
         fixed = Report(**final_json(response))
         fixed_problems = check(fixed)
-        if sum(map(len, fixed_problems)) < sum(map(len, problems)):
+        kept = sum(map(len, fixed_problems)) < sum(map(len, problems))
+        kinds = ("names", "venue", "markers", "player_names")
+        sent = {k: ps for k, ps in zip(kinds, problems, strict=True) if ps}
+        retries.append({"reason": "fix", "problems": sent, "kept": kept})
+        if kept:
             report, problems = fixed, fixed_problems
     names, venue, markers, player_names = problems
     report = report.model_copy(update={"title": with_week(report.title, r.week)})
@@ -328,6 +335,7 @@ def editor(state: ScoutState, llm: LLM) -> dict[str, Any]:
         "venue_problems": venue,
         "marker_problems": markers,
         "player_problems": player_names,
+        "editor_retries": retries,
     }
 
 

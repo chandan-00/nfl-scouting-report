@@ -715,6 +715,26 @@ def test_editor_asks_once_to_fix_a_wrong_claim_marker(con):
     assert "cites [oc9], which is not a claim (oc1" in editor_calls[1]["messages"][-1]["content"]
     assert "[oc1]" in out["report"].summary
     assert out["marker_problems"] == []
+    (retry,) = out["editor_retries"]
+    assert retry["reason"] == "fix" and retry["kept"]
+    assert "cites [oc9]" in retry["problems"]["markers"][0]
+    assert set(retry["problems"]) == {"markers"}  # only the checks that fired
+
+
+def test_editor_logs_a_request_to_shorten(con):
+    build_db(con, [{}, {**RUN}])
+    scripts = _scripts()
+    scripts["editor"] = [text_response(_long_report(900)), text_response(_long_report(950))]
+    out = _run(con, FakeClient(scripts))
+    (retry,) = out["editor_retries"]
+    assert retry["reason"] == "shorten" and retry["words"] > 750
+    assert not retry["kept"]  # the second report was longer
+
+
+def test_editor_logs_no_retries_when_the_first_report_is_clean(con):
+    build_db(con, [{}, {**RUN}])
+    out = _run(con, FakeClient(_scripts()))
+    assert out["editor_retries"] == []
 
 
 def test_editor_skips_the_marker_check_without_a_home_team(con):

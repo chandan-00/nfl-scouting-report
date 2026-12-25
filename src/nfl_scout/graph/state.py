@@ -128,6 +128,7 @@ class ScoutState(TypedDict, total=False):
     venue_problems: list[str]  # backwards venues left in the final report (live runs only)
     marker_problems: list[str]  # claim markers left pointing at the wrong claim (live runs only)
     player_problems: list[str]  # invented player first names left in the report (live runs only)
+    editor_retries: list[dict[str, Any]]  # each extra editor call: shorten or fix, and why
     tool_calls: Annotated[list[ToolCall], operator.add]
     usage: Annotated[list[Usage], operator.add]
 
