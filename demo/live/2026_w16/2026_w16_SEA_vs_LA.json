@@ -1,0 +1,8550 @@
+{
+ "config": "full_st",
+ "repeat": 1,
+ "created_at": "2026-12-25T22:01:02+00:00",
+ "models": {
+  "planner": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "offense_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "defense_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "injury_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "matchup_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  },
+  "fact_checker": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "editor": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  },
+  "single_agent": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  }
+ },
+ "max_revision_loops": 2,
+ "request": {
+  "team": "SEA",
+  "opponent": "LA",
+  "season": 2026,
+  "week": 16,
+  "home": "SEA",
+  "through_week": 15
+ },
+ "plan": {
+  "offense_focus": [
+   "Does LA lean on pass or run on early downs and by distance, and how often does it throw play action, motion, screens or RPOs against SEA's likely looks?",
+   "Where is LA's EPA and success rate strongest by down and distance, and which of its plays generate explosives?",
+   "How deep does LA's target distribution go, and which receivers absorb the most target share that SEA's secondary must account for?",
+   "Does LA convert third downs and red zone trips efficiently enough that SEA must force field goals instead of touchdowns?",
+   "Does LA run to the left, right, or middle, and how many defenders does it typically face in the box?"
+  ],
+  "defense_focus": [
+   "How much pass rate over expected does LA's defense allow, and where do opponents' EPA and success rate spike?",
+   "Does LA's defense blitz often enough to create pressure, and what do sacks plus QB hits show about its pass rush?",
+   "Which run directions and box counts does LA's defense concede most, and how do its league ranks compare on rushing EPA?",
+   "How well does LA's defense limit explosive plays and deep targets, and where does it rank on third down and red zone defense?",
+   "What do LA's league ranks in pass defense suggest about how SEA's offense should attack its secondary on early downs?"
+  ],
+  "injury_focus": [
+   "Who is on LA's latest injury report, and how do their snap shares and target or rush shares change LA's offensive plan?",
+   "Who on SEA's latest injury report is limited or out, and how do SEA's target and rush shares shift if they miss time?",
+   "Which LA defensive starters are injured or limited, and how would their absence change the snap share distribution and pressure proxy?",
+   "Which SEA defensive starters are injured or limited, and do the snap shares of backups suggest weaker run or pass defense against LA?",
+   "Are any key LA or SEA players trending toward playing through an injury, and what would that do to rates like play action or red zone usage?"
+  ]
+ },
+ "draft": {
+  "defense_analyst": {
+   "role": "defense_analyst",
+   "prose": "LA's defense has been stingy against the run, allowing -0.08 EPA per carry [dc1] over 309 run plays [dc2]. Its run-game exposure is up the middle: LA ranks 1st in share of runs going middle [dc3], and it puts 6.6 defenders in the box on runs [dc4] versus 6.1 on passes [dc5]. Against the pass it allows -0.03 EPA per dropback [dc6] over 490 plays [dc7], and its overall EPA ranks 6th in the league [dc8]. Success allowed is 42.6% [dc9], 11th in the league [dc10], and explosive plays allowed are 7.4% [dc11]. Seattle should expect to see the middle of the box stacked, so attack the edges and use play-action to hold the second level.\n\nLA blitzes often: 28.4% of dropbacks see five or more rushers [dc12], averaging 4.4 rushers per dropback [dc13]. Its pressure proxy is 11.2% [dc14] with a 5.3% sack rate [dc15]. Seattle's offense has given up a pressure proxy of 18.7% of dropbacks [dc16], so the protection plan against the fifth rusher is the key early-down question.\n\nOn third down LA allows conversions on 35.5% of attempts [dc17] over 169 plays [dc18]. It has allowed touchdowns on 54.1% of red-zone drives [dc19], but that is on just 37 drives [dc20], a small sample.",
+   "claims": [
+    {
+     "claim_id": "dc1",
+     "text": "LA defense EPA per run play allowed",
+     "stated_value": -0.08,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc2",
+     "text": "LA defense run plays sample size for EPA allowed",
+     "stated_value": 309.0,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc3",
+     "text": "LA defense share of runs faced going middle, league rank (1 = highest)",
+     "stated_value": 1.0,
+     "tool_call_id": "d21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc4",
+     "text": "LA defense average defenders in the box on run plays",
+     "stated_value": 6.6,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc5",
+     "text": "LA defense average defenders in the box on pass plays",
+     "stated_value": 6.1,
+     "tool_call_id": "d22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc6",
+     "text": "LA defense EPA per pass play allowed",
+     "stated_value": -0.03,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc7",
+     "text": "LA defense pass plays sample size for EPA allowed",
+     "stated_value": 490.0,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc8",
+     "text": "LA defense overall EPA per play allowed, league rank (1 = best)",
+     "stated_value": 6.0,
+     "tool_call_id": "d13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc9",
+     "text": "LA defense success rate allowed, all plays",
+     "stated_value": 42.6,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc10",
+     "text": "LA defense success rate allowed, league rank (1 = best)",
+     "stated_value": 11.0,
+     "tool_call_id": "d23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc11",
+     "text": "LA defense explosive play rate allowed, all plays",
+     "stated_value": 7.4,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc12",
+     "text": "LA defense blitz rate: share of dropbacks with 5+ rushers",
+     "stated_value": 28.4,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc13",
+     "text": "LA defense average pass rushers per dropback",
+     "stated_value": 4.4,
+     "tool_call_id": "d6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc14",
+     "text": "LA defense pressure proxy (sacks plus QB hits) per dropback",
+     "stated_value": 11.2,
+     "tool_call_id": "d7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc15",
+     "text": "LA defense sack rate per dropback",
+     "stated_value": 5.3,
+     "tool_call_id": "d8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc16",
+     "text": "SEA offense pressure proxy (sacks plus QB hits) allowed per dropback",
+     "stated_value": 18.7,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc17",
+     "text": "LA defense third-down conversion rate allowed",
+     "stated_value": 35.5,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc18",
+     "text": "LA defense third-down plays sample size",
+     "stated_value": 169.0,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc19",
+     "text": "LA defense red-zone drive TD rate allowed",
+     "stated_value": 54.1,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc20",
+     "text": "LA defense red-zone drives sample size",
+     "stated_value": 37.0,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "injury_analyst": {
+   "role": "injury_analyst",
+   "prose": "LA's latest report lists Josh Wallace Out [ic1] with a hamstring and Omar Speights Out [ic2] with a knee. Myles Garrett is Questionable [ic3] after averaging 60.1% of snaps [ic4] over 7 games [ic5]. Wallace is the bigger loss on snaps at 79.5% [ic6] over 12 games [ic7], so expect more CB reps for backups. SEA's report is heavier. DeMarcus Lawrence is Out [ic8] after 59.5% of snaps [ic9] over 13 games [ic10], Nehemiah Pritchett is Out [ic11] at CB, and Ty Okada is Out [ic12] at safety. Jarran Reed is Questionable [ic13] but practicing fully, with 46.9% of snaps [ic14] over 11 games [ic15]. Zach Charbonnet is Questionable [ic16] and limited in practice. He carries 57.6% of snaps [ic17] over 7 games [ic18] and 29.0% of team rushes [ic19] on 390 team rushes [ic20]. If he sits, that rushing volume has to move to backups, and the run game becomes the main planning question. No play action or red zone data is covered here.",
+   "claims": [
+    {
+     "claim_id": "ic1",
+     "text": "LA Josh Wallace (CB) injury status on latest report, hamstring",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic2",
+     "text": "LA Omar Speights (LB) injury status on latest report, knee",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic3",
+     "text": "LA Myles Garrett injury status on latest report, knee",
+     "stated_value": "Questionable",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic4",
+     "text": "LA Myles Garrett average snap share per game, defense",
+     "stated_value": 60.1,
+     "tool_call_id": "i3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic5",
+     "text": "Games in Garrett snap share sample",
+     "stated_value": 7.0,
+     "tool_call_id": "i3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic6",
+     "text": "LA Josh Wallace average snap share per game, defense",
+     "stated_value": 79.5,
+     "tool_call_id": "i4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic7",
+     "text": "Games in Wallace snap share sample",
+     "stated_value": 12.0,
+     "tool_call_id": "i4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic8",
+     "text": "SEA DeMarcus Lawrence injury status on latest report, shoulder",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic9",
+     "text": "SEA DeMarcus Lawrence average snap share per game, defense",
+     "stated_value": 59.5,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic10",
+     "text": "Games in Lawrence snap share sample",
+     "stated_value": 13.0,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic11",
+     "text": "SEA Nehemiah Pritchett (CB) injury status on latest report, hamstring",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic12",
+     "text": "SEA Ty Okada (S) injury status on latest report, knee",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic13",
+     "text": "SEA Jarran Reed (DT) injury status on latest report, toe",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic14",
+     "text": "SEA Jarran Reed average snap share per game, defense",
+     "stated_value": 46.9,
+     "tool_call_id": "i6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic15",
+     "text": "Games in Reed snap share sample",
+     "stated_value": 11.0,
+     "tool_call_id": "i6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic16",
+     "text": "SEA Zach Charbonnet (RB) injury status on latest report, knee",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic17",
+     "text": "SEA Zach Charbonnet average snap share per game, offense",
+     "stated_value": 57.6,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic18",
+     "text": "Games in Charbonnet snap share sample",
+     "stated_value": 7.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic19",
+     "text": "SEA Zach Charbonnet share of team designed rushes, offense",
+     "stated_value": 29.0,
+     "tool_call_id": "i8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic20",
+     "text": "SEA team designed rushes in the rush share sample",
+     "stated_value": 390.0,
+     "tool_call_id": "i8",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "offense_analyst": {
+   "role": "offense_analyst",
+   "prose": "LA is close to balanced on early downs, passing on 53.0% of plays [oc1] over 725 snaps [oc2]. First down sits at 47.1% [oc3] over 410 plays [oc4], and second down rises to 60.6% [oc5] over 315 plays [oc6], so second-and-medium is the window to load the box against the run. Play action appears on 27.1% of dropbacks [oc7] and pre-snap motion on 72.7% of scrimmage plays [oc8], so expect movement before most snaps. Screens (10.2% of dropbacks [oc9]) and RPOs (0.9% [oc10]) are minor. Pass EPA is 0.07 per play [oc11], run EPA 0.06 [oc12], and 49.5% of all plays are successful [oc13]. Explosives are rare: 7.1% of pass plays gain 20+ yards [oc14], and aDOT is 7.3 yards [oc15], so SEA's safeties must win on underneath throws and yards after catch. Puka Nacua takes 19.9% of targets [oc16], Kyren Williams 13.3% [oc17], Tyler Higbee 12.6% [oc18] and Davante Adams 10.5% [oc19]; Nacua is the coverage priority. Third downs convert at 42.9% [oc20] on 163 plays [oc21], and red-zone drives end in touchdowns 61.8% [oc22] on only 55 drives [oc23], a small sample. On the ground Blake Corum (48.5% [oc24]) and Kyren Williams (42.2% [oc25]) split carries, and 48.4% of designed runs go up the middle [oc26]. SEA's defense allows pass EPA of -0.06 [oc27] and success of 39.5% [oc28] on 820 plays [oc29].",
+   "claims": [
+    {
+     "claim_id": "oc1",
+     "text": "LA offense early-down pass rate (dropbacks share of 1st and 2nd down plays)",
+     "stated_value": 53.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc2",
+     "text": "Sample size for LA early-down pass rate",
+     "stated_value": 725.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc3",
+     "text": "LA offense 1st-down pass rate",
+     "stated_value": 47.1,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc4",
+     "text": "Sample size for LA 1st-down pass rate",
+     "stated_value": 410.0,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc5",
+     "text": "LA offense 2nd-down pass rate",
+     "stated_value": 60.6,
+     "tool_call_id": "o3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc6",
+     "text": "Sample size for LA 2nd-down pass rate",
+     "stated_value": 315.0,
+     "tool_call_id": "o3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc7",
+     "text": "LA offense play action rate on dropbacks",
+     "stated_value": 27.1,
+     "tool_call_id": "o4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc8",
+     "text": "LA offense pre-snap motion rate on scrimmage plays",
+     "stated_value": 72.7,
+     "tool_call_id": "o5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc9",
+     "text": "LA offense screen rate on dropbacks",
+     "stated_value": 10.2,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc10",
+     "text": "LA offense RPO rate on scrimmage plays",
+     "stated_value": 0.9,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc11",
+     "text": "LA offense EPA per pass play",
+     "stated_value": 0.07,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc12",
+     "text": "LA offense EPA per run play",
+     "stated_value": 0.06,
+     "tool_call_id": "o9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc13",
+     "text": "LA offense success rate on all plays",
+     "stated_value": 49.5,
+     "tool_call_id": "o10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc14",
+     "text": "LA offense explosive pass play rate (20+ air yards gains)",
+     "stated_value": 7.1,
+     "tool_call_id": "o11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc15",
+     "text": "LA offense average depth of target (air yards per attempt)",
+     "stated_value": 7.3,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc16",
+     "text": "Puka Nacua share of LA targets",
+     "stated_value": 19.9,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc17",
+     "text": "Kyren Williams share of LA targets",
+     "stated_value": 13.3,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc18",
+     "text": "Tyler Higbee share of LA targets",
+     "stated_value": 12.6,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc19",
+     "text": "Davante Adams share of LA targets",
+     "stated_value": 10.5,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc20",
+     "text": "LA offense third-down conversion rate",
+     "stated_value": 42.9,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc21",
+     "text": "Sample size for LA third-down conversion rate",
+     "stated_value": 163.0,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc22",
+     "text": "LA offense red-zone drive touchdown rate",
+     "stated_value": 61.8,
+     "tool_call_id": "o15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc23",
+     "text": "Sample size for LA red-zone drives",
+     "stated_value": 55.0,
+     "tool_call_id": "o15",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc24",
+     "text": "Blake Corum share of LA designed rushes",
+     "stated_value": 48.5,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc25",
+     "text": "Kyren Williams share of LA designed rushes",
+     "stated_value": 42.2,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc26",
+     "text": "Share of LA designed runs going up the middle",
+     "stated_value": 48.4,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc27",
+     "text": "SEA defense EPA allowed per pass play",
+     "stated_value": -0.06,
+     "tool_call_id": "o18",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc28",
+     "text": "SEA defense success rate allowed on all plays",
+     "stated_value": 39.5,
+     "tool_call_id": "o19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc29",
+     "text": "Sample size for SEA defense success rate allowed",
+     "stated_value": 820.0,
+     "tool_call_id": "o19",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "special_teams_analyst": {
+   "role": "special_teams_analyst",
+   "prose": "LA's kicker changed in week 7. Harrison Mevis made 5 of 9 tries [kc1][kc2] before Brandon McManus made 15 of 16 [kc3][kc4] afterward, and the unit is 80.8% on 26 attempts [kc5][kc6]. Its only 50-plus try was a miss on 1 attempt [kc7][kc8], so a late long field goal from LA is a real risk to give up. Punting is average: 40.7 net yards [kc9] on 42 punts [kc10] and only 33.3% inside the 20 [kc11]. This means LA's offense often starts from its own territory after a punt. Kickoffs are touchbacks 27.8% of the time [kc12] on 72 kickoffs [kc13], but LA returns average 24.3 yards on 52 kickoff returns [kc14][kc15], so kicking away from that returner gives up real yards. Punt returns average 4.8 yards on 33 returns [kc16][kc17]. Special-teams EPA is -0.07 per play [kc18] over 346 plays [kc19], against 0.08 for SEA over 359 [kc20][kc21]; SEA makes 89.3% of 28 field goal tries [kc22][kc23].",
+   "claims": [
+    {
+     "claim_id": "kc1",
+     "text": "Harrison Mevis field goal attempts for LA, weeks 1-5",
+     "stated_value": 9.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc2",
+     "text": "Harrison Mevis field goals made for LA, weeks 1-5",
+     "stated_value": 5.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc3",
+     "text": "Brandon McManus field goal attempts for LA, weeks 7-15",
+     "stated_value": 16.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc4",
+     "text": "Brandon McManus field goals made for LA, weeks 7-15",
+     "stated_value": 15.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc5",
+     "text": "LA field goal make rate, all distances, offense split",
+     "stated_value": 80.8,
+     "tool_call_id": "k1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc6",
+     "text": "LA field goal attempts, all distances",
+     "stated_value": 26.0,
+     "tool_call_id": "k1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc7",
+     "text": "LA field goal make rate on 50-plus yard attempts",
+     "stated_value": 0.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc8",
+     "text": "LA 50-plus yard field goal attempts",
+     "stated_value": 1.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc9",
+     "text": "LA punting net average in yards",
+     "stated_value": 40.7,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc10",
+     "text": "LA punts",
+     "stated_value": 42.0,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc11",
+     "text": "LA punts inside the 20 rate",
+     "stated_value": 33.3,
+     "tool_call_id": "k5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc12",
+     "text": "LA kickoff touchback rate",
+     "stated_value": 27.8,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc13",
+     "text": "LA kickoffs",
+     "stated_value": 72.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc14",
+     "text": "LA kickoff return average by its return unit, yards",
+     "stated_value": 24.3,
+     "tool_call_id": "k7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc15",
+     "text": "LA kickoff returns",
+     "stated_value": 52.0,
+     "tool_call_id": "k7",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc16",
+     "text": "LA punt return average by its return unit, yards",
+     "stated_value": 4.8,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc17",
+     "text": "LA punt returns",
+     "stated_value": 33.0,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc18",
+     "text": "LA special teams EPA per play",
+     "stated_value": -0.07,
+     "tool_call_id": "k9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc19",
+     "text": "LA special teams plays",
+     "stated_value": 346.0,
+     "tool_call_id": "k9",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc20",
+     "text": "SEA special teams EPA per play",
+     "stated_value": 0.08,
+     "tool_call_id": "k10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc21",
+     "text": "SEA special teams plays",
+     "stated_value": 359.0,
+     "tool_call_id": "k10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc22",
+     "text": "SEA field goal make rate, all distances",
+     "stated_value": 89.3,
+     "tool_call_id": "k11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc23",
+     "text": "SEA field goal attempts, all distances",
+     "stated_value": 28.0,
+     "tool_call_id": "k11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "matchup_analyst": {
+   "role": "matchup_analyst",
+   "prose": "Puka Nacua decides the pass game. He takes 19.9% of LA targets [mc1], and with Nehemiah Pritchett out at corner, SEA's outside coverage is thin. Shadow Nacua with the best healthy corner and keep a safety over the top. LA's average depth of target is 7.3 yards [mc2], so the damage comes after the catch and tackling in space matters. The middle is the run-game priority. LA sends 48.4% of designed runs up the middle [mc3], and Blake Corum takes 48.5% of its designed carries [mc4]. With DeMarcus Lawrence out and Jarran Reed questionable, SEA must keep its interior stacked on early downs rather than give LA easy yardage between the tackles. Protection is the second question. LA sends five or more rushers on 28.4% of dropbacks [mc5], while SEA's offense has allowed a pressure proxy of 18.7% of dropbacks [mc6]. Use quick throws and max protection on passing downs, and have the back account for the extra rusher. If Zach Charbonnet sits, that backfield work moves to backups and the blocking assignments get harder. Special teams is a late-game risk. McManus has made 15 [mc7] of 16 [mc8] kicks since the kicker change, so keep LA's offense out of field goal range in the final minutes rather than give up long drives.",
+   "claims": [
+    {
+     "claim_id": "mc1",
+     "text": "LA offense share of targets to Puka Nacua (pass plays)",
+     "stated_value": 19.9,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc2",
+     "text": "LA offense average depth of target (air yards per attempt)",
+     "stated_value": 7.3,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc3",
+     "text": "Share of LA designed runs going up the middle",
+     "stated_value": 48.4,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc4",
+     "text": "Blake Corum share of LA designed rushes",
+     "stated_value": 48.5,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc5",
+     "text": "LA defense blitz rate: share of dropbacks with 5+ rushers",
+     "stated_value": 28.4,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc6",
+     "text": "SEA offense pressure proxy (sacks plus QB hits) allowed per dropback",
+     "stated_value": 18.7,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc7",
+     "text": "Brandon McManus field goals made for LA, weeks 7-15",
+     "stated_value": 15.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc8",
+     "text": "Brandon McManus field goal attempts for LA, weeks 7-15",
+     "stated_value": 16.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  }
+ },
+ "sections": {
+  "defense_analyst": {
+   "role": "defense_analyst",
+   "prose": "LA's defense has been stingy on the ground, allowing -0.08 EPA per run play [dc1] over 309 runs [dc2], and it puts 6.6 defenders in the box on runs [dc3] versus 6.1 on passes [dc4]. Against the pass it allows -0.03 EPA per dropback [dc5] over 490 plays [dc6], and its overall EPA allowed ranks 6th in the league [dc7]. Success allowed is 42.6% [dc8], 11th in the league [dc9], and explosive plays allowed are 7.4% [dc10]. Seattle should expect a loaded box, so attack the perimeter and use play-action to hold the second level. LA blitzes often: 28.4% of dropbacks see five or more rushers [dc11], averaging 4.4 rushers per dropback [dc12]. Its pressure proxy is 11.2% [dc13] with a 5.3% sack rate [dc14]. Seattle's offense has allowed a pressure proxy of 18.7% of dropbacks [dc15] over 443 plays [dc16], so the protection plan against the fifth rusher is the key early-down question. On third down LA allows conversions on 35.5% of attempts [dc17] over 169 plays [dc18]. It has allowed touchdowns on 54.1% of red-zone drives [dc19], but that is on just 37 drives [dc20], a small sample.",
+   "claims": [
+    {
+     "claim_id": "dc1",
+     "text": "LA defense EPA per run play allowed, all runs",
+     "stated_value": -0.08,
+     "tool_call_id": "d24",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc2",
+     "text": "LA defense run plays sample size for EPA allowed",
+     "stated_value": 309.0,
+     "tool_call_id": "d24",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc3",
+     "text": "LA defense average defenders in the box on run plays",
+     "stated_value": 6.6,
+     "tool_call_id": "d35",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc4",
+     "text": "LA defense average defenders in the box on pass plays",
+     "stated_value": 6.1,
+     "tool_call_id": "d36",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc5",
+     "text": "LA defense EPA per pass play allowed, dropbacks",
+     "stated_value": -0.03,
+     "tool_call_id": "d25",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc6",
+     "text": "LA defense pass plays sample size for EPA allowed",
+     "stated_value": 490.0,
+     "tool_call_id": "d25",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc7",
+     "text": "LA defense overall EPA per play allowed, league rank (1 = best)",
+     "stated_value": 6.0,
+     "tool_call_id": "d37",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc8",
+     "text": "LA defense success rate allowed, all plays",
+     "stated_value": 42.6,
+     "tool_call_id": "d34",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc9",
+     "text": "LA defense success rate allowed, all plays, league rank (1 = best)",
+     "stated_value": 11.0,
+     "tool_call_id": "d38",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc10",
+     "text": "LA defense explosive play rate allowed, all plays",
+     "stated_value": 7.4,
+     "tool_call_id": "d33",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc11",
+     "text": "LA defense blitz rate: share of dropbacks with 5+ rushers",
+     "stated_value": 28.4,
+     "tool_call_id": "d26",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc12",
+     "text": "LA defense average pass rushers per dropback",
+     "stated_value": 4.4,
+     "tool_call_id": "d27",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc13",
+     "text": "LA defense pressure proxy (sacks plus QB hits) per dropback",
+     "stated_value": 11.2,
+     "tool_call_id": "d28",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc14",
+     "text": "LA defense sack rate per dropback",
+     "stated_value": 5.3,
+     "tool_call_id": "d29",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc15",
+     "text": "SEA offense pressure proxy (sacks plus QB hits) allowed per dropback",
+     "stated_value": 18.7,
+     "tool_call_id": "d30",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc16",
+     "text": "SEA offense dropback sample size for pressure proxy allowed",
+     "stated_value": 443.0,
+     "tool_call_id": "d30",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc17",
+     "text": "LA defense third-down conversion rate allowed",
+     "stated_value": 35.5,
+     "tool_call_id": "d31",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc18",
+     "text": "LA defense third-down plays sample size",
+     "stated_value": 169.0,
+     "tool_call_id": "d31",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc19",
+     "text": "LA defense red-zone drive TD rate allowed",
+     "stated_value": 54.1,
+     "tool_call_id": "d32",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc20",
+     "text": "LA defense red-zone drives sample size",
+     "stated_value": 37.0,
+     "tool_call_id": "d32",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "injury_analyst": {
+   "role": "injury_analyst",
+   "prose": "LA's latest report lists Josh Wallace Out [ic1] with a hamstring and Omar Speights Out [ic2] with a knee. Myles Garrett is Questionable [ic3] after averaging 60.1% of snaps [ic4] over 7 games [ic5]. Wallace is the bigger loss on snaps at 79.5% [ic6] over 12 games [ic7], so expect more CB reps for backups. SEA's report is heavier. DeMarcus Lawrence is Out [ic8] after 59.5% of snaps [ic9] over 13 games [ic10], Nehemiah Pritchett is Out [ic11] at CB, and Ty Okada is Out [ic12] at safety. Jarran Reed is Questionable [ic13] but practicing fully, with 46.9% of snaps [ic14] over 11 games [ic15]. Zach Charbonnet is Questionable [ic16] and limited in practice. He carries 57.6% of snaps [ic17] over 7 games [ic18] and 29.0% of team rushes [ic19] on 390 team rushes [ic20]. If he sits, that rushing volume has to move to backups, and the run game becomes the main planning question. No play action or red zone data is covered here.",
+   "claims": [
+    {
+     "claim_id": "ic1",
+     "text": "LA Josh Wallace (CB) injury status on latest report, hamstring",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic2",
+     "text": "LA Omar Speights (LB) injury status on latest report, knee",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic3",
+     "text": "LA Myles Garrett injury status on latest report, knee",
+     "stated_value": "Questionable",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic4",
+     "text": "LA Myles Garrett average snap share per game, defense",
+     "stated_value": 60.1,
+     "tool_call_id": "i3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic5",
+     "text": "Games in Garrett snap share sample",
+     "stated_value": 7.0,
+     "tool_call_id": "i3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic6",
+     "text": "LA Josh Wallace average snap share per game, defense",
+     "stated_value": 79.5,
+     "tool_call_id": "i4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic7",
+     "text": "Games in Wallace snap share sample",
+     "stated_value": 12.0,
+     "tool_call_id": "i4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic8",
+     "text": "SEA DeMarcus Lawrence injury status on latest report, shoulder",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic9",
+     "text": "SEA DeMarcus Lawrence average snap share per game, defense",
+     "stated_value": 59.5,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic10",
+     "text": "Games in Lawrence snap share sample",
+     "stated_value": 13.0,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic11",
+     "text": "SEA Nehemiah Pritchett (CB) injury status on latest report, hamstring",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic12",
+     "text": "SEA Ty Okada (S) injury status on latest report, knee",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic13",
+     "text": "SEA Jarran Reed (DT) injury status on latest report, toe",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic14",
+     "text": "SEA Jarran Reed average snap share per game, defense",
+     "stated_value": 46.9,
+     "tool_call_id": "i6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic15",
+     "text": "Games in Reed snap share sample",
+     "stated_value": 11.0,
+     "tool_call_id": "i6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic16",
+     "text": "SEA Zach Charbonnet (RB) injury status on latest report, knee",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic17",
+     "text": "SEA Zach Charbonnet average snap share per game, offense",
+     "stated_value": 57.6,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic18",
+     "text": "Games in Charbonnet snap share sample",
+     "stated_value": 7.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic19",
+     "text": "SEA Zach Charbonnet share of team designed rushes, offense",
+     "stated_value": 29.0,
+     "tool_call_id": "i8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic20",
+     "text": "SEA team designed rushes in the rush share sample",
+     "stated_value": 390.0,
+     "tool_call_id": "i8",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "offense_analyst": {
+   "role": "offense_analyst",
+   "prose": "LA is close to balanced on early downs, passing on 53.0% of plays [oc1] over 725 snaps [oc2]. First down sits at 47.1% [oc3] over 410 plays [oc4], and second down rises to 60.6% [oc5] over 315 plays [oc6], so second-and-medium is the window to load the box against the run. Play action appears on 27.1% of dropbacks [oc7] and pre-snap motion on 72.7% of scrimmage plays [oc8], so expect movement before most snaps. Screens (10.2% of dropbacks [oc9]) and RPOs (0.9% [oc10]) are minor. Pass EPA is 0.07 per play [oc11], run EPA 0.06 [oc12], and 49.5% of all plays are successful [oc13]. Explosives are rare: 7.1% of pass plays gain 20+ yards [oc14], and aDOT is 7.3 yards [oc15], so SEA's safeties must win on underneath throws and yards after catch. Puka Nacua takes 19.9% of targets [oc16], Kyren Williams 13.3% [oc17], Tyler Higbee 12.6% [oc18] and Davante Adams 10.5% [oc19]; Nacua is the coverage priority. Third downs convert at 42.9% [oc20] on 163 plays [oc21], and red-zone drives end in touchdowns 61.8% [oc22] on only 55 drives [oc23], a small sample. On the ground Blake Corum (48.5% [oc24]) and Kyren Williams (42.2% [oc25]) split carries, and 48.4% of designed runs go up the middle [oc26]. SEA's defense allows success on 39.5% of plays [oc27] over 820 plays [oc28].",
+   "claims": [
+    {
+     "claim_id": "oc1",
+     "text": "LA offense early-down pass rate (dropbacks share of 1st and 2nd down plays), percent",
+     "stated_value": 53.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc2",
+     "text": "Sample size for LA early-down pass rate (plays)",
+     "stated_value": 725.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc3",
+     "text": "LA offense 1st-down pass rate, percent",
+     "stated_value": 47.1,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc4",
+     "text": "Sample size for LA 1st-down pass rate (plays)",
+     "stated_value": 410.0,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc5",
+     "text": "LA offense 2nd-down pass rate, percent",
+     "stated_value": 60.6,
+     "tool_call_id": "o3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc6",
+     "text": "Sample size for LA 2nd-down pass rate (plays)",
+     "stated_value": 315.0,
+     "tool_call_id": "o3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc7",
+     "text": "LA offense play action rate on dropbacks, percent",
+     "stated_value": 27.1,
+     "tool_call_id": "o4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc8",
+     "text": "LA offense pre-snap motion rate on scrimmage plays, percent",
+     "stated_value": 72.7,
+     "tool_call_id": "o5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc9",
+     "text": "LA offense screen rate on dropbacks, percent",
+     "stated_value": 10.2,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc10",
+     "text": "LA offense RPO rate on scrimmage plays, percent",
+     "stated_value": 0.9,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc11",
+     "text": "LA offense EPA per pass play",
+     "stated_value": 0.07,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc12",
+     "text": "LA offense EPA per run play",
+     "stated_value": 0.06,
+     "tool_call_id": "o9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc13",
+     "text": "LA offense success rate on all plays, percent",
+     "stated_value": 49.5,
+     "tool_call_id": "o10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc14",
+     "text": "LA offense explosive pass play rate (20+ air yards), percent",
+     "stated_value": 7.1,
+     "tool_call_id": "o11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc15",
+     "text": "LA offense average depth of target (yards)",
+     "stated_value": 7.3,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc16",
+     "text": "Puka Nacua share of LA targets, percent",
+     "stated_value": 19.9,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc17",
+     "text": "Kyren Williams share of LA targets, percent",
+     "stated_value": 13.3,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc18",
+     "text": "Tyler Higbee share of LA targets, percent",
+     "stated_value": 12.6,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc19",
+     "text": "Davante Adams share of LA targets, percent",
+     "stated_value": 10.5,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc20",
+     "text": "LA offense third-down conversion rate, percent",
+     "stated_value": 42.9,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc21",
+     "text": "Sample size for LA third-down conversion rate (plays)",
+     "stated_value": 163.0,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc22",
+     "text": "LA offense red-zone drive touchdown rate, percent",
+     "stated_value": 61.8,
+     "tool_call_id": "o15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc23",
+     "text": "Sample size for LA red-zone drives",
+     "stated_value": 55.0,
+     "tool_call_id": "o15",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc24",
+     "text": "Blake Corum share of LA designed rushes, percent",
+     "stated_value": 48.5,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc25",
+     "text": "Kyren Williams share of LA designed rushes, percent",
+     "stated_value": 42.2,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc26",
+     "text": "Share of LA designed runs going up the middle, percent",
+     "stated_value": 48.4,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc27",
+     "text": "SEA defense success rate allowed on all plays, percent",
+     "stated_value": 39.5,
+     "tool_call_id": "o19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc28",
+     "text": "Sample size for SEA defense success rate allowed (plays)",
+     "stated_value": 820.0,
+     "tool_call_id": "o19",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "special_teams_analyst": {
+   "role": "special_teams_analyst",
+   "prose": "LA changed kickers mid-season. Harrison Mevis made 5 of 9 tries [kc1][kc2] before the switch, and Brandon McManus has made 15 of 16 [kc3][kc4] since, for an 80.8% make rate [kc5] on 26 attempts [kc6] overall. LA's only 50-plus try was missed, a 0.0% rate [kc7] on 1 attempt [kc8], so treat a long LA field goal as a real risk to give up late. Punting nets 40.7 yards [kc9] on 42 punts [kc10] and only 33.3% land inside the 20 [kc11], so expect LA's offense to start often from its own territory. Kickoffs are touchbacks 27.8% of the time [kc12] on 72 kickoffs [kc13], but LA's return unit averages 24.3 yards [kc14] on 52 returns [kc15], so kicking away from that returner gives up real field position. Punt returns average 4.8 yards [kc16] on 33 returns [kc17]. Special-teams EPA is -0.07 per play [kc18] over 346 plays [kc19], against 0.08 [kc20] for SEA over 359 plays [kc21]. SEA makes 89.3% of its field goals [kc22] on 28 attempts [kc23], so SEA's kicking is the steadier edge in close games.",
+   "claims": [
+    {
+     "claim_id": "kc1",
+     "text": "LA kicker Harrison Mevis field goal attempts before the kicker change (all distances)",
+     "stated_value": 9.0,
+     "tool_call_id": "k12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc2",
+     "text": "LA kicker Harrison Mevis field goals made before the kicker change (all distances)",
+     "stated_value": 5.0,
+     "tool_call_id": "k12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc3",
+     "text": "LA kicker Brandon McManus field goal attempts after the kicker change (all distances)",
+     "stated_value": 16.0,
+     "tool_call_id": "k12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc4",
+     "text": "LA kicker Brandon McManus field goals made after the kicker change (all distances)",
+     "stated_value": 15.0,
+     "tool_call_id": "k12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc5",
+     "text": "LA field goal make rate, all distances, offense split",
+     "stated_value": 80.8,
+     "tool_call_id": "k13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc6",
+     "text": "LA field goal attempts, all distances",
+     "stated_value": 26.0,
+     "tool_call_id": "k13",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc7",
+     "text": "LA field goal make rate on 50-plus yard attempts",
+     "stated_value": 0.0,
+     "tool_call_id": "k14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc8",
+     "text": "LA 50-plus yard field goal attempts",
+     "stated_value": 1.0,
+     "tool_call_id": "k14",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc9",
+     "text": "LA punting net average in yards",
+     "stated_value": 40.7,
+     "tool_call_id": "k15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc10",
+     "text": "LA punts counted in the punting net average",
+     "stated_value": 42.0,
+     "tool_call_id": "k15",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc11",
+     "text": "LA punts inside the 20 rate, punting",
+     "stated_value": 33.3,
+     "tool_call_id": "k16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc12",
+     "text": "LA kickoff touchback rate, kickoff coverage",
+     "stated_value": 27.8,
+     "tool_call_id": "k17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc13",
+     "text": "LA kickoffs counted in the touchback rate",
+     "stated_value": 72.0,
+     "tool_call_id": "k17",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc14",
+     "text": "LA kickoff return average by its return unit, yards",
+     "stated_value": 24.3,
+     "tool_call_id": "k18",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc15",
+     "text": "LA kickoff returns by its return unit",
+     "stated_value": 52.0,
+     "tool_call_id": "k18",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc16",
+     "text": "LA punt return average by its return unit, yards",
+     "stated_value": 4.8,
+     "tool_call_id": "k19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc17",
+     "text": "LA punt returns by its return unit",
+     "stated_value": 33.0,
+     "tool_call_id": "k19",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc18",
+     "text": "LA special teams EPA per play, offense split",
+     "stated_value": -0.07,
+     "tool_call_id": "k20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc19",
+     "text": "LA special teams plays counted in EPA",
+     "stated_value": 346.0,
+     "tool_call_id": "k20",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc20",
+     "text": "SEA special teams EPA per play",
+     "stated_value": 0.08,
+     "tool_call_id": "k21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc21",
+     "text": "SEA special teams plays counted in EPA",
+     "stated_value": 359.0,
+     "tool_call_id": "k21",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc22",
+     "text": "SEA field goal make rate, all distances",
+     "stated_value": 89.3,
+     "tool_call_id": "k22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc23",
+     "text": "SEA field goal attempts, all distances",
+     "stated_value": 28.0,
+     "tool_call_id": "k22",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "matchup_analyst": {
+   "role": "matchup_analyst",
+   "prose": "Puka Nacua decides the pass game. He takes 19.9% of LA targets [mc1], and with Nehemiah Pritchett out at corner, SEA's outside coverage is thin. Shadow Nacua with the best healthy corner and keep a safety over the top. LA's average depth of target is 7.3 yards [mc2], so the damage comes after the catch and tackling in space matters. The middle is the run-game priority. LA sends 48.4% of designed runs up the middle [mc3], and Blake Corum takes 48.5% of its designed carries [mc4]. With DeMarcus Lawrence out and Jarran Reed questionable, SEA must keep its interior stacked on early downs rather than give LA easy yardage between the tackles. Protection is the second question. LA sends five or more rushers on 28.4% of dropbacks [mc5], while SEA's offense has allowed a pressure proxy of 18.7% of dropbacks [mc6]. Use quick throws and max protection on passing downs, and have the back account for the extra rusher. If Zach Charbonnet sits, that backfield work moves to backups and the blocking assignments get harder. Special teams is a late-game risk. McManus has made 15 [mc7] of 16 [mc8] kicks since the kicker change, so keep LA's offense out of field goal range in the final minutes rather than give up long drives.",
+   "claims": [
+    {
+     "claim_id": "mc1",
+     "text": "LA offense share of targets to Puka Nacua (pass plays)",
+     "stated_value": 19.9,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc2",
+     "text": "LA offense average depth of target (air yards per attempt)",
+     "stated_value": 7.3,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc3",
+     "text": "Share of LA designed runs going up the middle",
+     "stated_value": 48.4,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc4",
+     "text": "Blake Corum share of LA designed rushes",
+     "stated_value": 48.5,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc5",
+     "text": "LA defense blitz rate: share of dropbacks with 5+ rushers",
+     "stated_value": 28.4,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc6",
+     "text": "SEA offense pressure proxy (sacks plus QB hits) allowed per dropback",
+     "stated_value": 18.7,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc7",
+     "text": "Brandon McManus field goals made for LA, weeks 7-15",
+     "stated_value": 15.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc8",
+     "text": "Brandon McManus field goal attempts for LA, weeks 7-15",
+     "stated_value": 16.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  }
+ },
+ "checks": [
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc21",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc21",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc22",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc22",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc23",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc23",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc24",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc24",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc25",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc25",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc26",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc26",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc27",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc27",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc28",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc28",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc21",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc21",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc22",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc22",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc23",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc23",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "check_log": [
+  {
+   "round": 1,
+   "role": "defense_analyst",
+   "claim_id": "dc3",
+   "check": "wording",
+   "detail": "the text says defense, but the call measures the offense",
+   "text": "LA defense share of runs faced going middle, league rank (1 = highest)",
+   "stated_value": 1.0
+  },
+  {
+   "round": 1,
+   "role": "offense_analyst",
+   "claim_id": "oc27",
+   "check": "value",
+   "detail": "o18 epa_per_play gives -0.055 (n_plays 500); stated -0.06",
+   "text": "SEA defense EPA allowed per pass play",
+   "stated_value": -0.06
+  },
+  {
+   "round": 1,
+   "role": "special_teams_analyst",
+   "claim_id": "kc1",
+   "check": "wording",
+   "detail": "the text says weeks through 5, the data runs through week 15",
+   "text": "Harrison Mevis field goal attempts for LA, weeks 1-5",
+   "stated_value": 9.0
+  },
+  {
+   "round": 1,
+   "role": "special_teams_analyst",
+   "claim_id": "kc2",
+   "check": "wording",
+   "detail": "the text says weeks through 5, the data runs through week 15",
+   "text": "Harrison Mevis field goals made for LA, weeks 1-5",
+   "stated_value": 5.0
+  },
+  {
+   "round": 1,
+   "role": "special_teams_analyst",
+   "claim_id": "kc10",
+   "check": "wording",
+   "detail": "the call is for net average, the text doesn't say so",
+   "text": "LA punts",
+   "stated_value": 42.0
+  }
+ ],
+ "checks_run": 2,
+ "dropped": [],
+ "report": {
+  "title": "LA at SEA: Week 16 Scouting Report",
+  "summary": "The Rams lean on the pass on early downs and use heavy pre-snap motion, with Puka Nacua the central target. Their defense stops the run well but blitzes often, so protection on passing downs is the key early question for Seattle. Special teams favors Seattle, since LA changed kickers and its return game gives up real field position. Seattle's injury report is heavier, so the Charbonnet status and the interior run defense will shape the plan.",
+  "sections": [
+   {
+    "heading": "Opponent offense",
+    "body": "LA is close to balanced on early downs, passing on 53.0% [oc1] of plays over 725 [oc2] snaps. Second down rises to 60.6% [oc5] over 315 plays [oc6], so second-and-medium is the window to load the box against the run. Play action appears on 27.1% of dropbacks [oc7] and pre-snap motion on 72.7% of scrimmage plays [oc8]. Explosive pass plays are rare at 7.1% [oc14], so SEA's safeties must win on underneath throws and yards after catch. Puka Nacua takes 19.9% of targets [oc16], Kyren Williams 13.3% [oc17] and Tyler Higbee 12.6% [oc18]; Nacua is the coverage priority. Red-zone drives end in touchdowns 61.8% [oc22] of the time, but on only 55 drives [oc23], a small sample. Blake Corum (48.5% [oc24]) and Kyren Williams (42.2% [oc25]) split carries, and 48.4% of designed runs go up the middle [oc26]."
+   },
+   {
+    "heading": "Opponent defense",
+    "body": "LA's defense has been stingy on the ground, allowing -0.08 EPA per run play [dc1] over 309 runs [dc2]. Against the pass it allows -0.03 EPA per dropback [dc5], and its overall EPA allowed ranks 6th [dc7] in the league. Seattle should expect a loaded box, with 6.6 defenders [dc3] in the box on runs, so attack the perimeter and use play-action. LA blitzes often: 28.4% of dropbacks see five or more rushers [dc11]. Seattle's offense has allowed a pressure proxy of 18.7% [dc15] of dropbacks over 443 plays [dc16], so protection against the fifth rusher is the key early-down question. On third down LA allows conversions on 35.5% [dc17] of attempts."
+   },
+   {
+    "heading": "Special teams",
+    "body": "LA changed kickers mid-season. Harrison Mevis made 5 [kc2] of 9 [kc1] tries before the switch, and Brandon McManus has made 15 [kc4] of 16 [kc3] since. LA's only long field goal try was missed, a 0.0% make rate [kc7] on 1 attempt [kc8], so a long LA field goal is a real risk to give up late. Punting nets 40.7 yards [kc9] on 42 punts [kc10]. Kickoffs are touchbacks 27.8% of the time [kc12], but LA's return unit averages 24.3 yards [kc14] on 52 returns [kc15], so kicking away from that returner gives up real field position. Special-teams EPA is -0.07 per play [kc18] for LA against 0.08 [kc20] for SEA, and SEA makes 89.3% of its field goals [kc22] on 28 attempts [kc23]."
+   },
+   {
+    "heading": "Injuries and availability",
+    "body": "LA's latest report lists Josh Wallace Out [ic1] with a hamstring and Omar Speights Out [ic2] with a knee. Myles Garrett is Questionable [ic3]. SEA's report is heavier: DeMarcus Lawrence is Out [ic8] after 59.5% of snaps [ic9] over 13 games [ic10], Nehemiah Pritchett is Out [ic11] at CB, and Ty Okada is Out [ic12] at safety. Jarran Reed is Questionable [ic13] but practicing fully. Zach Charbonnet is Questionable [ic16] and limited in practice, and he carries 29.0% of team designed rushes [ic19]. If he sits, the run game becomes the main planning question."
+   },
+   {
+    "heading": "Key matchups",
+    "body": "Puka Nacua decides the pass game. He takes 19.9% of LA targets [mc1], and with Nehemiah Pritchett out at corner, SEA's outside coverage is thin. Shadow Nacua with the best healthy corner and keep a safety over the top. The middle is the run-game priority: LA sends 48.4% of designed runs up the middle [mc3], and Blake Corum takes 48.5% [mc4] of its designed carries. With DeMarcus Lawrence out and Jarran Reed questionable, keep the interior stacked on early downs. Protection is the second question. LA sends five or more rushers on 28.4% of dropbacks [mc5], so use quick throws and max protection on passing downs. McManus has made 15 [mc7] of 16 [mc8] kicks since the kicker change, so keep LA out of field goal range in the final minutes."
+   }
+  ]
+ },
+ "number_checks": [
+  {
+   "mention": {
+    "text": "53.0%",
+    "value": 53.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 498,
+    "claim_id": "oc1",
+    "group": 5,
+    "group_ids": [
+     "oc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "725",
+    "value": 725.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 524,
+    "claim_id": "oc2",
+    "group": 7,
+    "group_ids": [
+     "oc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "60.6%",
+    "value": 60.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 562,
+    "claim_id": "oc5",
+    "group": 10,
+    "group_ids": [
+     "oc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "315",
+    "value": 315.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 579,
+    "claim_id": "oc6",
+    "group": 12,
+    "group_ids": [
+     "oc6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "27.1%",
+    "value": 27.1,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 687,
+    "claim_id": "oc7",
+    "group": 15,
+    "group_ids": [
+     "oc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "72.7%",
+    "value": 72.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 735,
+    "claim_id": "oc8",
+    "group": 17,
+    "group_ids": [
+     "oc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "7.1%",
+    "value": 7.1,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 800,
+    "claim_id": "oc14",
+    "group": 20,
+    "group_ids": [
+     "oc14"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "19.9%",
+    "value": 19.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 901,
+    "claim_id": "oc16",
+    "group": 23,
+    "group_ids": [
+     "oc16"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "13.3%",
+    "value": 13.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 941,
+    "claim_id": "oc17",
+    "group": 25,
+    "group_ids": [
+     "oc17"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "12.6%",
+    "value": 12.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 971,
+    "claim_id": "oc18",
+    "group": 27,
+    "group_ids": [
+     "oc18"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "61.8%",
+    "value": 61.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1051,
+    "claim_id": "oc22",
+    "group": 30,
+    "group_ids": [
+     "oc22"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "55",
+    "value": 55.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1089,
+    "claim_id": "oc23",
+    "group": 32,
+    "group_ids": [
+     "oc23"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "48.5%",
+    "value": 48.5,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1136,
+    "claim_id": "oc24",
+    "group": 35,
+    "group_ids": [
+     "oc24"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "42.2%",
+    "value": 42.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1170,
+    "claim_id": "oc25",
+    "group": 37,
+    "group_ids": [
+     "oc25"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "48.4%",
+    "value": 48.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1203,
+    "claim_id": "oc26",
+    "group": 39,
+    "group_ids": [
+     "oc26"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.08",
+    "value": -0.08,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1305,
+    "claim_id": "dc1",
+    "group": 42,
+    "group_ids": [
+     "dc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "309",
+    "value": 309.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1339,
+    "claim_id": "dc2",
+    "group": 44,
+    "group_ids": [
+     "dc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.03",
+    "value": -0.03,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1382,
+    "claim_id": "dc5",
+    "group": 47,
+    "group_ids": [
+     "dc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "6th",
+    "value": 6.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 1446,
+    "claim_id": "dc7",
+    "group": 49,
+    "group_ids": [
+     "dc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "6.6",
+    "value": 6.6,
+    "kind": "number",
+    "decimals": 1,
+    "start": 1512,
+    "claim_id": "dc3",
+    "group": 52,
+    "group_ids": [
+     "dc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "28.4%",
+    "value": 28.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1615,
+    "claim_id": "dc11",
+    "group": 55,
+    "group_ids": [
+     "dc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.7%",
+    "value": 18.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1717,
+    "claim_id": "dc15",
+    "group": 58,
+    "group_ids": [
+     "dc15"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "443",
+    "value": 443.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1748,
+    "claim_id": "dc16",
+    "group": 60,
+    "group_ids": [
+     "dc16"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "35.5%",
+    "value": 35.5,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1876,
+    "claim_id": "dc17",
+    "group": 63,
+    "group_ids": [
+     "dc17"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "5",
+    "value": 5.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1954,
+    "claim_id": "kc2",
+    "group": 67,
+    "group_ids": [
+     "kc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "9",
+    "value": 9.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1965,
+    "claim_id": "kc1",
+    "group": 69,
+    "group_ids": [
+     "kc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "15",
+    "value": 15.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2027,
+    "claim_id": "kc4",
+    "group": 71,
+    "group_ids": [
+     "kc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "16",
+    "value": 16.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2039,
+    "claim_id": "kc3",
+    "group": 73,
+    "group_ids": [
+     "kc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.0%",
+    "value": 0.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2099,
+    "claim_id": "kc7",
+    "group": 76,
+    "group_ids": [
+     "kc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "1",
+    "value": 1.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2123,
+    "claim_id": "kc8",
+    "group": 78,
+    "group_ids": [
+     "kc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "40.7",
+    "value": 40.7,
+    "kind": "number",
+    "decimals": 1,
+    "start": 2209,
+    "claim_id": "kc9",
+    "group": 81,
+    "group_ids": [
+     "kc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "42",
+    "value": 42.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2229,
+    "claim_id": "kc10",
+    "group": 83,
+    "group_ids": [
+     "kc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "27.8%",
+    "value": 27.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2270,
+    "claim_id": "kc12",
+    "group": 86,
+    "group_ids": [
+     "kc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "24.3",
+    "value": 24.3,
+    "kind": "number",
+    "decimals": 1,
+    "start": 2326,
+    "claim_id": "kc14",
+    "group": 88,
+    "group_ids": [
+     "kc14"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "52",
+    "value": 52.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2347,
+    "claim_id": "kc15",
+    "group": 90,
+    "group_ids": [
+     "kc15"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.07",
+    "value": -0.07,
+    "kind": "number",
+    "decimals": 2,
+    "start": 2452,
+    "claim_id": "kc18",
+    "group": 93,
+    "group_ids": [
+     "kc18"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.08",
+    "value": 0.08,
+    "kind": "number",
+    "decimals": 2,
+    "start": 2489,
+    "claim_id": "kc20",
+    "group": 95,
+    "group_ids": [
+     "kc20"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "89.3%",
+    "value": 89.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2524,
+    "claim_id": "kc22",
+    "group": 97,
+    "group_ids": [
+     "kc22"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "28",
+    "value": 28.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2559,
+    "claim_id": "kc23",
+    "group": 99,
+    "group_ids": [
+     "kc23"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "59.5%",
+    "value": 59.5,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2785,
+    "claim_id": "ic9",
+    "group": 108,
+    "group_ids": [
+     "ic9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "13",
+    "value": 13.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2811,
+    "claim_id": "ic10",
+    "group": 110,
+    "group_ids": [
+     "ic10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "29.0%",
+    "value": 29.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3042,
+    "claim_id": "ic19",
+    "group": 118,
+    "group_ids": [
+     "ic19"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "19.9%",
+    "value": 19.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3185,
+    "claim_id": "mc1",
+    "group": 123,
+    "group_ids": [
+     "mc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "48.4%",
+    "value": 48.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3407,
+    "claim_id": "mc3",
+    "group": 127,
+    "group_ids": [
+     "mc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "48.5%",
+    "value": 48.5,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3473,
+    "claim_id": "mc4",
+    "group": 129,
+    "group_ids": [
+     "mc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "28.4%",
+    "value": 28.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3677,
+    "claim_id": "mc5",
+    "group": 134,
+    "group_ids": [
+     "mc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "15",
+    "value": 15.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3777,
+    "claim_id": "mc7",
+    "group": 137,
+    "group_ids": [
+     "mc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "16",
+    "value": 16.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3789,
+    "claim_id": "mc8",
+    "group": 139,
+    "group_ids": [
+     "mc8"
+    ]
+   },
+   "status": "ok"
+  }
+ ],
+ "name_problems": [],
+ "venue_problems": [],
+ "marker_problems": [],
+ "player_problems": [],
+ "editor_retries": [
+  {
+   "reason": "shorten",
+   "words": 958,
+   "kept": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "call_id": "d1",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": -0.07532886686531824,
+    "n_plays": 309,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "play_kind": "run"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per run play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d2",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": -0.03357337983340497,
+    "n_plays": 490,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d3",
+   "node": "defense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 42.5531914893617,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays with EPA > 0, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d4",
+   "node": "defense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 7.3842302878598245,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays gaining 20+ yds (pass) or 10+ yds (run), allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d5",
+   "node": "defense_analyst",
+   "tool": "blitz_rate",
+   "args": {
+    "team": "LA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 28.367346938775512,
+    "n_plays": 490,
+    "query_meta": {
+     "tool": "blitz_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks faced with 5+ pass rushers (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d6",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "LA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 4.365306122448979,
+    "n_plays": 490,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d7",
+   "node": "defense_analyst",
+   "tool": "pressure_proxy_rate",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 11.224489795918368,
+    "n_plays": 490,
+    "query_meta": {
+     "tool": "pressure_proxy_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Pressure proxy: percent of dropbacks with a sack or QB hit (defense). Not true pressure rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d8",
+   "node": "defense_analyst",
+   "tool": "sack_rate",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 5.3061224489795915,
+    "n_plays": 490,
+    "query_meta": {
+     "tool": "sack_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks ending in a sack (defense).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d9",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "LA",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6.6375404530744335,
+    "n_plays": 309,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "play_kind": "run"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on run plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d10",
+   "node": "defense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 35.50295857988166,
+    "n_plays": 169,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d11",
+   "node": "defense_analyst",
+   "tool": "red_zone_td_rate",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 54.054054054054056,
+    "n_plays": 37,
+    "query_meta": {
+     "tool": "red_zone_td_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of red-zone drives ending in a TD, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 13
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d12",
+   "node": "defense_analyst",
+   "tool": "pressure_proxy_rate",
+   "args": {
+    "team": "SEA",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 18.735891647855528,
+    "n_plays": 443,
+    "query_meta": {
+     "tool": "pressure_proxy_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Pressure proxy: percent of dropbacks with a sack or QB hit (offense). Not true pressure rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d13",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "LA",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.049721622002192496,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d14",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "LA",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.049721622002192496,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d15",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "LA",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.049721622002192496,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d16",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "LA",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.049721622002192496,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d17",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "LA",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.049721622002192496,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d18",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "LA",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.049721622002192496,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d19",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "LA",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.049721622002192496,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d20",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "LA",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.049721622002192496,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d21",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "run_direction_rate",
+    "team": "LA",
+    "direction": "middle",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 1,
+    "n_plays": 395,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "run_direction_rate",
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "direction": "middle"
+     },
+     "unit": "rank",
+     "metric": "run_direction_rate",
+     "metric_args": {
+      "direction": "middle"
+     },
+     "n_teams": 32,
+     "ignored_splits": [],
+     "rank_1_is": "highest",
+     "team_value": 48.35443037974684,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d22",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "LA",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6.116326530612245,
+    "n_plays": 490,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "play_kind": "pass"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on pass plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d23",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "success_rate",
+    "team": "LA",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 11,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "success_rate",
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "success_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 42.5531914893617,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i1",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "LA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Josh Wallace",
+      "player_id": "00-0039772",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Omar Speights",
+      "player_id": "00-0039774",
+      "position": "LB",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Myles Garrett",
+      "player_id": "00-0033868",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "Limited Participation in Practice"
+     }
+    ],
+    "n_plays": 3,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 15,
+     "weeks": [
+      15
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i2",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "SEA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": [
+     {
+      "player": "DeMarcus Lawrence",
+      "player_id": "00-0031411",
+      "position": "LB",
+      "status": "Out",
+      "injury": "Shoulder",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Nehemiah Pritchett",
+      "player_id": "00-0039795",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Ty Okada",
+      "player_id": "00-0038765",
+      "position": "S",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Jarran Reed",
+      "player_id": "00-0032387",
+      "position": "DT",
+      "status": "Questionable",
+      "injury": "Toe",
+      "practice_status": "Full Participation in Practice"
+     },
+     {
+      "player": "Zach Charbonnet",
+      "player_id": "00-0039165",
+      "position": "RB",
+      "status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "Limited Participation in Practice"
+     }
+    ],
+    "n_plays": 5,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 15,
+     "weeks": [
+      15
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i3",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "LA",
+    "player": "Myles Garrett",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 60.14285714285714,
+    "n_plays": 7,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "player": "Myles Garrett",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Myles Garrett's mean snap share per game, weeks 1-15.",
+     "weeks": [
+      1,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 7
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i4",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "LA",
+    "player": "Josh Wallace",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 79.5,
+    "n_plays": 12,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "player": "Josh Wallace",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Josh Wallace's mean snap share per game, weeks 1-15.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i5",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "SEA",
+    "player": "DeMarcus Lawrence",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 59.53846153846154,
+    "n_plays": 13,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15,
+      "player": "DeMarcus Lawrence",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "DeMarcus Lawrence's mean snap share per game, weeks 1-15.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+     ],
+     "n_games": 13
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i6",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "SEA",
+    "player": "Jarran Reed",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 46.9090909090909,
+    "n_plays": 11,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15,
+      "player": "Jarran Reed",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jarran Reed's mean snap share per game, weeks 1-15.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      15
+     ],
+     "n_games": 11
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i7",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "SEA",
+    "player": "Zach Charbonnet",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 57.57142857142856,
+    "n_plays": 7,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15,
+      "player": "Zach Charbonnet",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Zach Charbonnet's mean snap share per game, weeks 1-15.",
+     "weeks": [
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 7
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i8",
+   "node": "injury_analyst",
+   "tool": "player_share",
+   "args": {
+    "team": "SEA",
+    "player": "Zach Charbonnet",
+    "kind": "rush",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 28.974358974358978,
+    "n_plays": 390,
+    "query_meta": {
+     "tool": "player_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15,
+      "player": "Zach Charbonnet",
+      "kind": "rush"
+     },
+     "unit": "percent",
+     "definition": "Z.Charbonnet's percent of team rushs.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14,
+     "player": {
+      "id": "00-0039165",
+      "name": "Z.Charbonnet",
+      "full_name": "Zach Charbonnet",
+      "count": 113
+     }
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o1",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "LA",
+    "early_downs_only": true,
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 52.96551724137931,
+    "n_plays": 725,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "down": null,
+      "distance": null,
+      "early_downs_only": true
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (early downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o2",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "LA",
+    "down": 1,
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 47.073170731707314,
+    "n_plays": 410,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "down": 1,
+      "distance": null,
+      "early_downs_only": false
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (down 1).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o3",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "LA",
+    "down": 2,
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 60.63492063492063,
+    "n_plays": 315,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "down": 2,
+      "distance": null,
+      "early_downs_only": false
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (down 2).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o4",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "LA",
+    "feature": "play_action",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 27.111984282907663,
+    "n_plays": 509,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "feature": "play_action"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks with play action (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o5",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "LA",
+    "feature": "motion",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 72.70718232044199,
+    "n_plays": 905,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "feature": "motion"
+     },
+     "unit": "percent",
+     "definition": "Percent of scrimmage plays with motion (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o6",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "LA",
+    "feature": "screen",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 10.216110019646365,
+    "n_plays": 509,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "feature": "screen"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks with screen (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o7",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "LA",
+    "feature": "rpo",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 0.8839779005524863,
+    "n_plays": 905,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "feature": "rpo"
+     },
+     "unit": "percent",
+     "definition": "Percent of scrimmage plays with rpo (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o8",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "LA",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 0.0708703317059411,
+    "n_plays": 509,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o9",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "LA",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 0.05828702336943094,
+    "n_plays": 396,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "offense",
+      "play_kind": "run"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per run play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o10",
+   "node": "offense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "LA",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 49.50276243093923,
+    "n_plays": 905,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "offense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays with EPA > 0, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o11",
+   "node": "offense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "LA",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 7.072691552062868,
+    "n_plays": 509,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "percent",
+     "definition": "Percent of pass plays gaining 20+ yds (pass) or 10+ yds (run), by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o12",
+   "node": "offense_analyst",
+   "tool": "average_depth_of_target",
+   "args": {
+    "team": "LA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 7.2887029288702925,
+    "n_plays": 478,
+    "query_meta": {
+     "tool": "average_depth_of_target",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "yards",
+     "definition": "Mean air yards per pass attempt.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o13",
+   "node": "offense_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "LA",
+    "kind": "target",
+    "top_n": 4,
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": [
+     {
+      "player": "P.Nacua",
+      "full_name": "Puka Nacua",
+      "player_id": "00-0039075",
+      "count": 93,
+      "share": 19.914346895074946
+     },
+     {
+      "player": "K.Williams",
+      "full_name": "Kyren Williams",
+      "player_id": "00-0037840",
+      "count": 62,
+      "share": 13.276231263383298
+     },
+     {
+      "player": "T.Higbee",
+      "full_name": "Tyler Higbee",
+      "player_id": "00-0033110",
+      "count": 59,
+      "share": 12.633832976445396
+     },
+     {
+      "player": "D.Adams",
+      "full_name": "Davante Adams",
+      "player_id": "00-0031381",
+      "count": 49,
+      "share": 10.492505353319057
+     }
+    ],
+    "n_plays": 467,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "kind": "target",
+      "top_n": 4
+     },
+     "unit": "players",
+     "definition": "Top 4 players by team targets.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o14",
+   "node": "offense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "LA",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 42.944785276073624,
+    "n_plays": 163,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o15",
+   "node": "offense_analyst",
+   "tool": "red_zone_td_rate",
+   "args": {
+    "team": "LA",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 61.81818181818181,
+    "n_plays": 55,
+    "query_meta": {
+     "tool": "red_zone_td_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Percent of red-zone drives ending in a TD, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o16",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "LA",
+    "direction": "middle",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 48.35443037974684,
+    "n_plays": 395,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "direction": "middle"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the middle.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o17",
+   "node": "offense_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "LA",
+    "kind": "rush",
+    "top_n": 3,
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": [
+     {
+      "player": "B.Corum",
+      "full_name": "Blake Corum",
+      "player_id": "00-0039738",
+      "count": 192,
+      "share": 48.484848484848484
+     },
+     {
+      "player": "K.Williams",
+      "full_name": "Kyren Williams",
+      "player_id": "00-0037840",
+      "count": 167,
+      "share": 42.17171717171717
+     },
+     {
+      "player": "R.Rivers",
+      "full_name": "Ronnie Rivers",
+      "player_id": "00-0037557",
+      "count": 20,
+      "share": 5.05050505050505
+     }
+    ],
+    "n_plays": 396,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "kind": "rush",
+      "top_n": 3
+     },
+     "unit": "players",
+     "definition": "Top 3 players by team rushs.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o18",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "SEA",
+    "side": "defense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": -0.05497801912912045,
+    "n_plays": 500,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o19",
+   "node": "offense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "SEA",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 39.51219512195122,
+    "n_plays": 820,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays with EPA > 0, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k1",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "LA",
+    "distance": "all",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 80.76923076923077,
+    "n_plays": 26,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "distance": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (all yards).",
+     "weeks": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k2",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "LA",
+    "distance": "50_plus",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 0.0,
+    "n_plays": 1,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "distance": "50_plus"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (50 plus yards).",
+     "weeks": [
+      5
+     ],
+     "n_games": 1
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k3",
+   "node": "special_teams_analyst",
+   "tool": "kicker_summary",
+   "args": {
+    "team": "LA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": [
+     {
+      "player": "H.Mevis",
+      "full_name": "Harrison Mevis",
+      "fg_attempts": 9,
+      "fg_made": 5,
+      "longest_made": 48.0,
+      "xp_attempts": 14,
+      "xp_made": 14,
+      "first_week": 1,
+      "last_week": 5
+     },
+     {
+      "player": "B.Grupe",
+      "full_name": "Blake Grupe",
+      "fg_attempts": 1,
+      "fg_made": 1,
+      "longest_made": 44.0,
+      "xp_attempts": 0,
+      "xp_made": 0,
+      "first_week": 6,
+      "last_week": 6
+     },
+     {
+      "player": "E.Evans",
+      "full_name": "Ethan Evans",
+      "fg_attempts": 0,
+      "fg_made": 0,
+      "longest_made": null,
+      "xp_attempts": 1,
+      "xp_made": 1,
+      "first_week": 6,
+      "last_week": 6
+     },
+     {
+      "player": "B.McManus",
+      "full_name": "Brandon McManus",
+      "fg_attempts": 16,
+      "fg_made": 15,
+      "longest_made": 49.0,
+      "xp_attempts": 21,
+      "xp_made": 20,
+      "first_week": 7,
+      "last_week": 15
+     }
+    ],
+    "n_plays": 26,
+    "query_meta": {
+     "tool": "kicker_summary",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "players",
+     "definition": "Field goals and extra points by kicker.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k4",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "LA",
+    "stat": "net_average",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 40.666666666666664,
+    "n_plays": 42,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "stat": "net_average"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting net average.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+     ],
+     "n_games": 13
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k5",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "LA",
+    "stat": "inside_20_rate",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 33.33333333333333,
+    "n_plays": 42,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "stat": "inside_20_rate"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting inside 20 rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+     ],
+     "n_games": 13
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k6",
+   "node": "special_teams_analyst",
+   "tool": "kickoff_touchback_rate",
+   "args": {
+    "team": "LA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 27.77777777777778,
+    "n_plays": 72,
+    "query_meta": {
+     "tool": "kickoff_touchback_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "percent",
+     "definition": "Percent of kickoffs that are touchbacks.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k7",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "LA",
+    "kind": "kickoff",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 24.26923076923077,
+    "n_plays": 52,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "kind": "kickoff",
+      "side": "offense"
+     },
+     "unit": "yards",
+     "definition": "Yards per kickoff return, by the return unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k8",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "LA",
+    "kind": "punt",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 4.787878787878788,
+    "n_plays": 33,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "kind": "punt",
+      "side": "offense"
+     },
+     "unit": "yards",
+     "definition": "Yards per punt return, by the return unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15
+     ],
+     "n_games": 13
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k9",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "LA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": -0.06871158691906916,
+    "n_plays": 346,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k10",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "SEA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 0.08092146632179137,
+    "n_plays": 359,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k11",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "SEA",
+    "distance": "all",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 89.28571428571429,
+    "n_plays": 28,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15,
+      "distance": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (all yards).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d24",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": -0.07532886686531824,
+    "n_plays": 309,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "play_kind": "run"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per run play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d25",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": -0.03357337983340497,
+    "n_plays": 490,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d26",
+   "node": "defense_analyst",
+   "tool": "blitz_rate",
+   "args": {
+    "team": "LA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 28.367346938775512,
+    "n_plays": 490,
+    "query_meta": {
+     "tool": "blitz_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks faced with 5+ pass rushers (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d27",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "LA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 4.365306122448979,
+    "n_plays": 490,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d28",
+   "node": "defense_analyst",
+   "tool": "pressure_proxy_rate",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 11.224489795918368,
+    "n_plays": 490,
+    "query_meta": {
+     "tool": "pressure_proxy_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Pressure proxy: percent of dropbacks with a sack or QB hit (defense). Not true pressure rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d29",
+   "node": "defense_analyst",
+   "tool": "sack_rate",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 5.3061224489795915,
+    "n_plays": 490,
+    "query_meta": {
+     "tool": "sack_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks ending in a sack (defense).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d30",
+   "node": "defense_analyst",
+   "tool": "pressure_proxy_rate",
+   "args": {
+    "team": "SEA",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 18.735891647855528,
+    "n_plays": 443,
+    "query_meta": {
+     "tool": "pressure_proxy_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Pressure proxy: percent of dropbacks with a sack or QB hit (offense). Not true pressure rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d31",
+   "node": "defense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 35.50295857988166,
+    "n_plays": 169,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d32",
+   "node": "defense_analyst",
+   "tool": "red_zone_td_rate",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 54.054054054054056,
+    "n_plays": 37,
+    "query_meta": {
+     "tool": "red_zone_td_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of red-zone drives ending in a TD, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 13
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d33",
+   "node": "defense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 7.3842302878598245,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays gaining 20+ yds (pass) or 10+ yds (run), allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d34",
+   "node": "defense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "LA",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 42.5531914893617,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays with EPA > 0, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d35",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "LA",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6.6375404530744335,
+    "n_plays": 309,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "play_kind": "run"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on run plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d36",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "LA",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6.116326530612245,
+    "n_plays": 490,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "play_kind": "pass"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on pass plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d37",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "LA",
+    "side": "defense",
+    "direction": "middle",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 6,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "direction": "middle"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.049721622002192496,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d38",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "success_rate",
+    "team": "LA",
+    "side": "defense",
+    "direction": "middle",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 11,
+    "n_plays": 799,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "success_rate",
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "side": "defense",
+      "direction": "middle"
+     },
+     "unit": "rank",
+     "metric": "success_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 42.5531914893617,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k12",
+   "node": "special_teams_analyst",
+   "tool": "kicker_summary",
+   "args": {
+    "team": "LA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": [
+     {
+      "player": "H.Mevis",
+      "full_name": "Harrison Mevis",
+      "fg_attempts": 9,
+      "fg_made": 5,
+      "longest_made": 48.0,
+      "xp_attempts": 14,
+      "xp_made": 14,
+      "first_week": 1,
+      "last_week": 5
+     },
+     {
+      "player": "B.Grupe",
+      "full_name": "Blake Grupe",
+      "fg_attempts": 1,
+      "fg_made": 1,
+      "longest_made": 44.0,
+      "xp_attempts": 0,
+      "xp_made": 0,
+      "first_week": 6,
+      "last_week": 6
+     },
+     {
+      "player": "E.Evans",
+      "full_name": "Ethan Evans",
+      "fg_attempts": 0,
+      "fg_made": 0,
+      "longest_made": null,
+      "xp_attempts": 1,
+      "xp_made": 1,
+      "first_week": 6,
+      "last_week": 6
+     },
+     {
+      "player": "B.McManus",
+      "full_name": "Brandon McManus",
+      "fg_attempts": 16,
+      "fg_made": 15,
+      "longest_made": 49.0,
+      "xp_attempts": 21,
+      "xp_made": 20,
+      "first_week": 7,
+      "last_week": 15
+     }
+    ],
+    "n_plays": 26,
+    "query_meta": {
+     "tool": "kicker_summary",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "players",
+     "definition": "Field goals and extra points by kicker.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k13",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "LA",
+    "distance": "all",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 80.76923076923077,
+    "n_plays": 26,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "distance": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (all yards).",
+     "weeks": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k14",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "LA",
+    "distance": "50_plus",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 0.0,
+    "n_plays": 1,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "distance": "50_plus"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (50 plus yards).",
+     "weeks": [
+      5
+     ],
+     "n_games": 1
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k15",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "LA",
+    "stat": "net_average",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 40.666666666666664,
+    "n_plays": 42,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "stat": "net_average"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting net average.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+     ],
+     "n_games": 13
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k16",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "LA",
+    "stat": "inside_20_rate",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 33.33333333333333,
+    "n_plays": 42,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "stat": "inside_20_rate"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting inside 20 rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14
+     ],
+     "n_games": 13
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k17",
+   "node": "special_teams_analyst",
+   "tool": "kickoff_touchback_rate",
+   "args": {
+    "team": "LA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 27.77777777777778,
+    "n_plays": 72,
+    "query_meta": {
+     "tool": "kickoff_touchback_rate",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "percent",
+     "definition": "Percent of kickoffs that are touchbacks.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k18",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "LA",
+    "kind": "kickoff",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 24.26923076923077,
+    "n_plays": 52,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "kind": "kickoff",
+      "side": "offense"
+     },
+     "unit": "yards",
+     "definition": "Yards per kickoff return, by the return unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k19",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "LA",
+    "kind": "punt",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 4.787878787878788,
+    "n_plays": 33,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15,
+      "kind": "punt",
+      "side": "offense"
+     },
+     "unit": "yards",
+     "definition": "Yards per punt return, by the return unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15
+     ],
+     "n_games": 13
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k20",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "LA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": -0.06871158691906916,
+    "n_plays": 346,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "LA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k21",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "SEA",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 0.08092146632179137,
+    "n_plays": 359,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k22",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "SEA",
+    "distance": "all",
+    "season": 2026,
+    "through_week": 15
+   },
+   "result": {
+    "value": 89.28571428571429,
+    "n_plays": 28,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 15,
+      "distance": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (all yards).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  }
+ ],
+ "usage": [
+  {
+   "node": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 619,
+   "cache_read_input_tokens": 540,
+   "cache_creation_input_tokens": 177,
+   "latency_s": 4.271622087995638
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1210,
+   "cache_read_input_tokens": 6047,
+   "cache_creation_input_tokens": 408,
+   "latency_s": 4.764240841002902
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 419,
+   "cache_read_input_tokens": 6455,
+   "cache_creation_input_tokens": 3035,
+   "latency_s": 3.0558007069921587
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 165,
+   "cache_read_input_tokens": 9490,
+   "cache_creation_input_tokens": 567,
+   "latency_s": 2.1528049699991243
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 122,
+   "cache_read_input_tokens": 10057,
+   "cache_creation_input_tokens": 314,
+   "latency_s": 2.4376576479990035
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 156,
+   "cache_read_input_tokens": 10371,
+   "cache_creation_input_tokens": 270,
+   "latency_s": 2.0241427560104057
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 161,
+   "cache_read_input_tokens": 10641,
+   "cache_creation_input_tokens": 304,
+   "latency_s": 1.9873390339926118
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 153,
+   "cache_read_input_tokens": 10945,
+   "cache_creation_input_tokens": 309,
+   "latency_s": 1.8225132310035406
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 159,
+   "cache_read_input_tokens": 11254,
+   "cache_creation_input_tokens": 303,
+   "latency_s": 3.1323472579970257
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 199,
+   "cache_read_input_tokens": 11557,
+   "cache_creation_input_tokens": 307,
+   "latency_s": 2.24784266599454
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 484,
+   "cache_read_input_tokens": 11864,
+   "cache_creation_input_tokens": 349,
+   "latency_s": 3.4778142510040198
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3825,
+   "cache_read_input_tokens": 12213,
+   "cache_creation_input_tokens": 968,
+   "latency_s": 15.784462128998712
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 121,
+   "cache_read_input_tokens": 3058,
+   "cache_creation_input_tokens": 504,
+   "latency_s": 0.8731681089993799
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 616,
+   "cache_read_input_tokens": 3562,
+   "cache_creation_input_tokens": 890,
+   "latency_s": 2.4384373639913974
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4614,
+   "cache_read_input_tokens": 4452,
+   "cache_creation_input_tokens": 1488,
+   "latency_s": 17.58826643700013
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1804,
+   "cache_read_input_tokens": 7567,
+   "cache_creation_input_tokens": 414,
+   "latency_s": 5.877585253008874
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 5652,
+   "cache_read_input_tokens": 7981,
+   "cache_creation_input_tokens": 4885,
+   "latency_s": 20.038539122993825
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 907,
+   "cache_read_input_tokens": 4478,
+   "cache_creation_input_tokens": 376,
+   "latency_s": 3.326400359001127
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4742,
+   "cache_read_input_tokens": 4854,
+   "cache_creation_input_tokens": 2768,
+   "latency_s": 18.38801342798979
+  },
+  {
+   "node": "matchup_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 4575,
+   "cache_read_input_tokens": 6522,
+   "cache_creation_input_tokens": 5203,
+   "latency_s": 18.723996200991678
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1750,
+   "cache_read_input_tokens": 6047,
+   "cache_creation_input_tokens": 1732,
+   "latency_s": 7.217689725992386
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3296,
+   "cache_read_input_tokens": 7779,
+   "cache_creation_input_tokens": 4062,
+   "latency_s": 11.73657450999599
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 4459,
+   "cache_read_input_tokens": 7567,
+   "cache_creation_input_tokens": 2098,
+   "latency_s": 14.23169845699158
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 882,
+   "cache_read_input_tokens": 4478,
+   "cache_creation_input_tokens": 1675,
+   "latency_s": 3.470988992994535
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3913,
+   "cache_read_input_tokens": 6153,
+   "cache_creation_input_tokens": 2743,
+   "latency_s": 15.182281981004053
+  },
+  {
+   "node": "editor",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 6846,
+   "cache_read_input_tokens": 770,
+   "cache_creation_input_tokens": 5999,
+   "latency_s": 24.24978433699289
+  },
+  {
+   "node": "editor",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 3658,
+   "cache_read_input_tokens": 6769,
+   "cache_creation_input_tokens": 6917,
+   "latency_s": 11.570218086999375
+  }
+ ],
+ "cost_usd": {
+  "total": 0.035829,
+  "by_node": [
+   {
+    "node": "planner",
+    "cost_usd": 0.000337
+   },
+   {
+    "node": "defense_analyst",
+    "cost_usd": 0.008916
+   },
+   {
+    "node": "injury_analyst",
+    "cost_usd": 0.003147
+   },
+   {
+    "node": "offense_analyst",
+    "cost_usd": 0.007114
+   },
+   {
+    "node": "special_teams_analyst",
+    "cost_usd": 0.006368
+   },
+   {
+    "node": "matchup_analyst",
+    "cost_usd": 0.003003
+   },
+   {
+    "node": "editor",
+    "cost_usd": 0.006943
+   }
+  ]
+ }
+}
