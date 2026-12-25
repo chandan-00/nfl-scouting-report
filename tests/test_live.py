@@ -1,9 +1,12 @@
 """Weekly live reports: one per game, focus team's view, and only on complete data."""
 
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
 import pytest
 from conftest import RUN, build_db
 
-from nfl_scout.live import data_ready, week_matchups
+from nfl_scout.live import data_ready, started_games, week_matchups
 
 
 @pytest.fixture
@@ -71,3 +74,19 @@ def test_both_sides_gives_each_team_a_report_on_its_opponent(db):
     assert all((o, t) in pairs for t, o in pairs)
     assert both[0]["team"] == "BUF"  # the focus team still comes first
     assert all(m["home"] in (m["team"], m["opponent"]) for m in both)
+
+
+def test_started_games_are_those_past_their_eastern_kickoff(con):
+    con.execute(
+        """
+        CREATE TABLE schedules AS SELECT * FROM (VALUES
+          ('early', 2026, 'REG', 16, '2026-12-25', '13:00'),
+          ('now', 2026, 'REG', 16, '2026-12-25', '16:30'),
+          ('late', 2026, 'REG', 16, '2026-12-25', '20:15'),
+          ('no_time', 2026, 'REG', 16, '2026-12-25', NULL),
+          ('other_week', 2026, 'REG', 15, '2026-12-20', '13:00')
+        ) t(game_id, season, game_type, week, gameday, gametime)
+        """
+    )
+    now = datetime(2026, 12, 25, 21, 30, tzinfo=ZoneInfo("UTC"))  # 16:30 Eastern
+    assert started_games(con, 2026, 16, now) == {"early", "now"}

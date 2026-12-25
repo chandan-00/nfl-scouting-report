@@ -9,11 +9,14 @@ Reports use the "full_st" graph (the eval's full graph plus a special-teams anal
 --focus (default BUF) are always from the focus team's view. It refuses to run until the
 previous week is complete:
 every scheduled game has play-by-play and FTN charting covers at least 95% of its plays.
+Games that have already kicked off are skipped, so every live report is a pre-game report.
 """
 
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import duckdb
 
@@ -22,6 +25,7 @@ from nfl_scout.evaluation.run_eval import estimate_cost, run_eval
 from nfl_scout.tools.base import default_connection
 
 FTN_MIN_COVERAGE = 0.95
+EASTERN = ZoneInfo("America/New_York")  # nflverse kickoff times
 
 
 def week_matchups(
@@ -50,6 +54,22 @@ def week_matchups(
                  "through_week": week - 1, "home": home}
             )  # fmt: skip
     return sorted(out, key=lambda m: (m["team"] != focus, m["team"]))
+
+
+def started_games(
+    con: duckdb.DuckDBPyConnection, season: int, week: int, now: datetime
+) -> set[str]:
+    """The week's games that have kicked off by `now` (timezone-aware). A game with no kickoff
+    time counts as started once its day is over."""
+    rows = con.execute(
+        """
+        SELECT game_id FROM schedules
+        WHERE season = ? AND game_type = 'REG' AND week = ?
+          AND gameday || ' ' || coalesce(gametime, '23:59') <= ?
+        """,
+        [season, week, now.astimezone(EASTERN).strftime("%Y-%m-%d %H:%M")],
+    ).fetchall()
+    return {game_id for (game_id,) in rows}
 
 
 def home_team(
@@ -120,6 +140,10 @@ def main() -> None:
     for p in problems:
         print("not ready:", p)
     matchups = week_matchups(con, a.season, a.week, a.focus, both_sides=not a.one_side)
+    started = started_games(con, a.season, a.week, datetime.now(EASTERN))
+    if started:
+        print(f"skipping {len(started)} games already started: {', '.join(sorted(started))}")
+        matchups = [m for m in matchups if m["game_id"] not in started]
     runs_dir = settings.resolve(settings.paths.runs_dir)
     live_dir = runs_dir / "live" / f"{a.season}_w{a.week:02d}"
     cost = estimate_cost(a.config, len(matchups), live_dir if a.config == "full_st" else runs_dir)
