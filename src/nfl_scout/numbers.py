@@ -40,9 +40,9 @@ MASKS = [
     re.compile(r"\bbeyond\s+\d+\b", re.I),
     re.compile(r"\bfrom\s+\d+\s+to\s+\d+\s+yards?\b", re.I),
     re.compile(r"#\d+"),  # jersey numbers
-    # Yard lines: "inside the 20", "inside the opponent's 20", "reaching the 20-yard line".
+    # Yard lines: "inside the 20", "inside-the-20", "reaching the 20-yard line".
     re.compile(
-        r"\b(?:inside|within|reach\w*|past)\s+(?:the\s+)?"
+        r"\b(?:inside|within|reach\w*|past)[\s-]+(?:the[\s-]+)?"
         r"(?:(?:opponent'?s'?|their|its|own)\s+)?(?:5|10|20)\b(?:-yard(?:[- ]line)?)?",
         re.I,
     ),

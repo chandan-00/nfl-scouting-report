@@ -163,3 +163,8 @@ def test_a_kick_distance_band_is_a_threshold():
         ("57.1%", 57.1, "percent"),
         ("9", 9.0, "number"),
     ]
+
+
+def test_a_hyphenated_inside_the_20_is_a_yard_line():
+    text = "Punting has a 32.1% [kc9] inside-the-20 rate."
+    assert values(text) == [("32.1%", 32.1, "percent")]
