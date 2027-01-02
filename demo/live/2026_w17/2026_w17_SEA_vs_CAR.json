@@ -1,0 +1,8453 @@
+{
+ "config": "full_st",
+ "repeat": 1,
+ "created_at": "2027-01-02T00:51:20+00:00",
+ "models": {
+  "planner": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "offense_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "defense_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "injury_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "matchup_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  },
+  "fact_checker": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "editor": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  },
+  "single_agent": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  }
+ },
+ "max_revision_loops": 2,
+ "request": {
+  "team": "SEA",
+  "opponent": "CAR",
+  "season": 2026,
+  "week": 17,
+  "home": "CAR",
+  "through_week": 16
+ },
+ "plan": {
+  "offense_focus": [
+   "Does CAR lean pass or run on early downs and by distance, and how does that shift on 3rd and long?",
+   "What is CAR's pass rate over expected and EPA per play, and where do they rank league-wide?",
+   "Which CAR targets and rush attempts get the most share, and how deep are their throws?",
+   "How often does CAR use play action, motion, screens, or RPOs, and do those produce success against SEA's defense?",
+   "Does CAR generate explosive plays and how do they convert in the red zone and on third down?"
+  ],
+  "defense_focus": [
+   "How often does SEA blitz, and does that pressure (sacks plus QB hits) show up against CAR's passing game?",
+   "Where does CAR's run game go (run direction) and how many defenders do they face in the box?",
+   "Which SEA pass rushers and defenders create the most pressure and sacks, and how do they line up against CAR's targets?",
+   "Does SEA's defense limit explosive plays and success rate on early downs, and how does it rank league-wide?",
+   "Can SEA's offense exploit CAR's defensive tendencies in EPA, third down, and red zone, and what are CAR's pressure and sack ranks?"
+  ],
+  "injury_focus": [
+   "Which CAR starters on offense or defense are listed as out, doubtful, or limited on the latest report, and what is their snap or target/rush share?",
+   "Which SEA starters are hurt or limited, and how would losing their snaps or targets change SEA's pass or run balance?",
+   "Do any injured CAR receivers, running backs, or pass rushers shift target or rush share to backups who alter the tendencies the offense and defense analysts identified?",
+   "Are any SEA pass rushers or defensive backs limited, and how would that change SEA's blitz rate and pressure against CAR?"
+  ]
+ },
+ "draft": {
+  "defense_analyst": {
+   "role": "defense_analyst",
+   "prose": "CAR's defense is middling overall: it allows 0.02 EPA per play [dc1] over 953 plays [dc2], ranked 18th in the league [dc3], with a 44.1% success rate [dc4] and an 8.7% explosive-play rate [dc5]. The pass rush is the soft spot. CAR's pressure proxy (sacks plus QB hits) is 11.8% of dropbacks [dc6], ranked 31st [dc7] on 602 dropbacks [dc8], and its sack rate of 5.0% [dc9] ranks 30th [dc10]. SEA brings a 24.6% blitz rate, five or more rushers on that share of dropbacks [dc11] over 540 dropbacks [dc12], and averages 4.3 rushers per dropback [dc13], so expect extra bodies at CAR's quarterback, though CAR has shown little ability to finish those rushes. On the ground, CAR keeps 6.5 defenders in the box on run plays [dc14] over 351 run plays [dc15], so SEA's run game will face a loaded front. Third downs are a concern: CAR allows conversions on 45.1% of third downs [dc16] over 195 plays [dc17], while SEA converts 42.9% [dc18] over 182 plays [dc19]. CAR allows touchdowns on 65.2% of red-zone drives [dc20], but that rests on only 46 drives [dc21], a small sample. SEA's offense pressure proxy is 18.2% of dropbacks [dc22] over 468 plays [dc23], so protection is a real question for SEA too.",
+   "claims": [
+    {
+     "claim_id": "dc1",
+     "text": "CAR defense EPA allowed per play, all plays, season",
+     "stated_value": 0.02,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc2",
+     "text": "CAR defense plays sample for EPA allowed",
+     "stated_value": 953.0,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc3",
+     "text": "CAR defense EPA allowed per play ranks 18th in the league (lowest is best)",
+     "stated_value": 18.0,
+     "tool_call_id": "d20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc4",
+     "text": "CAR defense success rate allowed, all plays",
+     "stated_value": 44.1,
+     "tool_call_id": "d8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc5",
+     "text": "CAR defense explosive play rate allowed, all plays",
+     "stated_value": 8.7,
+     "tool_call_id": "d7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc6",
+     "text": "CAR defense pressure proxy (sacks plus QB hits) as share of dropbacks",
+     "stated_value": 11.8,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc7",
+     "text": "CAR defense pressure proxy ranks 31st in the league (highest is best)",
+     "stated_value": 31.0,
+     "tool_call_id": "d18",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc8",
+     "text": "CAR defense dropback sample for pressure proxy",
+     "stated_value": 602.0,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc9",
+     "text": "CAR defense sack rate, sacks per dropback",
+     "stated_value": 5.0,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc10",
+     "text": "CAR defense sack rate ranks 30th in the league (highest is best)",
+     "stated_value": 30.0,
+     "tool_call_id": "d19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc11",
+     "text": "SEA defense blitz rate: share of dropbacks faced with 5+ pass rushers",
+     "stated_value": 24.6,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc12",
+     "text": "SEA defense dropback sample for blitz rate",
+     "stated_value": 540.0,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc13",
+     "text": "SEA defense average pass rushers per dropback faced",
+     "stated_value": 4.3,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc14",
+     "text": "CAR defense average defenders in the box on run plays",
+     "stated_value": 6.5,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc15",
+     "text": "CAR defense run plays sample for box count",
+     "stated_value": 351.0,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc16",
+     "text": "CAR defense third-down conversion rate allowed",
+     "stated_value": 45.1,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc17",
+     "text": "CAR defense third-down plays sample",
+     "stated_value": 195.0,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc18",
+     "text": "SEA offense third-down conversion rate",
+     "stated_value": 42.9,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc19",
+     "text": "SEA offense third-down plays sample",
+     "stated_value": 182.0,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc20",
+     "text": "CAR defense red-zone drives ending in a touchdown rate allowed",
+     "stated_value": 65.2,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc21",
+     "text": "CAR defense red-zone drive sample",
+     "stated_value": 46.0,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc22",
+     "text": "SEA offense pressure proxy (sacks plus QB hits) as share of dropbacks",
+     "stated_value": 18.2,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc23",
+     "text": "SEA offense dropback sample for pressure proxy",
+     "stated_value": 468.0,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "injury_analyst": {
+   "role": "injury_analyst",
+   "prose": "CAR's week 16 report lists TE Darren Waller as Doubtful with a knee injury [ic1]; he has taken 50.6% of snaps [ic2] over 12 games [ic3]. CB Jaycee Horn is Questionable with a quad injury [ic4] and has an 87.3% snap share [ic5] on only 3 games [ic6], a small sample. WR Jalen Coker is Questionable with a quad injury [ic7] after a 77.8% snap share [ic8] over 14 games [ic9]. LB Patrick Jones II is Out with an ankle injury [ic10]. For SEA, the week 16 report lists RB Zach Charbonnet as Out with a concussion [ic11]; he has carried 26.6% of team rushes [ic12] and has a 57.6% snap share [ic13] over 7 games [ic14]. CB Josh Jobe is Out with a knee injury [ic15] after a 95.0% snap share [ic16] over 14 games [ic17]. WR Irvin Charles is Questionable with rib soreness [ic18]. Without Charbonnet, SEA's early-down carries likely move to backups, so the run game becomes less predictable; Jobe's absence affects SEA's defense, not this CAR offense.",
+   "claims": [
+    {
+     "claim_id": "ic1",
+     "text": "CAR TE Darren Waller listed Doubtful (knee) on the week 16 injury report",
+     "stated_value": "Doubtful",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic2",
+     "text": "CAR TE Darren Waller average offensive snap share per game, weeks 1-16",
+     "stated_value": 50.6,
+     "tool_call_id": "i3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic3",
+     "text": "Games in Waller's snap share sample",
+     "stated_value": 12.0,
+     "tool_call_id": "i3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic4",
+     "text": "CAR CB Jaycee Horn listed Questionable (quad) on the week 16 injury report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic5",
+     "text": "CAR CB Jaycee Horn average snap share per game, weeks 1-3",
+     "stated_value": 87.3,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic6",
+     "text": "Games in Horn's snap share sample",
+     "stated_value": 3.0,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic7",
+     "text": "CAR WR Jalen Coker listed Questionable (quad) on the week 16 injury report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic8",
+     "text": "CAR WR Jalen Coker average snap share per game, weeks 1-16",
+     "stated_value": 77.8,
+     "tool_call_id": "i6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic9",
+     "text": "Games in Coker's snap share sample",
+     "stated_value": 14.0,
+     "tool_call_id": "i6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic10",
+     "text": "CAR LB Patrick Jones II listed Out (ankle) on the week 16 injury report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic11",
+     "text": "SEA RB Zach Charbonnet listed Out (concussion) on the week 16 injury report",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic12",
+     "text": "SEA RB Zach Charbonnet share of team designed rushes, weeks 1-16",
+     "stated_value": 26.6,
+     "tool_call_id": "i8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic13",
+     "text": "SEA RB Zach Charbonnet average snap share per game, weeks 1-16",
+     "stated_value": 57.6,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic14",
+     "text": "Games in Charbonnet's snap share sample",
+     "stated_value": 7.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic15",
+     "text": "SEA CB Josh Jobe listed Out (knee) on the week 16 injury report",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic16",
+     "text": "SEA CB Josh Jobe average snap share per game, weeks 1-16",
+     "stated_value": 95.0,
+     "tool_call_id": "i10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic17",
+     "text": "Games in Jobe's snap share sample",
+     "stated_value": 14.0,
+     "tool_call_id": "i10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic18",
+     "text": "SEA WR Irvin Charles listed Questionable (ribs) on the week 16 injury report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "offense_analyst": {
+   "role": "offense_analyst",
+   "prose": "Carolina throws on early downs 57.2% of the time [oc1] over 747 plays [oc2], and on 3rd and long it drops back 90.5% of the time [oc3] on 84 plays [oc4], so expect the pass on those snaps. Its pass rate over expected is 1.19 [oc5], 7th in the league [oc6], and its pass EPA is 0.11 [oc7], 9th [oc8]. Tetairoa McMillan takes 26.1% of targets [oc9] and Jalen Coker 18.8% [oc10], with the average target 7.5 yards downfield [oc11]. Chuba Hubbard gets 78.8% of rushes [oc12], so the run game runs through one back. Carolina uses play action on 27.0% of dropbacks [oc13], motion on 53.6% of plays [oc14], RPOs on 14.9% [oc15], and screens on 6.1% of dropbacks [oc16]. Seattle's pass defense allows successful pass plays 41.9% of the time [oc17] and explosive passes 5.7% of the time [oc18], so the play-action and RPO tags are the ones to defend with disciplined run fits. Carolina's explosive play rate is 9.8% [oc19]. It converts 71.2% of red-zone drives into touchdowns [oc20], a small sample of 59 drives [oc21], and 38.1% of third downs [oc22] on 197 attempts [oc23]. Game plan: force Carolina into 3rd-and-long, keep the deep shots to McMillan and Coker in front of the defense, and take away the play-action throws.",
+   "claims": [
+    {
+     "claim_id": "oc1",
+     "text": "Carolina offense pass rate on early downs (1st and 2nd down), share of plays that are dropbacks",
+     "stated_value": 57.2,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc2",
+     "text": "Sample size for Carolina early-down pass rate",
+     "stated_value": 747.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc3",
+     "text": "Carolina offense pass rate on 3rd down with 8+ yards to go",
+     "stated_value": 90.5,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc4",
+     "text": "Sample size for Carolina 3rd and long pass rate",
+     "stated_value": 84.0,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc5",
+     "text": "Carolina offense pass rate over expected, all downs, percentage points",
+     "stated_value": 1.19,
+     "tool_call_id": "o5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc6",
+     "text": "Carolina offense pass rate over expected league rank (1 = highest)",
+     "stated_value": 7.0,
+     "tool_call_id": "o21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc7",
+     "text": "Carolina offense EPA per pass play",
+     "stated_value": 0.11,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc8",
+     "text": "Carolina offense pass EPA per play league rank (1 = best)",
+     "stated_value": 9.0,
+     "tool_call_id": "o20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc9",
+     "text": "Tetairoa McMillan share of Carolina targets",
+     "stated_value": 26.1,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc10",
+     "text": "Jalen Coker share of Carolina targets",
+     "stated_value": 18.8,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc11",
+     "text": "Carolina average depth of target (air yards per pass attempt)",
+     "stated_value": 7.5,
+     "tool_call_id": "o10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc12",
+     "text": "Chuba Hubbard share of Carolina designed rushes",
+     "stated_value": 78.8,
+     "tool_call_id": "o9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc13",
+     "text": "Carolina play action share of dropbacks",
+     "stated_value": 27.0,
+     "tool_call_id": "o11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc14",
+     "text": "Carolina pre-snap motion share of scrimmage plays",
+     "stated_value": 53.6,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc15",
+     "text": "Carolina RPO share of scrimmage plays",
+     "stated_value": 14.9,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc16",
+     "text": "Carolina screen share of dropbacks",
+     "stated_value": 6.1,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc17",
+     "text": "Seattle defense success rate allowed on pass plays",
+     "stated_value": 41.9,
+     "tool_call_id": "o19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc18",
+     "text": "Seattle defense explosive pass play rate allowed (20+ yards)",
+     "stated_value": 5.7,
+     "tool_call_id": "o23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc19",
+     "text": "Carolina offense explosive play rate, all plays",
+     "stated_value": 9.8,
+     "tool_call_id": "o15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc20",
+     "text": "Carolina offense red-zone drive touchdown rate",
+     "stated_value": 71.2,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc21",
+     "text": "Sample size for Carolina red-zone drives",
+     "stated_value": 59.0,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc22",
+     "text": "Carolina offense third-down conversion rate",
+     "stated_value": 38.1,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc23",
+     "text": "Sample size for Carolina third-down plays",
+     "stated_value": 197.0,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "special_teams_analyst": {
+   "role": "special_teams_analyst",
+   "prose": "Carolina has kept one kicker all season: Ryan Fitzgerald has made 22 [kc1] of 24 tries [kc2] for 91.7% [kc3], with a 55.0-yard long make [kc4]. He is 100.0% [kc5] on 5 attempts [kc6] from 50-plus, so trust him on long field goals late in games, but the sample is thin. Punting is a real asset: a 42.3-yard net average [kc7] on 57 punts [kc8], which pushes Seattle's return starts deep. Carolina kickoffs are rarely touchbacks, at 10.0% [kc9] on 90 kickoffs [kc10], so expect Seattle's returner to get the ball out, averaging 27.0 yards per return [kc11] on 45 returns [kc12]. Carolina's special-teams EPA is -0.01 per play [kc13] against Seattle's 0.08 [kc14]. Field position is Seattle's edge: the returner should be live on most kickoffs, and Carolina must win the punt and coverage battle, not the kicking game.",
+   "claims": [
+    {
+     "claim_id": "kc1",
+     "text": "Ryan Fitzgerald field goals made by Carolina (all distances, season)",
+     "stated_value": 22.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc2",
+     "text": "Carolina field goal attempts, all distances, season",
+     "stated_value": 24.0,
+     "tool_call_id": "k1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc3",
+     "text": "Carolina field goal accuracy, all distances, percent made",
+     "stated_value": 91.7,
+     "tool_call_id": "k1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc4",
+     "text": "Carolina longest made field goal by Ryan Fitzgerald, yards",
+     "stated_value": 55.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc5",
+     "text": "Carolina field goal accuracy from 50-plus yards, percent made",
+     "stated_value": 100.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc6",
+     "text": "Carolina field goal attempts from 50-plus yards",
+     "stated_value": 5.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc7",
+     "text": "Carolina punting net average, yards",
+     "stated_value": 42.3,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc8",
+     "text": "Carolina punts counted in net average",
+     "stated_value": 57.0,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc9",
+     "text": "Carolina kickoff touchback rate, percent of kickoffs",
+     "stated_value": 10.0,
+     "tool_call_id": "k5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc10",
+     "text": "Carolina kickoffs counted in touchback rate",
+     "stated_value": 90.0,
+     "tool_call_id": "k5",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc11",
+     "text": "Seattle average kickoff return yards, return unit (offense)",
+     "stated_value": 27.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc12",
+     "text": "Seattle kickoff returns counted in return average",
+     "stated_value": 45.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc13",
+     "text": "Carolina special-teams EPA per play",
+     "stated_value": -0.01,
+     "tool_call_id": "k7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc14",
+     "text": "Seattle special-teams EPA per play",
+     "stated_value": 0.08,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "matchup_analyst": {
+   "role": "matchup_analyst",
+   "prose": "Third-and-long decides the game. Carolina drops back on 90.5% of 3rd-and-8-plus snaps [mc1] over 84 plays [mc2], so SEA should bring pressure there (24.6% blitz rate [mc3]) while keeping McMillan, who takes 26.1% of targets [mc4], and Coker, at 18.8% [mc5], in front of the safeties. Seattle allows explosive passes on just 5.7% of attempts [mc6]. Pass protection is the counterweight. Carolina's pressure proxy is 11.8% of dropbacks [mc7], 31st in the league [mc8], so Seattle's own protection (18.2% [mc9] on 468 dropbacks [mc10]) is the bigger risk. Use quick game and chips rather than max-protecting every snap. The run game loses Charbonnet, who is Out this week after carrying 26.6% of team rushes [mc11]. Carolina keeps 6.5 defenders in the box on run plays [mc12] over 351 run plays [mc13], so do not feed backups into that front on early downs; win with quick throws and screens when the box is loaded. On finishing drives, SEA converts 42.9% of third downs [mc14] over 182 plays [mc15] against a Carolina defense allowing 45.1% [mc16], and Carolina allows touchdowns on 65.2% of red-zone drives [mc17], though on only 46 drives [mc18]. Field position favors SEA: Carolina punts for a 42.3-yard net [mc19], and Seattle averages 27.0 yards per kickoff return [mc20] on 45 returns [mc21].",
+   "claims": [
+    {
+     "claim_id": "mc1",
+     "text": "Carolina offense pass rate on 3rd down with 8+ yards to go, share of plays that are dropbacks",
+     "stated_value": 90.5,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc2",
+     "text": "Sample size for Carolina 3rd and long pass rate",
+     "stated_value": 84.0,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc3",
+     "text": "SEA defense blitz rate: share of dropbacks faced with 5+ pass rushers",
+     "stated_value": 24.6,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc4",
+     "text": "Tetairoa McMillan share of Carolina targets",
+     "stated_value": 26.1,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc5",
+     "text": "Jalen Coker share of Carolina targets",
+     "stated_value": 18.8,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc6",
+     "text": "Seattle defense explosive pass play rate allowed (20+ yards)",
+     "stated_value": 5.7,
+     "tool_call_id": "o23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc7",
+     "text": "CAR defense pressure proxy (sacks plus QB hits) as share of dropbacks",
+     "stated_value": 11.8,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc8",
+     "text": "CAR defense pressure proxy league rank (highest is best), 31st",
+     "stated_value": 31.0,
+     "tool_call_id": "d18",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc9",
+     "text": "SEA offense pressure proxy (sacks plus QB hits) as share of dropbacks",
+     "stated_value": 18.2,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc10",
+     "text": "SEA offense dropback sample for pressure proxy",
+     "stated_value": 468.0,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc11",
+     "text": "SEA RB Zach Charbonnet share of team designed rushes, weeks 1-16",
+     "stated_value": 26.6,
+     "tool_call_id": "i8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc12",
+     "text": "CAR defense average defenders in the box on run plays",
+     "stated_value": 6.5,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc13",
+     "text": "CAR defense run plays sample for box count",
+     "stated_value": 351.0,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc14",
+     "text": "SEA offense third-down conversion rate",
+     "stated_value": 42.9,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc15",
+     "text": "SEA offense third-down plays sample",
+     "stated_value": 182.0,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc16",
+     "text": "CAR defense third-down conversion rate allowed",
+     "stated_value": 45.1,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc17",
+     "text": "CAR defense red-zone drives ending in a touchdown rate allowed",
+     "stated_value": 65.2,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc18",
+     "text": "CAR defense red-zone drive sample",
+     "stated_value": 46.0,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc19",
+     "text": "Carolina punting net average, yards",
+     "stated_value": 42.3,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc20",
+     "text": "Seattle average kickoff return yards, return unit",
+     "stated_value": 27.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc21",
+     "text": "Seattle kickoff returns counted in return average",
+     "stated_value": 45.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  }
+ },
+ "sections": {
+  "defense_analyst": {
+   "role": "defense_analyst",
+   "prose": "CAR's defense is middling overall: it allows 0.02 EPA per play [dc1] over 953 plays [dc2], ranked 18th in the league [dc3], with a 44.1% success rate [dc4] and an 8.7% explosive-play rate [dc5]. The pass rush is the soft spot. CAR's pressure proxy (sacks plus QB hits) is 11.8% of dropbacks [dc6], ranked 31st [dc7] on 602 dropbacks [dc8], and its sack rate of 5.0% [dc9] ranks 30th [dc10]. SEA brings a 24.6% blitz rate, five or more rushers on that share of dropbacks [dc11] over 540 dropbacks [dc12], and averages 4.3 rushers per dropback [dc13], so expect extra bodies at CAR's quarterback, though CAR has shown little ability to finish those rushes. On the ground, CAR keeps 6.5 defenders in the box on run plays [dc14] over 351 run plays [dc15], so SEA's run game will face a loaded front. Third downs are a concern: CAR allows conversions on 45.1% of third downs [dc16] over 195 plays [dc17], while SEA converts 42.9% [dc18] over 182 plays [dc19]. CAR allows touchdowns on 65.2% of red-zone drives [dc20], but that rests on only 46 drives [dc21], a small sample. SEA's offense pressure proxy is 18.2% of dropbacks [dc22] over 468 plays [dc23], so protection is a real question for SEA too.",
+   "claims": [
+    {
+     "claim_id": "dc1",
+     "text": "CAR defense EPA allowed per play, all plays, season",
+     "stated_value": 0.02,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc2",
+     "text": "CAR defense plays sample for EPA allowed",
+     "stated_value": 953.0,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc3",
+     "text": "CAR defense EPA allowed per play ranks 18th in the league (lowest is best)",
+     "stated_value": 18.0,
+     "tool_call_id": "d20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc4",
+     "text": "CAR defense success rate allowed, all plays",
+     "stated_value": 44.1,
+     "tool_call_id": "d8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc5",
+     "text": "CAR defense explosive play rate allowed, all plays",
+     "stated_value": 8.7,
+     "tool_call_id": "d7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc6",
+     "text": "CAR defense pressure proxy (sacks plus QB hits) as share of dropbacks",
+     "stated_value": 11.8,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc7",
+     "text": "CAR defense pressure proxy ranks 31st in the league (highest is best)",
+     "stated_value": 31.0,
+     "tool_call_id": "d18",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc8",
+     "text": "CAR defense dropback sample for pressure proxy",
+     "stated_value": 602.0,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc9",
+     "text": "CAR defense sack rate, sacks per dropback",
+     "stated_value": 5.0,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc10",
+     "text": "CAR defense sack rate ranks 30th in the league (highest is best)",
+     "stated_value": 30.0,
+     "tool_call_id": "d19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc11",
+     "text": "SEA defense blitz rate: share of dropbacks faced with 5+ pass rushers",
+     "stated_value": 24.6,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc12",
+     "text": "SEA defense dropback sample for blitz rate",
+     "stated_value": 540.0,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc13",
+     "text": "SEA defense average pass rushers per dropback faced",
+     "stated_value": 4.3,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc14",
+     "text": "CAR defense average defenders in the box on run plays",
+     "stated_value": 6.5,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc15",
+     "text": "CAR defense run plays sample for box count",
+     "stated_value": 351.0,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc16",
+     "text": "CAR defense third-down conversion rate allowed",
+     "stated_value": 45.1,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc17",
+     "text": "CAR defense third-down plays sample",
+     "stated_value": 195.0,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc18",
+     "text": "SEA offense third-down conversion rate",
+     "stated_value": 42.9,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc19",
+     "text": "SEA offense third-down plays sample",
+     "stated_value": 182.0,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc20",
+     "text": "CAR defense red-zone drives ending in a touchdown rate allowed",
+     "stated_value": 65.2,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc21",
+     "text": "CAR defense red-zone drive sample",
+     "stated_value": 46.0,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc22",
+     "text": "SEA offense pressure proxy (sacks plus QB hits) as share of dropbacks",
+     "stated_value": 18.2,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc23",
+     "text": "SEA offense dropback sample for pressure proxy",
+     "stated_value": 468.0,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "injury_analyst": {
+   "role": "injury_analyst",
+   "prose": "CAR's week 16 report [ic1] lists TE Darren Waller as Doubtful [ic2] with a knee injury; his snap share averages 50.6% [ic3] over 12 games [ic4]. CB Jaycee Horn is Questionable [ic5] with a quad injury, but his 87.3% snap share [ic6] rests on just 3 games [ic7], a small sample. WR Jalen Coker is Questionable [ic8] with a quad injury after a 77.8% snap share [ic9] over 14 games [ic10]. LB Patrick Jones II is Out [ic11] with an ankle injury, and OT Ikem Ekwonu is Questionable [ic12] with a knee injury. For SEA, the week 16 report [ic13] lists RB Zach Charbonnet as Out [ic14] with a concussion. He carries 26.6% of team rushes [ic15] over 425 rushes [ic16] and averaged a 57.6% snap share [ic17] over 7 games [ic18], so SEA's early-down run game loses its main back. CB Josh Jobe is Out [ic19] with a knee injury after a 95.0% snap share [ic20] over 14 games [ic21]. CB Julian Neal is also Out [ic22] with a hamstring injury. WR Irvin Charles is Questionable [ic23] with rib soreness, but he plays just 1.7% of snaps [ic24] over 9 games [ic25].",
+   "claims": [
+    {
+     "claim_id": "ic2",
+     "text": "CAR TE Darren Waller listed Doubtful (knee) on the week 16 injury report",
+     "stated_value": "Doubtful",
+     "tool_call_id": "i19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic4",
+     "text": "Games in Waller's snap share sample",
+     "stated_value": 12.0,
+     "tool_call_id": "i21",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic5",
+     "text": "CAR CB Jaycee Horn listed Questionable (quad) on the week 16 injury report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic6",
+     "text": "CAR CB Jaycee Horn average snap share per game, weeks 1-3",
+     "stated_value": 87.3,
+     "tool_call_id": "i23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic7",
+     "text": "Games in Horn's snap share sample",
+     "stated_value": 3.0,
+     "tool_call_id": "i23",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic8",
+     "text": "CAR WR Jalen Coker listed Questionable (quad) on the week 16 injury report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic9",
+     "text": "CAR WR Jalen Coker average snap share per game, weeks 1-16",
+     "stated_value": 77.8,
+     "tool_call_id": "i22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic10",
+     "text": "Games in Coker's snap share sample",
+     "stated_value": 14.0,
+     "tool_call_id": "i22",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic11",
+     "text": "CAR LB Patrick Jones II listed Out (ankle) on the week 16 injury report",
+     "stated_value": "Out",
+     "tool_call_id": "i19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic12",
+     "text": "CAR T Ikem Ekwonu listed Questionable (knee) on the week 16 injury report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic14",
+     "text": "SEA RB Zach Charbonnet listed Out (concussion) on the week 16 injury report",
+     "stated_value": "Out",
+     "tool_call_id": "i20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic15",
+     "text": "SEA RB Zach Charbonnet share of team rushes, weeks 1-16",
+     "stated_value": 26.6,
+     "tool_call_id": "i26",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic16",
+     "text": "Team rushes in Charbonnet's rush share sample",
+     "stated_value": 425.0,
+     "tool_call_id": "i26",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic17",
+     "text": "SEA RB Zach Charbonnet average snap share per game, weeks 8-15",
+     "stated_value": 57.6,
+     "tool_call_id": "i25",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic18",
+     "text": "Games in Charbonnet's snap share sample",
+     "stated_value": 7.0,
+     "tool_call_id": "i25",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic19",
+     "text": "SEA CB Josh Jobe listed Out (knee) on the week 16 injury report",
+     "stated_value": "Out",
+     "tool_call_id": "i20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic21",
+     "text": "Games in Jobe's snap share sample",
+     "stated_value": 14.0,
+     "tool_call_id": "i27",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic22",
+     "text": "SEA CB Julian Neal listed Out (hamstring) on the week 16 injury report",
+     "stated_value": "Out",
+     "tool_call_id": "i20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic23",
+     "text": "SEA WR Irvin Charles listed Questionable (ribs) on the week 16 injury report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic25",
+     "text": "Games in Charles's snap share sample",
+     "stated_value": 9.0,
+     "tool_call_id": "i28",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "offense_analyst": {
+   "role": "offense_analyst",
+   "prose": "Carolina throws on early downs 57.2% of the time [oc1] over 747 plays [oc2], and on 3rd and long (8+ yards to go) it drops back 90.5% of the time [oc3] on 84 plays [oc4], so expect the pass on those snaps. Its pass rate over expected is 1.19 [oc5], 7th in the league [oc6], and its pass EPA is 0.11 [oc7], 9th [oc8]. Tetairoa McMillan takes 26.1% of targets [oc9] and Jalen Coker 18.8% [oc10], with the average target 7.5 yards downfield [oc11]. Chuba Hubbard gets 78.8% of rushes [oc12], so the run game runs through one back. Carolina uses play action on 27.0% of dropbacks [oc13], motion on 53.6% of plays [oc14], RPOs on 14.9% [oc15], and screens on 6.1% of dropbacks [oc16]. Seattle's pass defense allows successful pass plays 41.9% of the time [oc17] and explosive passes 5.7% of the time [oc18], so the play-action and RPO tags are the ones to defend with disciplined run fits. Carolina's explosive play rate is 9.8% [oc19]. It converts 71.2% of red-zone drives into touchdowns [oc20], a small sample of 59 drives [oc21], and 38.1% of third downs [oc22] on 197 attempts [oc23]. Game plan: force Carolina into 3rd-and-long, keep the deep shots to McMillan and Coker in front of the defense, and take away the play-action throws.",
+   "claims": [
+    {
+     "claim_id": "oc1",
+     "text": "Carolina offense pass rate on early downs (1st and 2nd down), share of plays that are dropbacks",
+     "stated_value": 57.2,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc2",
+     "text": "Sample size for Carolina early-down pass rate",
+     "stated_value": 747.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc3",
+     "text": "Carolina offense pass rate on 3rd down with long distance (8+ yards to go), share of plays that are dropbacks",
+     "stated_value": 90.5,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc4",
+     "text": "Sample size for Carolina 3rd and long (8+ yards) pass rate",
+     "stated_value": 84.0,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc5",
+     "text": "Carolina offense pass rate over expected, all downs, percentage points",
+     "stated_value": 1.19,
+     "tool_call_id": "o5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc6",
+     "text": "Carolina offense pass rate over expected league rank (1 = highest)",
+     "stated_value": 7.0,
+     "tool_call_id": "o21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc7",
+     "text": "Carolina offense EPA per pass play",
+     "stated_value": 0.11,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc8",
+     "text": "Carolina offense pass EPA per play league rank (1 = best)",
+     "stated_value": 9.0,
+     "tool_call_id": "o20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc9",
+     "text": "Tetairoa McMillan share of Carolina targets",
+     "stated_value": 26.1,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc10",
+     "text": "Jalen Coker share of Carolina targets",
+     "stated_value": 18.8,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc11",
+     "text": "Carolina average depth of target (air yards per pass attempt)",
+     "stated_value": 7.5,
+     "tool_call_id": "o10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc12",
+     "text": "Chuba Hubbard share of Carolina designed rushes",
+     "stated_value": 78.8,
+     "tool_call_id": "o9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc13",
+     "text": "Carolina play action share of dropbacks",
+     "stated_value": 27.0,
+     "tool_call_id": "o11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc14",
+     "text": "Carolina pre-snap motion share of scrimmage plays",
+     "stated_value": 53.6,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc15",
+     "text": "Carolina RPO share of scrimmage plays",
+     "stated_value": 14.9,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc16",
+     "text": "Carolina screen share of dropbacks",
+     "stated_value": 6.1,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc17",
+     "text": "Seattle defense success rate allowed on pass plays",
+     "stated_value": 41.9,
+     "tool_call_id": "o19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc18",
+     "text": "Seattle defense explosive pass play rate allowed (20+ yards)",
+     "stated_value": 5.7,
+     "tool_call_id": "o23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc19",
+     "text": "Carolina offense explosive play rate, all plays",
+     "stated_value": 9.8,
+     "tool_call_id": "o15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc20",
+     "text": "Carolina offense red-zone drive touchdown rate",
+     "stated_value": 71.2,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc21",
+     "text": "Sample size for Carolina red-zone drives",
+     "stated_value": 59.0,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc22",
+     "text": "Carolina offense third-down conversion rate",
+     "stated_value": 38.1,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc23",
+     "text": "Sample size for Carolina third-down plays",
+     "stated_value": 197.0,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "special_teams_analyst": {
+   "role": "special_teams_analyst",
+   "prose": "Carolina has kept one kicker all season: Ryan Fitzgerald has made 22 [kc1] of 24 tries [kc2] for 91.7% [kc3], with a 55.0-yard long make [kc4]. He is 100.0% [kc5] on 5 attempts [kc6] from 50-plus, so trust him on long field goals late in games, but the sample is thin. Punting is a real asset: a 42.3-yard net average [kc7] on 57 punts [kc8], which pushes Seattle's return starts deep. Carolina kickoffs are rarely touchbacks, at 10.0% [kc9] on 90 kickoffs [kc10], so expect Seattle's returner to get the ball out, averaging 27.0 yards per return [kc11] on 45 returns [kc12]. Carolina's special-teams EPA is -0.01 per play [kc13] against Seattle's 0.08 [kc14]. Field position is Seattle's edge: the returner should be live on most kickoffs, and Carolina must win the punt and coverage battle, not the kicking game.",
+   "claims": [
+    {
+     "claim_id": "kc1",
+     "text": "Ryan Fitzgerald field goals made by Carolina (all distances, season)",
+     "stated_value": 22.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc2",
+     "text": "Carolina field goal attempts, all distances, season",
+     "stated_value": 24.0,
+     "tool_call_id": "k1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc3",
+     "text": "Carolina field goal accuracy, all distances, percent made",
+     "stated_value": 91.7,
+     "tool_call_id": "k1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc4",
+     "text": "Carolina longest made field goal by Ryan Fitzgerald, yards",
+     "stated_value": 55.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc5",
+     "text": "Carolina field goal accuracy from 50-plus yards, percent made",
+     "stated_value": 100.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc6",
+     "text": "Carolina field goal attempts from 50-plus yards",
+     "stated_value": 5.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc7",
+     "text": "Carolina punting net average, yards",
+     "stated_value": 42.3,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc8",
+     "text": "Carolina punts counted in net average",
+     "stated_value": 57.0,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc9",
+     "text": "Carolina kickoff touchback rate, percent of kickoffs",
+     "stated_value": 10.0,
+     "tool_call_id": "k5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc10",
+     "text": "Carolina kickoffs counted in touchback rate",
+     "stated_value": 90.0,
+     "tool_call_id": "k5",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc11",
+     "text": "Seattle average kickoff return yards, return unit (offense)",
+     "stated_value": 27.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc12",
+     "text": "Seattle kickoff returns counted in return average",
+     "stated_value": 45.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc13",
+     "text": "Carolina special-teams EPA per play",
+     "stated_value": -0.01,
+     "tool_call_id": "k7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc14",
+     "text": "Seattle special-teams EPA per play",
+     "stated_value": 0.08,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "matchup_analyst": {
+   "role": "matchup_analyst",
+   "prose": "Third-and-long decides the game. Carolina drops back on 90.5% of third-and-long snaps [mc1] over 84 plays [mc2], so SEA should bring pressure there (24.6% blitz rate [mc3]) while keeping McMillan, who takes 26.1% of targets [mc4], and Coker, at 18.8% [mc5], in front of the safeties. Seattle allows explosive passes on just 5.7% of attempts [mc6]. Pass protection is the counterweight. Carolina's pressure proxy is 11.8% of dropbacks [mc7], 31st in the league [mc8], so Seattle's own protection (18.2% [mc9] on 468 dropbacks [mc10]) is the bigger risk. Use quick game and chips rather than max-protecting every snap. The run game loses Charbonnet, who is Out this week after carrying 26.6% of team rushes [mc11]. Carolina keeps 6.5 defenders in the box on run plays [mc12] over 351 run plays [mc13], so do not feed backups into that front on early downs; win with quick throws and screens when the box is loaded. On finishing drives, SEA converts 42.9% of third downs [mc14] over 182 plays [mc15] against a Carolina defense allowing 45.1% [mc16], and Carolina allows touchdowns on 65.2% of red-zone drives [mc17], though on only 46 drives [mc18]. Field position favors SEA: Carolina punts for a 42.3-yard net [mc19], and Seattle averages 27.0 yards per kickoff return [mc20] on 45 returns [mc21].",
+   "claims": [
+    {
+     "claim_id": "mc1",
+     "text": "Carolina offense pass rate on third-and-long (8+ yards to go), share of plays that are dropbacks",
+     "stated_value": 90.5,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc2",
+     "text": "Sample size for Carolina third-and-long pass rate",
+     "stated_value": 84.0,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc3",
+     "text": "SEA defense blitz rate: share of dropbacks faced with 5+ pass rushers",
+     "stated_value": 24.6,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc4",
+     "text": "Tetairoa McMillan share of Carolina targets",
+     "stated_value": 26.1,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc5",
+     "text": "Jalen Coker share of Carolina targets",
+     "stated_value": 18.8,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc6",
+     "text": "Seattle defense explosive pass play rate allowed (20+ yards)",
+     "stated_value": 5.7,
+     "tool_call_id": "o23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc7",
+     "text": "CAR defense pressure proxy (sacks plus QB hits) as share of dropbacks",
+     "stated_value": 11.8,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc8",
+     "text": "CAR defense pressure proxy league rank (highest is best), 31st",
+     "stated_value": 31.0,
+     "tool_call_id": "d18",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc9",
+     "text": "SEA offense pressure proxy (sacks plus QB hits) as share of dropbacks",
+     "stated_value": 18.2,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc10",
+     "text": "SEA offense dropback sample for pressure proxy",
+     "stated_value": 468.0,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc11",
+     "text": "SEA RB Zach Charbonnet share of team designed rushes, weeks 1-16",
+     "stated_value": 26.6,
+     "tool_call_id": "i8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc12",
+     "text": "CAR defense average defenders in the box on run plays",
+     "stated_value": 6.5,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc13",
+     "text": "CAR defense run plays sample for box count",
+     "stated_value": 351.0,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc14",
+     "text": "SEA offense third-down conversion rate",
+     "stated_value": 42.9,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc15",
+     "text": "SEA offense third-down plays sample",
+     "stated_value": 182.0,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc16",
+     "text": "CAR defense third-down conversion rate allowed",
+     "stated_value": 45.1,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc17",
+     "text": "CAR defense red-zone drives ending in a touchdown rate allowed",
+     "stated_value": 65.2,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc18",
+     "text": "CAR defense red-zone drive sample",
+     "stated_value": 46.0,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc19",
+     "text": "Carolina punting net average, yards",
+     "stated_value": 42.3,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc20",
+     "text": "Seattle average kickoff return yards, return unit",
+     "stated_value": 27.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc21",
+     "text": "Seattle kickoff returns counted in return average",
+     "stated_value": 45.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  }
+ },
+ "checks": [
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc21",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc21",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc22",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc22",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc23",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc23",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "value",
+   "ok": false,
+   "detail": "names no player in the 5-player result"
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "wording",
+   "ok": false,
+   "detail": "the text says weeks through 16, the data runs through week 13"
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "value",
+   "ok": false,
+   "detail": "names no player in the 4-player result"
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic20",
+   "check": "wording",
+   "ok": false,
+   "detail": "the text says weeks through 16, the data runs through week 15"
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic21",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic21",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic22",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic22",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic23",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic23",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic24",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic24",
+   "check": "wording",
+   "ok": false,
+   "detail": "the text says weeks through 16, the data runs through week 15"
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic25",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic25",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc21",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc21",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc22",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc22",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc23",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc23",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc21",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc21",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "check_log": [
+  {
+   "round": 1,
+   "role": "injury_analyst",
+   "claim_id": "ic2",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 13",
+   "text": "CAR TE Darren Waller average offensive snap share per game, weeks 1-16",
+   "stated_value": 50.6
+  },
+  {
+   "round": 1,
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 15",
+   "text": "SEA RB Zach Charbonnet average snap share per game, weeks 1-16",
+   "stated_value": 57.6
+  },
+  {
+   "round": 1,
+   "role": "injury_analyst",
+   "claim_id": "ic16",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 15",
+   "text": "SEA CB Josh Jobe average snap share per game, weeks 1-16",
+   "stated_value": 95.0
+  },
+  {
+   "round": 1,
+   "role": "offense_analyst",
+   "claim_id": "oc3",
+   "check": "wording",
+   "detail": "the call is for long, the text doesn't say so",
+   "text": "Carolina offense pass rate on 3rd down with 8+ yards to go",
+   "stated_value": 90.5
+  },
+  {
+   "round": 1,
+   "role": "matchup_analyst",
+   "claim_id": "mc1",
+   "check": "wording",
+   "detail": "the call is for long, the text doesn't say so",
+   "text": "Carolina offense pass rate on 3rd down with 8+ yards to go, share of plays that are dropbacks",
+   "stated_value": 90.5
+  },
+  {
+   "round": 2,
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "value",
+   "detail": "names no player in the 5-player result",
+   "text": "CAR injury report week",
+   "stated_value": 16.0
+  },
+  {
+   "round": 2,
+   "role": "injury_analyst",
+   "claim_id": "ic5",
+   "check": "value",
+   "detail": "i13 snap_share gives 50.583 (n_plays 12); stated 13.0",
+   "text": "Last week in Waller's snap share sample",
+   "stated_value": 13.0
+  },
+  {
+   "round": 2,
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "value",
+   "detail": "names no player in the 4-player result",
+   "text": "SEA injury report week",
+   "stated_value": 16.0
+  },
+  {
+   "round": 2,
+   "role": "injury_analyst",
+   "claim_id": "ic19",
+   "check": "value",
+   "detail": "i16 snap_share gives 57.57142857142856; stated '8-15'",
+   "text": "Weeks in Charbonnet's snap share sample",
+   "stated_value": "8-15"
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "value",
+   "detail": "names no player in the 5-player result",
+   "text": "CAR injury report week (latest report)",
+   "stated_value": 16.0
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 13",
+   "text": "CAR TE Darren Waller average snap share per game, weeks 1-16",
+   "stated_value": 50.6
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "value",
+   "detail": "names no player in the 4-player result",
+   "text": "SEA injury report week (latest report)",
+   "stated_value": 16.0
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic20",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 15",
+   "text": "SEA CB Josh Jobe average snap share per game, weeks 1-16",
+   "stated_value": 95.0
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic24",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 15",
+   "text": "SEA WR Irvin Charles average snap share per game, weeks 1-16",
+   "stated_value": 1.7
+  }
+ ],
+ "checks_run": 3,
+ "dropped": [
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "value",
+   "detail": "names no player in the 5-player result",
+   "text": "CAR injury report week (latest report)",
+   "stated_value": 16.0
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 13",
+   "text": "CAR TE Darren Waller average snap share per game, weeks 1-16",
+   "stated_value": 50.6
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "value",
+   "detail": "names no player in the 4-player result",
+   "text": "SEA injury report week (latest report)",
+   "stated_value": 16.0
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic20",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 15",
+   "text": "SEA CB Josh Jobe average snap share per game, weeks 1-16",
+   "stated_value": 95.0
+  },
+  {
+   "round": 3,
+   "role": "injury_analyst",
+   "claim_id": "ic24",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 15",
+   "text": "SEA WR Irvin Charles average snap share per game, weeks 1-16",
+   "stated_value": 1.7
+  }
+ ],
+ "report": {
+  "title": "Seattle Seahawks at Carolina Panthers: Week 17 Scouting Report",
+  "summary": "Carolina leans on the pass in obvious situations, so Seattle must force third-and-long and take away play action. The Panthers' pass rush is weak, which lets Seattle blitz, but Seattle's own protection is a real concern. Field position favors Seattle, while Charbonnet's absence thins the run game.",
+  "sections": [
+   {
+    "heading": "Opponent offense",
+    "body": "Carolina throws on early downs 57.2% of the time [oc1] over 747 plays [oc2], and on third-and-long it drops back 90.5% of the time [oc3] on 84 plays [oc4], so expect the pass there. Its pass EPA is 0.11 [oc7], 9th in the league [oc8]. Tetairoa McMillan takes 26.1% of targets [oc9] and Jalen Coker 18.8% [oc10], with an average target depth of 7.5 yards downfield [oc11]. Chuba Hubbard gets 78.8% of rushes [oc12]. Play action appears on 27.0% of dropbacks [oc13] and RPOs on 14.9% [oc15], so defend those tags with disciplined run fits. Carolina converts 71.2% of red-zone drives into touchdowns [oc20] on a small sample of 59 drives [oc21]. Game plan: force third-and-long, keep deep shots to McMillan and Coker in front of the defense, and take away the play-action throws."
+   },
+   {
+    "heading": "Opponent defense",
+    "body": "CAR's defense is middling, allowing 0.02 EPA per play [dc1] over 953 plays [dc2], 18th [dc3] in the league. The pass rush is the soft spot: a pressure proxy of 11.8% of dropbacks [dc6] ranks 31st [dc7], and a sack rate of 5.0% [dc9] ranks 30th [dc10]. SEA brings a 24.6% blitz rate [dc11] and averages 4.3 rushers per dropback [dc13], so expect extra bodies at the quarterback. CAR keeps 6.5 defenders in the box on run plays [dc14], so SEA's run game faces a loaded front. CAR allows conversions on 45.1% of third downs [dc16] while SEA converts 42.9% [dc18], and SEA's offensive pressure proxy is 18.2% of dropbacks [dc22], so protection is a question for SEA too."
+   },
+   {
+    "heading": "Special teams",
+    "body": "Carolina has kept the same kicker all season: Ryan Fitzgerald has made 22 [kc1] of 24 tries [kc2] for 91.7% [kc3], and is 100.0% [kc5] on 5 attempts [kc6] from long range, so trust him late but note the thin sample. Punting is a real asset, with a net average of 42.3 yards [kc7] on 57 punts [kc8] that pushes Seattle's return starts deep. Carolina kickoffs are rarely touchbacks at 10.0% [kc9], and Seattle's returner averages 27.0 yards per return [kc11] on 45 returns [kc12]. Field position is Seattle's edge, and Carolina must win the punt and coverage battle."
+   },
+   {
+    "heading": "Injuries and availability",
+    "body": "CAR's latest report lists TE Darren Waller as Doubtful with a knee injury, and his snap-share sample covers 12 games [ic4]. CB Jaycee Horn is Questionable with a quad injury, and his 87.3% snap share [ic6] rests on just 3 games [ic7], a small sample. WR Jalen Coker is Questionable with a quad injury after a 77.8% snap share [ic9] over 14 games [ic10]. LB Patrick Jones II is Out with an ankle injury, and OT Ikem Ekwonu is Questionable with a knee injury. For SEA, RB Zach Charbonnet is Out with a concussion; he carries 26.6% of team rushes [ic15] over 425 rushes [ic16], so the early-down run game loses its main back. CB Josh Jobe is Out with a knee injury, with a sample covering 14 games [ic21], and CB Julian Neal is also Out with a hamstring injury. WR Irvin Charles is Questionable with rib soreness."
+   },
+   {
+    "heading": "Key matchups",
+    "body": "Third-and-long decides the game. Carolina drops back on 90.5% of those snaps [mc1] over 84 plays [mc2], so SEA should bring pressure there (24.6% blitz rate [mc3]) while keeping McMillan, at 26.1% of targets [mc4], and Coker, at 18.8% [mc5], in front of the safeties. Seattle allows explosive passes on 5.7% of attempts [mc6]. Carolina's pressure proxy is 11.8% of dropbacks [mc7], 31st [mc8] in the league, so Seattle's own protection (18.2% [mc9] on 468 dropbacks [mc10]) is the bigger risk; use quick game and chips rather than max-protecting. Charbonnet's absence removes the main back, who carried 26.6% of designed rushes [mc11]. Carolina keeps 6.5 defenders in the box [mc12] over 351 run plays [mc13], so win early downs with quick throws and screens. Field position favors SEA: Carolina punts for a net average of 42.3 yards [mc19], and Seattle averages 27.0 yards per kickoff return [mc20]."
+   }
+  ]
+ },
+ "number_checks": [
+  {
+   "mention": {
+    "text": "57.2%",
+    "value": 57.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 331,
+    "claim_id": "oc1",
+    "group": 4,
+    "group_ids": [
+     "oc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "747",
+    "value": 747.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 360,
+    "claim_id": "oc2",
+    "group": 6,
+    "group_ids": [
+     "oc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "90.5%",
+    "value": 90.5,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 413,
+    "claim_id": "oc3",
+    "group": 8,
+    "group_ids": [
+     "oc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "84",
+    "value": 84.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 440,
+    "claim_id": "oc4",
+    "group": 10,
+    "group_ids": [
+     "oc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.11",
+    "value": 0.11,
+    "kind": "number",
+    "decimals": 2,
+    "start": 498,
+    "claim_id": "oc7",
+    "group": 13,
+    "group_ids": [
+     "oc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "9th",
+    "value": 9.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 510,
+    "claim_id": "oc8",
+    "group": 15,
+    "group_ids": [
+     "oc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "26.1%",
+    "value": 26.1,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 559,
+    "claim_id": "oc9",
+    "group": 18,
+    "group_ids": [
+     "oc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.8%",
+    "value": 18.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 598,
+    "claim_id": "oc10",
+    "group": 20,
+    "group_ids": [
+     "oc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "7.5",
+    "value": 7.5,
+    "kind": "number",
+    "decimals": 1,
+    "start": 644,
+    "claim_id": "oc11",
+    "group": 22,
+    "group_ids": [
+     "oc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "78.8%",
+    "value": 78.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 691,
+    "claim_id": "oc12",
+    "group": 25,
+    "group_ids": [
+     "oc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "27.0%",
+    "value": 27.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 738,
+    "claim_id": "oc13",
+    "group": 28,
+    "group_ids": [
+     "oc13"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "14.9%",
+    "value": 14.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 776,
+    "claim_id": "oc15",
+    "group": 30,
+    "group_ids": [
+     "oc15"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "71.2%",
+    "value": 71.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 856,
+    "claim_id": "oc20",
+    "group": 33,
+    "group_ids": [
+     "oc20"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "59",
+    "value": 59.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 925,
+    "claim_id": "oc21",
+    "group": 35,
+    "group_ids": [
+     "oc21"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.02",
+    "value": 0.02,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1114,
+    "claim_id": "dc1",
+    "group": 39,
+    "group_ids": [
+     "dc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "953",
+    "value": 953.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1143,
+    "claim_id": "dc2",
+    "group": 41,
+    "group_ids": [
+     "dc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18th",
+    "value": 18.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 1160,
+    "claim_id": "dc3",
+    "group": 43,
+    "group_ids": [
+     "dc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "11.8%",
+    "value": 11.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1238,
+    "claim_id": "dc6",
+    "group": 46,
+    "group_ids": [
+     "dc6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "31st",
+    "value": 31.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 1269,
+    "claim_id": "dc7",
+    "group": 48,
+    "group_ids": [
+     "dc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "5.0%",
+    "value": 5.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1300,
+    "claim_id": "dc9",
+    "group": 50,
+    "group_ids": [
+     "dc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "30th",
+    "value": 30.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 1317,
+    "claim_id": "dc10",
+    "group": 52,
+    "group_ids": [
+     "dc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "24.6%",
+    "value": 24.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1343,
+    "claim_id": "dc11",
+    "group": 55,
+    "group_ids": [
+     "dc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "4.3",
+    "value": 4.3,
+    "kind": "number",
+    "decimals": 1,
+    "start": 1380,
+    "claim_id": "dc13",
+    "group": 57,
+    "group_ids": [
+     "dc13"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "6.5",
+    "value": 6.5,
+    "kind": "number",
+    "decimals": 1,
+    "start": 1466,
+    "claim_id": "dc14",
+    "group": 60,
+    "group_ids": [
+     "dc14"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "45.1%",
+    "value": 45.1,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1578,
+    "claim_id": "dc16",
+    "group": 63,
+    "group_ids": [
+     "dc16"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "42.9%",
+    "value": 42.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1625,
+    "claim_id": "dc18",
+    "group": 65,
+    "group_ids": [
+     "dc18"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.2%",
+    "value": 18.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1677,
+    "claim_id": "dc22",
+    "group": 67,
+    "group_ids": [
+     "dc22"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "22",
+    "value": 22.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1817,
+    "claim_id": "kc1",
+    "group": 70,
+    "group_ids": [
+     "kc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "24",
+    "value": 24.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1829,
+    "claim_id": "kc2",
+    "group": 72,
+    "group_ids": [
+     "kc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "91.7%",
+    "value": 91.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1848,
+    "claim_id": "kc3",
+    "group": 74,
+    "group_ids": [
+     "kc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "100.0%",
+    "value": 100.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1868,
+    "claim_id": "kc5",
+    "group": 76,
+    "group_ids": [
+     "kc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "5",
+    "value": 5.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1884,
+    "claim_id": "kc6",
+    "group": 78,
+    "group_ids": [
+     "kc6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "42.3",
+    "value": 42.3,
+    "kind": "number",
+    "decimals": 1,
+    "start": 2009,
+    "claim_id": "kc7",
+    "group": 81,
+    "group_ids": [
+     "kc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "57",
+    "value": 57.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2029,
+    "claim_id": "kc8",
+    "group": 83,
+    "group_ids": [
+     "kc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "10.0%",
+    "value": 10.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2129,
+    "claim_id": "kc9",
+    "group": 86,
+    "group_ids": [
+     "kc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "27.0",
+    "value": 27.0,
+    "kind": "number",
+    "decimals": 1,
+    "start": 2174,
+    "claim_id": "kc11",
+    "group": 88,
+    "group_ids": [
+     "kc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "45",
+    "value": 45.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2206,
+    "claim_id": "kc12",
+    "group": 90,
+    "group_ids": [
+     "kc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "12",
+    "value": 12.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2420,
+    "claim_id": "ic4",
+    "group": 94,
+    "group_ids": [
+     "ic4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "87.3%",
+    "value": 87.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2495,
+    "claim_id": "ic6",
+    "group": 97,
+    "group_ids": [
+     "ic6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "3",
+    "value": 3.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2532,
+    "claim_id": "ic7",
+    "group": 99,
+    "group_ids": [
+     "ic7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "77.8%",
+    "value": 77.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2621,
+    "claim_id": "ic9",
+    "group": 102,
+    "group_ids": [
+     "ic9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "14",
+    "value": 14.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2649,
+    "claim_id": "ic10",
+    "group": 104,
+    "group_ids": [
+     "ic10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "26.6%",
+    "value": 26.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2835,
+    "claim_id": "ic15",
+    "group": 108,
+    "group_ids": [
+     "ic15"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "425",
+    "value": 425.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2868,
+    "claim_id": "ic16",
+    "group": 110,
+    "group_ids": [
+     "ic16"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "14",
+    "value": 14.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2998,
+    "claim_id": "ic21",
+    "group": 113,
+    "group_ids": [
+     "ic21"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "90.5%",
+    "value": 90.5,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3180,
+    "claim_id": "mc1",
+    "group": 118,
+    "group_ids": [
+     "mc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "84",
+    "value": 84.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3212,
+    "claim_id": "mc2",
+    "group": 120,
+    "group_ids": [
+     "mc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "24.6%",
+    "value": 24.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3264,
+    "claim_id": "mc3",
+    "group": 122,
+    "group_ids": [
+     "mc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "26.1%",
+    "value": 26.1,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3315,
+    "claim_id": "mc4",
+    "group": 124,
+    "group_ids": [
+     "mc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.8%",
+    "value": 18.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3353,
+    "claim_id": "mc5",
+    "group": 126,
+    "group_ids": [
+     "mc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "5.7%",
+    "value": 5.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3427,
+    "claim_id": "mc6",
+    "group": 129,
+    "group_ids": [
+     "mc6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "11.8%",
+    "value": 11.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3480,
+    "claim_id": "mc7",
+    "group": 132,
+    "group_ids": [
+     "mc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "31st",
+    "value": 31.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 3506,
+    "claim_id": "mc8",
+    "group": 134,
+    "group_ids": [
+     "mc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.2%",
+    "value": 18.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3561,
+    "claim_id": "mc9",
+    "group": 136,
+    "group_ids": [
+     "mc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "468",
+    "value": 468.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3576,
+    "claim_id": "mc10",
+    "group": 138,
+    "group_ids": [
+     "mc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "26.6%",
+    "value": 26.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3727,
+    "claim_id": "mc11",
+    "group": 141,
+    "group_ids": [
+     "mc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "6.5",
+    "value": 6.5,
+    "kind": "number",
+    "decimals": 1,
+    "start": 3775,
+    "claim_id": "mc12",
+    "group": 144,
+    "group_ids": [
+     "mc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "351",
+    "value": 351.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3812,
+    "claim_id": "mc13",
+    "group": 146,
+    "group_ids": [
+     "mc13"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "42.3",
+    "value": 42.3,
+    "kind": "number",
+    "decimals": 1,
+    "start": 3947,
+    "claim_id": "mc19",
+    "group": 149,
+    "group_ids": [
+     "mc19"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "27.0",
+    "value": 27.0,
+    "kind": "number",
+    "decimals": 1,
+    "start": 3987,
+    "claim_id": "mc20",
+    "group": 151,
+    "group_ids": [
+     "mc20"
+    ]
+   },
+   "status": "ok"
+  }
+ ],
+ "name_problems": [],
+ "venue_problems": [],
+ "marker_problems": [],
+ "player_problems": [],
+ "editor_retries": [],
+ "tool_calls": [
+  {
+   "call_id": "d1",
+   "node": "defense_analyst",
+   "tool": "blitz_rate",
+   "args": {
+    "team": "SEA",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 24.62962962962963,
+    "n_plays": 540,
+    "query_meta": {
+     "tool": "blitz_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks faced with 5+ pass rushers (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d2",
+   "node": "defense_analyst",
+   "tool": "pressure_proxy_rate",
+   "args": {
+    "team": "CAR",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 11.794019933554816,
+    "n_plays": 602,
+    "query_meta": {
+     "tool": "pressure_proxy_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Pressure proxy: percent of dropbacks with a sack or QB hit (defense). Not true pressure rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d3",
+   "node": "defense_analyst",
+   "tool": "pressure_proxy_rate",
+   "args": {
+    "team": "SEA",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 18.162393162393162,
+    "n_plays": 468,
+    "query_meta": {
+     "tool": "pressure_proxy_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Pressure proxy: percent of dropbacks with a sack or QB hit (offense). Not true pressure rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d4",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "CAR",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6.455840455840455,
+    "n_plays": 351,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "play_kind": "run"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on run plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d5",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "CAR",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.01678953277175164,
+    "n_plays": 953,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per all play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d6",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "SEA",
+    "side": "offense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.025973027517738716,
+    "n_plays": 893,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "all"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per all play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d7",
+   "node": "defense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "CAR",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 8.709338929695697,
+    "n_plays": 953,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays gaining 20+ yds (pass) or 10+ yds (run), allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d8",
+   "node": "defense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "CAR",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 44.0713536201469,
+    "n_plays": 953,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays with EPA > 0, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d9",
+   "node": "defense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "CAR",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 45.12820512820513,
+    "n_plays": 195,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d10",
+   "node": "defense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "SEA",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 42.857142857142854,
+    "n_plays": 182,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d11",
+   "node": "defense_analyst",
+   "tool": "red_zone_td_rate",
+   "args": {
+    "team": "CAR",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 65.21739130434783,
+    "n_plays": 46,
+    "query_meta": {
+     "tool": "red_zone_td_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of red-zone drives ending in a TD, allowed by the defense.",
+     "weeks": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d12",
+   "node": "defense_analyst",
+   "tool": "sack_rate",
+   "args": {
+    "team": "CAR",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 4.983388704318937,
+    "n_plays": 602,
+    "query_meta": {
+     "tool": "sack_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks ending in a sack (defense).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d13",
+   "node": "defense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "SEA",
+    "side": "offense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 8.286674132138858,
+    "n_plays": 893,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays gaining 20+ yds (pass) or 10+ yds (run), by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d14",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "SEA",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": -0.076413338588651,
+    "n_plays": 878,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per all play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d15",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "SEA",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 4.283333333333333,
+    "n_plays": 540,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d16",
+   "node": "defense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "SEA",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 5.694760820045558,
+    "n_plays": 878,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays gaining 20+ yds (pass) or 10+ yds (run), allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d17",
+   "node": "defense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "SEA",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 40.43280182232346,
+    "n_plays": 878,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays with EPA > 0, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d18",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "pressure_proxy_rate",
+    "team": "CAR",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 31,
+    "n_plays": 602,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "pressure_proxy_rate",
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "rank",
+     "metric": "pressure_proxy_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [],
+     "rank_1_is": "best (highest)",
+     "team_value": 11.794019933554816,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d19",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "sack_rate",
+    "team": "CAR",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 30,
+    "n_plays": 602,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "sack_rate",
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "rank",
+     "metric": "sack_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [],
+     "rank_1_is": "best (highest)",
+     "team_value": 4.983388704318937,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d20",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "CAR",
+    "side": "defense",
+    "early_downs_only": false,
+    "direction": "right",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 18,
+    "n_plays": 953,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "early_downs_only": false,
+      "direction": "right"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction",
+      "early_downs_only"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 0.01678953277175164,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i1",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "CAR",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Patrick Jones II",
+      "player_id": "00-0037007",
+      "position": "LB",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Darren Waller",
+      "player_id": "00-0031610",
+      "position": "TE",
+      "status": "Doubtful",
+      "injury": "Knee",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Ikem Ekwonu",
+      "player_id": "00-0037229",
+      "position": "T",
+      "status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "Limited Participation in Practice"
+     },
+     {
+      "player": "Jalen Coker",
+      "player_id": "00-0039491",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Quadricep",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Jaycee Horn",
+      "player_id": "00-0036944",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Quadricep",
+      "practice_status": "Did Not Participate In Practice"
+     }
+    ],
+    "n_plays": 5,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 16,
+     "weeks": [
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i2",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "SEA",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Josh Jobe",
+      "player_id": "00-0037137",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Julian Neal",
+      "player_id": "00-0040873",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "Full Participation in Practice"
+     },
+     {
+      "player": "Zach Charbonnet",
+      "player_id": "00-0039165",
+      "position": "RB",
+      "status": "Out",
+      "injury": "Concussion",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Irvin Charles",
+      "player_id": "00-0037156",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Ribs",
+      "practice_status": "Limited Participation in Practice"
+     }
+    ],
+    "n_plays": 4,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 16,
+     "weeks": [
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i3",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "CAR",
+    "player": "Darren Waller",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 50.583333333333336,
+    "n_plays": 12,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Darren Waller",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Darren Waller's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i4",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "CAR",
+    "player": "Ikem Ekwonu",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": null,
+   "error": "no snaps recorded for 'Ikem Ekwonu' with CAR in weeks 1-16 (the player may not have played)"
+  },
+  {
+   "call_id": "i5",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "CAR",
+    "player": "Jaycee Horn",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 87.33333333333334,
+    "n_plays": 3,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Jaycee Horn",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jaycee Horn's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3
+     ],
+     "n_games": 3
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i6",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "CAR",
+    "player": "Jalen Coker",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 77.78571428571428,
+    "n_plays": 14,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Jalen Coker",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jalen Coker's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i7",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "SEA",
+    "player": "Zach Charbonnet",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 57.57142857142856,
+    "n_plays": 7,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Zach Charbonnet",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Zach Charbonnet's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 7
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i8",
+   "node": "injury_analyst",
+   "tool": "player_share",
+   "args": {
+    "team": "SEA",
+    "player": "Zach Charbonnet",
+    "kind": "rush",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 26.588235294117645,
+    "n_plays": 425,
+    "query_meta": {
+     "tool": "player_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Zach Charbonnet",
+      "kind": "rush"
+     },
+     "unit": "percent",
+     "definition": "Z.Charbonnet's percent of team rushs.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15,
+     "player": {
+      "id": "00-0039165",
+      "name": "Z.Charbonnet",
+      "full_name": "Zach Charbonnet",
+      "count": 113
+     }
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i9",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "SEA",
+    "player": "Julian Neal",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 1.0,
+    "n_plays": 4,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Julian Neal",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Julian Neal's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_games": 4
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i10",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "SEA",
+    "player": "Josh Jobe",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 95.0,
+    "n_plays": 14,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Josh Jobe",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Josh Jobe's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o1",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "CAR",
+    "early_downs_only": true,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 57.1619812583668,
+    "n_plays": 747,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "down": null,
+      "distance": null,
+      "early_downs_only": true
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (early downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o2",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "CAR",
+    "down": 3,
+    "distance": "long",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 90.47619047619048,
+    "n_plays": 84,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "down": 3,
+      "distance": "long",
+      "early_downs_only": false
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (down 3, long distance).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o3",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "CAR",
+    "distance": "short",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 44.0,
+    "n_plays": 150,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "down": null,
+      "distance": "short",
+      "early_downs_only": false
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (short distance).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o4",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "CAR",
+    "distance": "long",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 63.42592592592593,
+    "n_plays": 648,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "down": null,
+      "distance": "long",
+      "early_downs_only": false
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (long distance).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o5",
+   "node": "offense_analyst",
+   "tool": "pass_rate_over_expected",
+   "args": {
+    "team": "CAR",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 1.1937075145389633,
+    "n_plays": 974,
+    "query_meta": {
+     "tool": "pass_rate_over_expected",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "early_downs_only": false
+     },
+     "unit": "percentage_points",
+     "definition": "Mean pass_oe (all downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o6",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "CAR",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.11346165074481492,
+    "n_plays": 592,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o7",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "CAR",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.08296308032283285,
+    "n_plays": 974,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "all"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per all play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o8",
+   "node": "offense_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "CAR",
+    "kind": "target",
+    "top_n": 3,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "T.McMillan",
+      "full_name": "Tetairoa McMillan",
+      "player_id": "00-0040124",
+      "count": 130,
+      "share": 26.052104208416832
+     },
+     {
+      "player": "J.Coker",
+      "full_name": "Jalen Coker",
+      "player_id": "00-0039491",
+      "count": 94,
+      "share": 18.837675350701403
+     },
+     {
+      "player": "T.Tremble",
+      "full_name": "Tommy Tremble",
+      "player_id": "00-0037005",
+      "count": 60,
+      "share": 12.024048096192384
+     }
+    ],
+    "n_plays": 499,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "target",
+      "top_n": 3
+     },
+     "unit": "players",
+     "definition": "Top 3 players by team targets.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o9",
+   "node": "offense_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "CAR",
+    "kind": "rush",
+    "top_n": 3,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "C.Hubbard",
+      "full_name": "Chuba Hubbard",
+      "player_id": "00-0036555",
+      "count": 301,
+      "share": 78.79581151832461
+     },
+     {
+      "player": "J.Brooks",
+      "full_name": "Jonathon Brooks",
+      "player_id": "00-0039344",
+      "count": 35,
+      "share": 9.162303664921465
+     },
+     {
+      "player": "T.Etienne",
+      "full_name": "Trevor Etienne",
+      "player_id": "00-0040644",
+      "count": 22,
+      "share": 5.7591623036649215
+     }
+    ],
+    "n_plays": 382,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "rush",
+      "top_n": 3
+     },
+     "unit": "players",
+     "definition": "Top 3 players by team rushs.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o10",
+   "node": "offense_analyst",
+   "tool": "average_depth_of_target",
+   "args": {
+    "team": "CAR",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 7.50936329588015,
+    "n_plays": 534,
+    "query_meta": {
+     "tool": "average_depth_of_target",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "yards",
+     "definition": "Mean air yards per pass attempt.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o11",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "CAR",
+    "feature": "play_action",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 27.027027027027028,
+    "n_plays": 592,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "play_action"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks with play action (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o12",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "CAR",
+    "feature": "motion",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 53.59342915811089,
+    "n_plays": 974,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "motion"
+     },
+     "unit": "percent",
+     "definition": "Percent of scrimmage plays with motion (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o13",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "CAR",
+    "feature": "screen",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6.081081081081082,
+    "n_plays": 592,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "screen"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks with screen (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o14",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "CAR",
+    "feature": "rpo",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 14.887063655030802,
+    "n_plays": 974,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "rpo"
+     },
+     "unit": "percent",
+     "definition": "Percent of scrimmage plays with rpo (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o15",
+   "node": "offense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "CAR",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9.75359342915811,
+    "n_plays": 974,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays gaining 20+ yds (pass) or 10+ yds (run), by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o16",
+   "node": "offense_analyst",
+   "tool": "red_zone_td_rate",
+   "args": {
+    "team": "CAR",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 71.1864406779661,
+    "n_plays": 59,
+    "query_meta": {
+     "tool": "red_zone_td_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Percent of red-zone drives ending in a TD, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o17",
+   "node": "offense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "CAR",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 38.07106598984771,
+    "n_plays": 197,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o18",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "SEA",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.11808339667936919,
+    "n_plays": 468,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o19",
+   "node": "offense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "SEA",
+    "side": "defense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 41.85185185185185,
+    "n_plays": 540,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "pass"
+     },
+     "unit": "percent",
+     "definition": "Percent of pass plays with EPA > 0, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o20",
+   "node": "offense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "CAR",
+    "play_kind": "pass",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9,
+    "n_plays": 592,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "play_kind": "pass",
+      "side": "offense"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "play_kind": "pass",
+      "side": "offense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [],
+     "rank_1_is": "best (highest)",
+     "team_value": 0.11346165074481492,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o21",
+   "node": "offense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "pass_rate_over_expected",
+    "team": "CAR",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 7,
+    "n_plays": 974,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "pass_rate_over_expected",
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "rank",
+     "metric": "pass_rate_over_expected",
+     "metric_args": {},
+     "n_teams": 32,
+     "ignored_splits": [],
+     "rank_1_is": "highest",
+     "team_value": 1.1937075145389633,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o22",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "SEA",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.11808339667936919,
+    "n_plays": 468,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o23",
+   "node": "offense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "SEA",
+    "side": "defense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 5.7407407407407405,
+    "n_plays": 540,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "pass"
+     },
+     "unit": "percent",
+     "definition": "Percent of pass plays gaining 20+ yds (pass) or 10+ yds (run), allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k1",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "CAR",
+    "distance": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 91.66666666666666,
+    "n_plays": 24,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "distance": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (all yards).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k2",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "CAR",
+    "distance": "50_plus",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 100.0,
+    "n_plays": 5,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "distance": "50_plus"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (50 plus yards).",
+     "weeks": [
+      3,
+      6,
+      8,
+      10
+     ],
+     "n_games": 4
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k3",
+   "node": "special_teams_analyst",
+   "tool": "kicker_summary",
+   "args": {
+    "team": "CAR",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "R.Fitzgerald",
+      "full_name": "Ryan Fitzgerald",
+      "fg_attempts": 24,
+      "fg_made": 22,
+      "longest_made": 55.0,
+      "xp_attempts": 46,
+      "xp_made": 40,
+      "first_week": 1,
+      "last_week": 16
+     }
+    ],
+    "n_plays": 24,
+    "query_meta": {
+     "tool": "kicker_summary",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Field goals and extra points by kicker.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k4",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "CAR",
+    "stat": "net_average",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 42.31578947368421,
+    "n_plays": 57,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "stat": "net_average"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting net average.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k5",
+   "node": "special_teams_analyst",
+   "tool": "kickoff_touchback_rate",
+   "args": {
+    "team": "CAR",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 10.0,
+    "n_plays": 90,
+    "query_meta": {
+     "tool": "kickoff_touchback_rate",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "percent",
+     "definition": "Percent of kickoffs that are touchbacks.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k6",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "SEA",
+    "kind": "kickoff",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 26.977777777777778,
+    "n_plays": 45,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "kickoff",
+      "side": "offense"
+     },
+     "unit": "yards",
+     "definition": "Yards per kickoff return, by the return unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k7",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "CAR",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": -0.006474140049075259,
+    "n_plays": 417,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k8",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "SEA",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.07924976584015192,
+    "n_plays": 380,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i11",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "CAR",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Patrick Jones II",
+      "player_id": "00-0037007",
+      "position": "LB",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Darren Waller",
+      "player_id": "00-0031610",
+      "position": "TE",
+      "status": "Doubtful",
+      "injury": "Knee",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Ikem Ekwonu",
+      "player_id": "00-0037229",
+      "position": "T",
+      "status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "Limited Participation in Practice"
+     },
+     {
+      "player": "Jalen Coker",
+      "player_id": "00-0039491",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Quadricep",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Jaycee Horn",
+      "player_id": "00-0036944",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Quadricep",
+      "practice_status": "Did Not Participate In Practice"
+     }
+    ],
+    "n_plays": 5,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 16,
+     "weeks": [
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i12",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "SEA",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Josh Jobe",
+      "player_id": "00-0037137",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Julian Neal",
+      "player_id": "00-0040873",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "Full Participation in Practice"
+     },
+     {
+      "player": "Zach Charbonnet",
+      "player_id": "00-0039165",
+      "position": "RB",
+      "status": "Out",
+      "injury": "Concussion",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Irvin Charles",
+      "player_id": "00-0037156",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Ribs",
+      "practice_status": "Limited Participation in Practice"
+     }
+    ],
+    "n_plays": 4,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 16,
+     "weeks": [
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i13",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "CAR",
+    "player": "Darren Waller",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 50.583333333333336,
+    "n_plays": 12,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Darren Waller",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Darren Waller's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i14",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "CAR",
+    "player": "Jaycee Horn",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 87.33333333333334,
+    "n_plays": 3,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Jaycee Horn",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jaycee Horn's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3
+     ],
+     "n_games": 3
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i15",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "CAR",
+    "player": "Jalen Coker",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 77.78571428571428,
+    "n_plays": 14,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Jalen Coker",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jalen Coker's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i16",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "SEA",
+    "player": "Zach Charbonnet",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 57.57142857142856,
+    "n_plays": 7,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Zach Charbonnet",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Zach Charbonnet's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 7
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i17",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "SEA",
+    "player": "Josh Jobe",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 95.0,
+    "n_plays": 14,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Josh Jobe",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Josh Jobe's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i18",
+   "node": "injury_analyst",
+   "tool": "player_share",
+   "args": {
+    "team": "SEA",
+    "player": "Zach Charbonnet",
+    "kind": "rush",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 26.588235294117645,
+    "n_plays": 425,
+    "query_meta": {
+     "tool": "player_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Zach Charbonnet",
+      "kind": "rush"
+     },
+     "unit": "percent",
+     "definition": "Z.Charbonnet's percent of team rushs.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15,
+     "player": {
+      "id": "00-0039165",
+      "name": "Z.Charbonnet",
+      "full_name": "Zach Charbonnet",
+      "count": 113
+     }
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i19",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "CAR",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Patrick Jones II",
+      "player_id": "00-0037007",
+      "position": "LB",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Darren Waller",
+      "player_id": "00-0031610",
+      "position": "TE",
+      "status": "Doubtful",
+      "injury": "Knee",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Ikem Ekwonu",
+      "player_id": "00-0037229",
+      "position": "T",
+      "status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "Limited Participation in Practice"
+     },
+     {
+      "player": "Jalen Coker",
+      "player_id": "00-0039491",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Quadricep",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Jaycee Horn",
+      "player_id": "00-0036944",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Quadricep",
+      "practice_status": "Did Not Participate In Practice"
+     }
+    ],
+    "n_plays": 5,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 16,
+     "weeks": [
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i20",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "SEA",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Josh Jobe",
+      "player_id": "00-0037137",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Julian Neal",
+      "player_id": "00-0040873",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "Full Participation in Practice"
+     },
+     {
+      "player": "Zach Charbonnet",
+      "player_id": "00-0039165",
+      "position": "RB",
+      "status": "Out",
+      "injury": "Concussion",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Irvin Charles",
+      "player_id": "00-0037156",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Ribs",
+      "practice_status": "Limited Participation in Practice"
+     }
+    ],
+    "n_plays": 4,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 16,
+     "weeks": [
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i21",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "CAR",
+    "player": "Darren Waller",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 50.583333333333336,
+    "n_plays": 12,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Darren Waller",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Darren Waller's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i22",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "CAR",
+    "player": "Jalen Coker",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 77.78571428571428,
+    "n_plays": 14,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Jalen Coker",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jalen Coker's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i23",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "CAR",
+    "player": "Jaycee Horn",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 87.33333333333334,
+    "n_plays": 3,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "CAR",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Jaycee Horn",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jaycee Horn's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3
+     ],
+     "n_games": 3
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i24",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "CAR",
+    "player": "Ikem Ekwonu",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": null,
+   "error": "no snaps recorded for 'Ikem Ekwonu' with CAR in weeks 1-16 (the player may not have played)"
+  },
+  {
+   "call_id": "i25",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "SEA",
+    "player": "Zach Charbonnet",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 57.57142857142856,
+    "n_plays": 7,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Zach Charbonnet",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Zach Charbonnet's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 7
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i26",
+   "node": "injury_analyst",
+   "tool": "player_share",
+   "args": {
+    "team": "SEA",
+    "player": "Zach Charbonnet",
+    "kind": "rush",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 26.588235294117645,
+    "n_plays": 425,
+    "query_meta": {
+     "tool": "player_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Zach Charbonnet",
+      "kind": "rush"
+     },
+     "unit": "percent",
+     "definition": "Z.Charbonnet's percent of team rushs.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15,
+     "player": {
+      "id": "00-0039165",
+      "name": "Z.Charbonnet",
+      "full_name": "Zach Charbonnet",
+      "count": 113
+     }
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i27",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "SEA",
+    "player": "Josh Jobe",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 95.0,
+    "n_plays": 14,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Josh Jobe",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Josh Jobe's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i28",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "SEA",
+    "player": "Irvin Charles",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 1.6666666666666667,
+    "n_plays": 9,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "SEA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Irvin Charles",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Irvin Charles's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 9
+    }
+   },
+   "error": null
+  }
+ ],
+ "usage": [
+  {
+   "node": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 573,
+   "cache_read_input_tokens": 540,
+   "cache_creation_input_tokens": 181,
+   "latency_s": 3.7479196400090586
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1640,
+   "cache_read_input_tokens": 6047,
+   "cache_creation_input_tokens": 418,
+   "latency_s": 6.312905397004215
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 1005,
+   "cache_read_input_tokens": 6465,
+   "cache_creation_input_tokens": 3957,
+   "latency_s": 5.015626300009899
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4604,
+   "cache_read_input_tokens": 10422,
+   "cache_creation_input_tokens": 1842,
+   "latency_s": 18.202567102998728
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 118,
+   "cache_read_input_tokens": 3058,
+   "cache_creation_input_tokens": 486,
+   "latency_s": 0.9616598450229503
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 710,
+   "cache_read_input_tokens": 3544,
+   "cache_creation_input_tokens": 961,
+   "latency_s": 2.6539860209741164
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3576,
+   "cache_read_input_tokens": 4505,
+   "cache_creation_input_tokens": 1780,
+   "latency_s": 12.88548128399998
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1661,
+   "cache_read_input_tokens": 7567,
+   "cache_creation_input_tokens": 382,
+   "latency_s": 6.138023156992858
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 596,
+   "cache_read_input_tokens": 7949,
+   "cache_creation_input_tokens": 4759,
+   "latency_s": 2.7290039190265816
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 5157,
+   "cache_read_input_tokens": 12708,
+   "cache_creation_input_tokens": 1253,
+   "latency_s": 19.91791337999166
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 678,
+   "cache_read_input_tokens": 4478,
+   "cache_creation_input_tokens": 378,
+   "latency_s": 2.951954313000897
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2834,
+   "cache_read_input_tokens": 4856,
+   "cache_creation_input_tokens": 1898,
+   "latency_s": 11.538671547023114
+  },
+  {
+   "node": "matchup_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 6940,
+   "cache_read_input_tokens": 6522,
+   "cache_creation_input_tokens": 4975,
+   "latency_s": 27.06301366700791
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 781,
+   "cache_read_input_tokens": 3058,
+   "cache_creation_input_tokens": 1846,
+   "latency_s": 2.817822787008481
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 5967,
+   "cache_read_input_tokens": 4904,
+   "cache_creation_input_tokens": 2489,
+   "latency_s": 21.372692454984644
+  },
+  {
+   "node": "matchup_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 3687,
+   "cache_read_input_tokens": 6522,
+   "cache_creation_input_tokens": 6438,
+   "latency_s": 12.66105973001686
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 3231,
+   "cache_read_input_tokens": 7567,
+   "cache_creation_input_tokens": 1870,
+   "latency_s": 10.787953756022034
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 348,
+   "cache_read_input_tokens": 3058,
+   "cache_creation_input_tokens": 2058,
+   "latency_s": 2.362018326006364
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 759,
+   "cache_read_input_tokens": 5116,
+   "cache_creation_input_tokens": 1191,
+   "latency_s": 2.6927101369947195
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4289,
+   "cache_read_input_tokens": 6307,
+   "cache_creation_input_tokens": 1845,
+   "latency_s": 14.758105691988021
+  },
+  {
+   "node": "editor",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 9941,
+   "cache_read_input_tokens": 770,
+   "cache_creation_input_tokens": 6357,
+   "latency_s": 35.945528661017306
+  }
+ ],
+ "cost_usd": {
+  "total": 0.036634,
+  "by_node": [
+   {
+    "node": "planner",
+    "cost_usd": 0.000315
+   },
+   {
+    "node": "defense_analyst",
+    "cost_usd": 0.004632
+   },
+   {
+    "node": "injury_analyst",
+    "cost_usd": 0.010194
+   },
+   {
+    "node": "offense_analyst",
+    "cost_usd": 0.006715
+   },
+   {
+    "node": "special_teams_analyst",
+    "cost_usd": 0.002134
+   },
+   {
+    "node": "matchup_analyst",
+    "cost_usd": 0.006871
+   },
+   {
+    "node": "editor",
+    "cost_usd": 0.005773
+   }
+  ]
+ }
+}

@@ -1,0 +1,9039 @@
+{
+ "config": "full_st",
+ "repeat": 1,
+ "created_at": "2027-01-02T00:46:21+00:00",
+ "models": {
+  "planner": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "offense_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "defense_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "injury_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "matchup_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  },
+  "fact_checker": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "editor": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  },
+  "single_agent": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  }
+ },
+ "max_revision_loops": 2,
+ "request": {
+  "team": "MIA",
+  "opponent": "BUF",
+  "season": 2026,
+  "week": 17,
+  "home": "MIA",
+  "through_week": 16
+ },
+ "plan": {
+  "offense_focus": [
+   "How often does BUF pass versus run by down and distance, and do they shift to pass on 3rd-and-long?",
+   "What is BUF's pass rate over expected and EPA per play on early downs compared with late downs?",
+   "Which run directions and play-action, motion, or RPO rates does BUF use most, and how successful are they?",
+   "How do BUF's target and rush shares distribute among its top receivers and running backs, and how deep are targets on average?",
+   "Does BUF generate explosive plays at a high rate, and how does MIA's defense rank in explosive plays allowed?"
+  ],
+  "defense_focus": [
+   "How often does BUF's defense blitz, and what is its sack and QB-hit pressure proxy against MIA's offensive tendencies?",
+   "Which BUF pass rushers account for the most sacks and QB hits, and where are MIA's tackles most vulnerable?",
+   "How do BUF's defensive EPA and success rate allowed by down and distance compare with league ranks?",
+   "How many defenders does BUF put in the box on run downs, and does MIA's run game succeed against that box count?",
+   "How does BUF's red zone and third down defense rank, and how deep do opponents' targets go against it?"
+  ],
+  "injury_focus": [
+   "Which BUF and MIA starters are on the latest injury report, and what is each player's snap share this season?",
+   "If BUF's top receiver or running back is limited or out, whose target or rush share is likely to absorb the volume?",
+   "Which MIA defensive linemen or secondary players are limited, and how would their absence change BUF's pass rush-versus-coverage approach?",
+   "Are any MIA offensive linemen or quarterbacks limited, and how would that affect their sack and pressure proxy numbers?"
+  ]
+ },
+ "draft": {
+  "defense_analyst": {
+   "role": "defense_analyst",
+   "prose": "Buffalo sends five or more rushers on 33.4% of dropbacks [dc1] over 601 plays [dc2], 10th-highest in the league [dc3], and averages 4.4 rushers per dropback [dc4]. That pressure produces a pressure proxy of 18.0% [dc5] and a 5.8% sack rate [dc6], sixth-best in the league on the proxy [dc7]. MIA's offense has been sacked on 9.5% of dropbacks [dc8] over 507 plays [dc9], so the protection and quick-game plan must handle frequent five-man pressure. Overall, BUF allows 0.02 EPA per play [dc10], 19th in the league [dc11], and a 45.6% success rate [dc12], 22nd [dc13]. The run defense sits near neutral at -0.00 EPA per play [dc14] on 320 run plays [dc15], with 6.7 defenders in the box on run plays [dc16], ninth-most in the league [dc17]. MIA's run offense has succeeded on 33.7% of carries [dc18] over 341 plays [dc19] at -0.10 EPA per play [dc20], so the run game has been a weak point to lean on less. Buffalo allows touchdowns on 56.0% of red-zone drives [dc21] over 50 drives [dc22], 12th-best in the league [dc26], and holds opponents to a 36.0% conversion rate on third down [dc23] over 186 plays [dc24], ninth-best [dc25]. Expect Buffalo to bring pressure on early downs, and build red-zone and third-down calls around its blitz-heavy tendencies.",
+   "claims": [
+    {
+     "claim_id": "dc1",
+     "text": "BUF defense blitz rate: share of dropbacks faced with 5+ pass rushers",
+     "stated_value": 33.4,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc2",
+     "text": "BUF defense dropbacks sample for blitz rate",
+     "stated_value": 601.0,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc3",
+     "text": "BUF blitz rate rank in the league (10th highest)",
+     "stated_value": 10.0,
+     "tool_call_id": "d22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc4",
+     "text": "BUF average pass rushers per opponent dropback",
+     "stated_value": 4.4,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc5",
+     "text": "BUF defense pressure proxy rate (dropbacks with a sack or QB hit)",
+     "stated_value": 18.0,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc6",
+     "text": "BUF defense sack rate per opponent dropback",
+     "stated_value": 5.8,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc7",
+     "text": "BUF defense pressure proxy rank in the league (6th best)",
+     "stated_value": 6.0,
+     "tool_call_id": "d27",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc8",
+     "text": "MIA offense sack rate allowed per dropback",
+     "stated_value": 9.5,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc9",
+     "text": "MIA offense dropbacks sample for sack rate",
+     "stated_value": 507.0,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc10",
+     "text": "BUF defense EPA per play allowed, all plays",
+     "stated_value": 0.02,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc11",
+     "text": "BUF defense EPA per play allowed rank in the league (19th best)",
+     "stated_value": 19.0,
+     "tool_call_id": "d19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc12",
+     "text": "BUF defense success rate allowed, all plays",
+     "stated_value": 45.6,
+     "tool_call_id": "d7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc13",
+     "text": "BUF defense success rate allowed rank in the league (22nd best)",
+     "stated_value": 22.0,
+     "tool_call_id": "d21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc14",
+     "text": "BUF defense EPA per run play allowed",
+     "stated_value": -0.0,
+     "tool_call_id": "d6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc15",
+     "text": "BUF defense run plays sample for EPA allowed",
+     "stated_value": 320.0,
+     "tool_call_id": "d6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc16",
+     "text": "BUF average defenders in the box on run plays",
+     "stated_value": 6.7,
+     "tool_call_id": "d8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc17",
+     "text": "BUF average box count on run plays rank in the league (9th most)",
+     "stated_value": 9.0,
+     "tool_call_id": "d25",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc18",
+     "text": "MIA offense run success rate (share of run plays with positive EPA)",
+     "stated_value": 33.7,
+     "tool_call_id": "d13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc19",
+     "text": "MIA offense run plays sample for success rate",
+     "stated_value": 341.0,
+     "tool_call_id": "d13",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc20",
+     "text": "MIA offense EPA per run play",
+     "stated_value": -0.1,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc21",
+     "text": "BUF defense red zone TD rate allowed (share of red-zone drives ending in TD)",
+     "stated_value": 56.0,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc22",
+     "text": "BUF defense red-zone drives sample",
+     "stated_value": 50.0,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc23",
+     "text": "BUF defense third-down conversion rate allowed",
+     "stated_value": 36.0,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc24",
+     "text": "BUF defense third-down plays sample",
+     "stated_value": 186.0,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc25",
+     "text": "BUF defense third-down conversion allowed rank in the league (9th best)",
+     "stated_value": 9.0,
+     "tool_call_id": "d23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc26",
+     "text": "BUF defense red zone TD allowed rank in the league (12th best)",
+     "stated_value": 12.0,
+     "tool_call_id": "d24",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "injury_analyst": {
+   "role": "injury_analyst",
+   "prose": "Buffalo's latest report, current through week 16 [ic1], lists DT Greg Gaines as Out [ic2]. He has played 30.4% of snaps [ic3] over 10 games [ic4]. Edge Landon Jackson is also Out [ic5] with a concussion, and Greg Rousseau is Questionable [ic6] despite a 68.5% snap share [ic7] over 13 games [ic8]. Miami's report, also through week 16 [ic9], lists CB Julius Brents as Questionable [ic10] on a 74.9% snap share [ic11] over 12 games [ic12]. WR Jalen Reagor is Out [ic13] but has logged only 16.5% of snaps [ic14] over 4 games [ic15], a small sample. S Zayne Anderson is Out [ic16] and G Jonah Savaiinaea is Out [ic17]. For Buffalo, losing Gaines and Jackson thins the front, so expect more base-down looks and a heavier run commitment. If Brents sits, Miami's perimeter depth drops, which favors quick throws outside. Miami's quarterback is not on the report.",
+   "claims": [
+    {
+     "claim_id": "ic1",
+     "text": "Buffalo injury report is current through week 16",
+     "stated_value": 16.0,
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic2",
+     "text": "BUF DT Greg Gaines game status on latest report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic3",
+     "text": "BUF DT Greg Gaines average snap share per game, weeks 1-16",
+     "stated_value": 30.4,
+     "tool_call_id": "i3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic4",
+     "text": "Games in Greg Gaines snap share sample",
+     "stated_value": 10.0,
+     "tool_call_id": "i3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic5",
+     "text": "BUF DE Landon Jackson game status on latest report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic6",
+     "text": "BUF LB Greg Rousseau game status on latest report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic7",
+     "text": "BUF LB Greg Rousseau average snap share per game, weeks 1-16",
+     "stated_value": 68.5,
+     "tool_call_id": "i4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic8",
+     "text": "Games in Greg Rousseau snap share sample",
+     "stated_value": 13.0,
+     "tool_call_id": "i4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic9",
+     "text": "Miami injury report is current through week 16",
+     "stated_value": 16.0,
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic10",
+     "text": "MIA CB Julius Brents game status on latest report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic11",
+     "text": "MIA CB Julius Brents average snap share per game, weeks 1-16",
+     "stated_value": 74.9,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic12",
+     "text": "Games in Julius Brents snap share sample",
+     "stated_value": 12.0,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic13",
+     "text": "MIA WR Jalen Reagor game status on latest report",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic14",
+     "text": "MIA WR Jalen Reagor average snap share per game, weeks 1-16",
+     "stated_value": 16.5,
+     "tool_call_id": "i6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic15",
+     "text": "Games in Jalen Reagor snap share sample",
+     "stated_value": 4.0,
+     "tool_call_id": "i6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic16",
+     "text": "MIA S Zayne Anderson game status on latest report",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic17",
+     "text": "MIA G Jonah Savaiinaea game status on latest report",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "offense_analyst": {
+   "role": "offense_analyst",
+   "prose": "BUF goes to the pass on 3rd-and-long at a 93.1% rate [oc1] over 72 plays [oc2], a sharp jump from its 56.4% dropback rate overall [oc3] across 935 plays [oc4]. Its pass rate over expected is -0.6 on early downs [oc5] and -0.8 on all downs [oc6], so the pass-heavy tilt is driven by situation rather than a general lean. The passing game is efficient at 0.20 EPA per pass play [oc7] on 527 dropbacks [oc8]. Runs split almost evenly: left 34.1% [oc9], middle 29.6% [oc10], right 36.3% [oc11]. Play action shows up on 23.7% of dropbacks [oc12], motion on 67.9% of plays [oc13], and RPOs on 6.8% [oc14]. James Cook takes 75.0% of designed carries [oc15] over 408 rushes [oc16]. In the passing game, Khalil Shakir gets 20.9% of targets [oc17], DJ Moore 18.2% [oc18], Dalton Kincaid 15.4% [oc19] and Keon Coleman 12.6% [oc20], with an average target depth of 8.9 yards [oc21]. BUF produces explosive plays on 10.9% of snaps [oc22], against a Miami defense that allows them on 8.6% [oc23], ranking 24th of 32 [oc24] where 1 is fewest allowed. Miami should expect BUF to be aggressive on 3rd-and-long and to attack with motion and play action, so it needs to be ready for Shakir and Moore to get downfield shots.",
+   "claims": [
+    {
+     "claim_id": "oc1",
+     "text": "BUF offense pass rate (dropback share) on 3rd-and-long, percent of plays",
+     "stated_value": 93.1,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc2",
+     "text": "Plays in BUF 3rd-and-long pass-rate sample",
+     "stated_value": 72.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc3",
+     "text": "BUF offense overall pass rate (dropback share), all downs, percent",
+     "stated_value": 56.4,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc4",
+     "text": "Plays in BUF overall pass-rate sample",
+     "stated_value": 935.0,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc5",
+     "text": "BUF pass rate over expected on early downs (percentage points)",
+     "stated_value": -0.6,
+     "tool_call_id": "o3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc6",
+     "text": "BUF pass rate over expected on all downs (percentage points)",
+     "stated_value": -0.8,
+     "tool_call_id": "o4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc7",
+     "text": "BUF offense EPA per pass play",
+     "stated_value": 0.2,
+     "tool_call_id": "o5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc8",
+     "text": "Plays in BUF pass EPA sample",
+     "stated_value": 527.0,
+     "tool_call_id": "o5",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc9",
+     "text": "BUF designed runs to the left, percent",
+     "stated_value": 34.1,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc10",
+     "text": "BUF designed runs to the middle, percent",
+     "stated_value": 29.6,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc11",
+     "text": "BUF designed runs to the right, percent",
+     "stated_value": 36.3,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc12",
+     "text": "BUF play-action rate on dropbacks, percent",
+     "stated_value": 23.7,
+     "tool_call_id": "o9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc13",
+     "text": "BUF pre-snap motion rate on scrimmage plays, percent",
+     "stated_value": 67.9,
+     "tool_call_id": "o10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc14",
+     "text": "BUF RPO rate on scrimmage plays, percent",
+     "stated_value": 6.8,
+     "tool_call_id": "o11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc15",
+     "text": "James Cook share of BUF designed rushes, percent",
+     "stated_value": 75.0,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc16",
+     "text": "BUF designed rushes in sample",
+     "stated_value": 408.0,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc17",
+     "text": "Khalil Shakir share of BUF targets, percent",
+     "stated_value": 20.9,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc18",
+     "text": "DJ Moore share of BUF targets, percent",
+     "stated_value": 18.2,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc19",
+     "text": "Dalton Kincaid share of BUF targets, percent",
+     "stated_value": 15.4,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc20",
+     "text": "Keon Coleman share of BUF targets, percent",
+     "stated_value": 12.6,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc21",
+     "text": "BUF average depth of target (air yards per pass attempt), yards",
+     "stated_value": 8.9,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc22",
+     "text": "BUF offense explosive play rate, all plays, percent",
+     "stated_value": 10.9,
+     "tool_call_id": "o15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc23",
+     "text": "MIA defense explosive play rate allowed, all plays, percent",
+     "stated_value": 8.6,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc24",
+     "text": "MIA defense rank in explosive play rate allowed (1 = fewest allowed)",
+     "stated_value": 24.0,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "special_teams_analyst": {
+   "role": "special_teams_analyst",
+   "prose": "Tyler Bass has kicked every week, making 93.8% [kc1] of 32 field goal tries [kc2] and 85.7% from 50-plus [kc3] on 7 attempts [kc4]. Miami's 50-plus make rate is 66.7% [kc5] on 9 tries [kc6], so Bass's range is the bigger threat: keep Buffalo out of easy long-field-goal range rather than daring them late. Buffalo nets 42.3 yards per punt [kc7] on 35 punts [kc8], with 42.9% inside the 20 [kc9], and touchbacks on 14.6% of kickoffs [kc10] over 96 kickoffs [kc11]. Their kick returns average 28.5 yards [kc12] on 59 returns [kc13], so kicking away from that returner costs real field position; favor deep, directional kicks. Buffalo's punt returns average 8.0 yards [kc14] on 34 [kc15]; Miami's punt coverage allows 6.0 yards [kc16] on 44 [kc17], so Miami can afford to field punts. Buffalo's special-teams EPA is 0.09 [kc18] on 409 plays [kc19] against Miami's -0.12 [kc20] on 376 [kc21].",
+   "claims": [
+    {
+     "claim_id": "kc1",
+     "text": "BUF field goal make rate, all distances, team season",
+     "stated_value": 93.8,
+     "tool_call_id": "k1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc2",
+     "text": "BUF field goal attempts, all distances",
+     "stated_value": 32.0,
+     "tool_call_id": "k1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc3",
+     "text": "BUF field goal make rate, 50+ yards",
+     "stated_value": 85.7,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc4",
+     "text": "BUF 50+ yard field goal attempts",
+     "stated_value": 7.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc5",
+     "text": "MIA field goal make rate, 50+ yards, team season",
+     "stated_value": 66.7,
+     "tool_call_id": "k11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc6",
+     "text": "MIA 50+ yard field goal attempts",
+     "stated_value": 9.0,
+     "tool_call_id": "k11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc7",
+     "text": "BUF punting net average, yards per punt",
+     "stated_value": 42.3,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc8",
+     "text": "BUF punts",
+     "stated_value": 35.0,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc9",
+     "text": "BUF punts landing inside the 20 rate",
+     "stated_value": 42.9,
+     "tool_call_id": "k5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc10",
+     "text": "BUF kickoff touchback rate",
+     "stated_value": 14.6,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc11",
+     "text": "BUF kickoffs",
+     "stated_value": 96.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc12",
+     "text": "BUF kickoff return average by its return unit, yards per return",
+     "stated_value": 28.5,
+     "tool_call_id": "k7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc13",
+     "text": "BUF kickoff returns",
+     "stated_value": 59.0,
+     "tool_call_id": "k7",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc14",
+     "text": "BUF punt return average by its return unit, yards per return",
+     "stated_value": 8.0,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc15",
+     "text": "BUF punt returns",
+     "stated_value": 34.0,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc16",
+     "text": "MIA punt coverage allowed, yards per punt return",
+     "stated_value": 6.0,
+     "tool_call_id": "k12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc17",
+     "text": "MIA punt returns allowed by coverage",
+     "stated_value": 44.0,
+     "tool_call_id": "k12",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc18",
+     "text": "BUF special-teams EPA per play",
+     "stated_value": 0.09,
+     "tool_call_id": "k9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc19",
+     "text": "BUF special-teams plays",
+     "stated_value": 409.0,
+     "tool_call_id": "k9",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc20",
+     "text": "MIA special-teams EPA per play",
+     "stated_value": -0.12,
+     "tool_call_id": "k10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc21",
+     "text": "MIA special-teams plays",
+     "stated_value": 376.0,
+     "tool_call_id": "k10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "matchup_analyst": {
+   "role": "matchup_analyst",
+   "prose": "Pass protection against Buffalo's pressure is the first decider. BUF sends five or more rushers on 33.4% of dropbacks [mc1] over 601 plays [mc2], and MIA has been sacked on 9.5% of dropbacks [mc3] over 507 plays [mc4]. Miami should lean on quick throws, chip releases and screens, and avoid long-developing dropbacks on early downs. Second, Buffalo goes to the pass on 93.1% of 3rd-and-long plays [mc5] over 72 plays [mc6]. Miami should disguise coverage and bring selective pressure on those downs. Third, the deep shot game: Khalil Shakir and DJ Moore draw 20.9% [mc7] and 18.2% [mc8] of Buffalo's targets, and MIA allows explosive plays on 8.6% of snaps [mc9], 24th in the league [mc10]. Keep a safety over the top and rally to the ball on every throw past 20 yards. Fourth, Tyler Bass's range: he has made 85.7% [mc11] of 50-plus attempts [mc12], while Miami makes 66.7% from 50-plus [mc13] on 9 tries [mc14]. Keep Buffalo out of easy long-field-goal range rather than daring them late. Julius Brents is Questionable [mc15] on a 74.9% snap share [mc16]; if he sits, give the perimeter help over the top and keep throws outside short.",
+   "claims": [
+    {
+     "claim_id": "mc1",
+     "text": "BUF defense blitz rate: share of opponent dropbacks with 5+ pass rushers, season, all plays, percent",
+     "stated_value": 33.4,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc2",
+     "text": "BUF defense dropbacks sample for blitz rate",
+     "stated_value": 601.0,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc3",
+     "text": "MIA offense sack rate allowed per dropback, season, percent",
+     "stated_value": 9.5,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc4",
+     "text": "MIA offense dropbacks sample for sack rate",
+     "stated_value": 507.0,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc5",
+     "text": "BUF offense pass rate (dropback share) on 3rd-and-long, percent of plays",
+     "stated_value": 93.1,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc6",
+     "text": "Plays in BUF 3rd-and-long pass-rate sample",
+     "stated_value": 72.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc7",
+     "text": "Khalil Shakir share of BUF offense targets, percent",
+     "stated_value": 20.9,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc8",
+     "text": "DJ Moore share of BUF offense targets, percent",
+     "stated_value": 18.2,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc9",
+     "text": "MIA defense explosive play rate allowed, all plays, percent",
+     "stated_value": 8.6,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc10",
+     "text": "MIA defense rank in explosive play rate allowed (1 = fewest allowed)",
+     "stated_value": 24.0,
+     "tool_call_id": "o17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc11",
+     "text": "BUF field goal make rate, 50+ yards, team season, percent",
+     "stated_value": 85.7,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc12",
+     "text": "BUF 50+ yard field goal attempts",
+     "stated_value": 7.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc13",
+     "text": "MIA field goal make rate, 50+ yards, team season, percent",
+     "stated_value": 66.7,
+     "tool_call_id": "k11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc14",
+     "text": "MIA 50+ yard field goal attempts",
+     "stated_value": 9.0,
+     "tool_call_id": "k11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc15",
+     "text": "MIA CB Julius Brents game status on latest injury report, through week 16",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc16",
+     "text": "MIA CB Julius Brents average snap share per game, weeks 1-16, percent",
+     "stated_value": 74.9,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  }
+ },
+ "sections": {
+  "defense_analyst": {
+   "role": "defense_analyst",
+   "prose": "Buffalo sends five or more rushers on 33.4% of dropbacks [dc1] over 601 plays [dc2], 10th-highest in the league [dc3], and averages 4.4 rushers per dropback [dc4]. That pressure produces a pressure proxy of 18.0% [dc5] and a 5.8% sack rate [dc6], sixth-best in the league on the proxy [dc7]. MIA's offense has been sacked on 9.5% of dropbacks [dc8] over 507 plays [dc9], so the protection and quick-game plan must handle frequent five-man pressure. Overall, BUF allows 0.02 EPA per play [dc10], 19th in the league [dc11], and a 45.6% success rate [dc12], 22nd [dc13]. The run defense sits near neutral at -0.00 EPA per play [dc14] on 320 run plays [dc15], with 6.7 defenders in the box on run plays [dc16], ninth-most in the league [dc17]. MIA's run offense has succeeded on 33.7% of carries [dc18] over 341 plays [dc19] at -0.10 EPA per play [dc20], so the run game has been a weak point to lean on less. Buffalo allows touchdowns on 56.0% of red-zone drives [dc21] over 50 drives [dc22], 12th-best in the league [dc26], and holds opponents to a 36.0% conversion rate on third down [dc23] over 186 plays [dc24], ninth-best [dc25]. Expect Buffalo to bring pressure on early downs, and build red-zone and third-down calls around its blitz-heavy tendencies.",
+   "claims": [
+    {
+     "claim_id": "dc1",
+     "text": "BUF defense blitz rate: share of dropbacks faced with 5+ pass rushers",
+     "stated_value": 33.4,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc2",
+     "text": "BUF defense dropbacks sample for blitz rate",
+     "stated_value": 601.0,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc3",
+     "text": "BUF blitz rate rank in the league (10th highest)",
+     "stated_value": 10.0,
+     "tool_call_id": "d22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc4",
+     "text": "BUF average pass rushers per opponent dropback",
+     "stated_value": 4.4,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc5",
+     "text": "BUF defense pressure proxy rate (dropbacks with a sack or QB hit)",
+     "stated_value": 18.0,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc6",
+     "text": "BUF defense sack rate per opponent dropback",
+     "stated_value": 5.8,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc7",
+     "text": "BUF defense pressure proxy rank in the league (6th best)",
+     "stated_value": 6.0,
+     "tool_call_id": "d27",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc8",
+     "text": "MIA offense sack rate allowed per dropback",
+     "stated_value": 9.5,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc9",
+     "text": "MIA offense dropbacks sample for sack rate",
+     "stated_value": 507.0,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc10",
+     "text": "BUF defense EPA per play allowed, all plays",
+     "stated_value": 0.02,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc11",
+     "text": "BUF defense EPA per play allowed rank in the league (19th best)",
+     "stated_value": 19.0,
+     "tool_call_id": "d19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc12",
+     "text": "BUF defense success rate allowed, all plays",
+     "stated_value": 45.6,
+     "tool_call_id": "d7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc13",
+     "text": "BUF defense success rate allowed rank in the league (22nd best)",
+     "stated_value": 22.0,
+     "tool_call_id": "d21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc14",
+     "text": "BUF defense EPA per run play allowed",
+     "stated_value": -0.0,
+     "tool_call_id": "d6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc15",
+     "text": "BUF defense run plays sample for EPA allowed",
+     "stated_value": 320.0,
+     "tool_call_id": "d6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc16",
+     "text": "BUF average defenders in the box on run plays",
+     "stated_value": 6.7,
+     "tool_call_id": "d8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc17",
+     "text": "BUF average box count on run plays rank in the league (9th most)",
+     "stated_value": 9.0,
+     "tool_call_id": "d25",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc18",
+     "text": "MIA offense run success rate (share of run plays with positive EPA)",
+     "stated_value": 33.7,
+     "tool_call_id": "d13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc19",
+     "text": "MIA offense run plays sample for success rate",
+     "stated_value": 341.0,
+     "tool_call_id": "d13",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc20",
+     "text": "MIA offense EPA per run play",
+     "stated_value": -0.1,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc21",
+     "text": "BUF defense red zone TD rate allowed (share of red-zone drives ending in TD)",
+     "stated_value": 56.0,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc22",
+     "text": "BUF defense red-zone drives sample",
+     "stated_value": 50.0,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc23",
+     "text": "BUF defense third-down conversion rate allowed",
+     "stated_value": 36.0,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc24",
+     "text": "BUF defense third-down plays sample",
+     "stated_value": 186.0,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc25",
+     "text": "BUF defense third-down conversion allowed rank in the league (9th best)",
+     "stated_value": 9.0,
+     "tool_call_id": "d23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc26",
+     "text": "BUF defense red zone TD allowed rank in the league (12th best)",
+     "stated_value": 12.0,
+     "tool_call_id": "d24",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "injury_analyst": {
+   "role": "injury_analyst",
+   "prose": "Buffalo's latest report lists DT Greg Gaines as Out [ic1] with an ankle injury, and he has averaged a 30.4% snap share [ic2] over 10 games [ic3]. DE Landon Jackson is also Out [ic4] with a concussion, and LB Greg Rousseau is Questionable [ic5] with a knee issue despite a 68.5% snap share [ic6] over 13 games [ic7]. Miami's latest report lists CB Julius Brents as Questionable [ic8] on a 74.9% snap share [ic9] over 12 games [ic10]. WR Jalen Reagor is Out [ic11] but has only a 16.5% snap share [ic12] over 4 games [ic13], a small sample. S Zayne Anderson [ic14] and G Jonah Savaiinaea [ic15] are also Out. Losing Gaines and Jackson thins Buffalo's front, so expect more base-down looks and a heavier run commitment. If Brents sits, Miami's perimeter depth drops, which favors quick throws outside. Miami's quarterback is not on the report.",
+   "claims": [
+    {
+     "claim_id": "ic1",
+     "text": "BUF DT Greg Gaines game status on the latest injury report",
+     "stated_value": "Out",
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic2",
+     "text": "BUF DT Greg Gaines average snap share per game across the season",
+     "stated_value": 30.4,
+     "tool_call_id": "i9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic3",
+     "text": "Games in the Greg Gaines snap share sample",
+     "stated_value": 10.0,
+     "tool_call_id": "i9",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic4",
+     "text": "BUF DE Landon Jackson game status on the latest injury report",
+     "stated_value": "Out",
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic5",
+     "text": "BUF LB Greg Rousseau game status on the latest injury report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic6",
+     "text": "BUF LB Greg Rousseau average snap share per game across the season",
+     "stated_value": 68.5,
+     "tool_call_id": "i10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic7",
+     "text": "Games in the Greg Rousseau snap share sample",
+     "stated_value": 13.0,
+     "tool_call_id": "i10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic8",
+     "text": "MIA CB Julius Brents game status on the latest injury report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic9",
+     "text": "MIA CB Julius Brents average snap share per game across the season",
+     "stated_value": 74.9,
+     "tool_call_id": "i11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic10",
+     "text": "Games in the Julius Brents snap share sample",
+     "stated_value": 12.0,
+     "tool_call_id": "i11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic11",
+     "text": "MIA WR Jalen Reagor game status on the latest injury report",
+     "stated_value": "Out",
+     "tool_call_id": "i8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic12",
+     "text": "MIA WR Jalen Reagor average snap share per game across the season",
+     "stated_value": 16.5,
+     "tool_call_id": "i12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic13",
+     "text": "Games in the Jalen Reagor snap share sample",
+     "stated_value": 4.0,
+     "tool_call_id": "i12",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic14",
+     "text": "MIA S Zayne Anderson game status on the latest injury report",
+     "stated_value": "Out",
+     "tool_call_id": "i8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic15",
+     "text": "MIA G Jonah Savaiinaea game status on the latest injury report",
+     "stated_value": "Out",
+     "tool_call_id": "i8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "offense_analyst": {
+   "role": "offense_analyst",
+   "prose": "BUF throws on 93.1% of third-and-long snaps [oc1] over 72 plays [oc2], well above its 56.4% dropback rate overall [oc3] across 935 plays [oc4]. Its pass rate over expected is -0.6 on early downs [oc5] and -0.8 on all downs [oc6], so the pass-heavy tilt comes from situation rather than a general lean. The passing game is efficient at 0.20 EPA per pass play [oc7] over 527 dropbacks [oc8]. Designed runs split almost evenly: left 34.1% [oc9], middle 29.6% [oc10], right 36.3% [oc11]. Play action shows up on 23.7% of dropbacks [oc12], motion on 67.9% of plays [oc13], and RPOs on 6.8% [oc14]. James Cook takes 75.0% of designed carries [oc15] over 408 rushes [oc16]. In the passing game Khalil Shakir gets 20.9% of targets [oc17], DJ Moore 18.2% [oc18], Dalton Kincaid 15.4% [oc19] and Keon Coleman 12.6% [oc20], with an average target depth of 8.9 yards [oc21]. BUF produces explosive plays on 10.9% of snaps [oc22]; Miami allows them on 9.8% [oc23], ranking 24th [oc24] in the league, where the lower rank marks fewer explosive plays allowed. Expect BUF to be aggressive on third-and-long and to attack with motion and play action, so Miami must be ready for Shakir and Moore to get downfield shots.",
+   "claims": [
+    {
+     "claim_id": "oc1",
+     "text": "BUF offense pass rate (dropback share) on third-and-long (down 3, long distance), percent of plays",
+     "stated_value": 93.1,
+     "tool_call_id": "o18",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc2",
+     "text": "Plays in BUF offense third-and-long pass-rate sample",
+     "stated_value": 72.0,
+     "tool_call_id": "o18",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc3",
+     "text": "BUF offense overall pass rate (dropback share), all downs, percent",
+     "stated_value": 56.4,
+     "tool_call_id": "o19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc4",
+     "text": "Plays in BUF offense overall pass-rate sample",
+     "stated_value": 935.0,
+     "tool_call_id": "o19",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc5",
+     "text": "BUF offense pass rate over expected on early downs, percentage points",
+     "stated_value": -0.6,
+     "tool_call_id": "o20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc6",
+     "text": "BUF offense pass rate over expected on all downs, percentage points",
+     "stated_value": -0.8,
+     "tool_call_id": "o21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc7",
+     "text": "BUF offense EPA per pass play",
+     "stated_value": 0.2,
+     "tool_call_id": "o22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc8",
+     "text": "Plays in BUF offense pass EPA sample",
+     "stated_value": 527.0,
+     "tool_call_id": "o22",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc9",
+     "text": "BUF offense designed runs to the left, percent",
+     "stated_value": 34.1,
+     "tool_call_id": "o23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc10",
+     "text": "BUF offense designed runs to the middle, percent",
+     "stated_value": 29.6,
+     "tool_call_id": "o24",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc11",
+     "text": "BUF offense designed runs to the right, percent",
+     "stated_value": 36.3,
+     "tool_call_id": "o25",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc12",
+     "text": "BUF offense play-action rate on dropbacks, percent",
+     "stated_value": 23.7,
+     "tool_call_id": "o26",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc13",
+     "text": "BUF offense pre-snap motion rate on scrimmage plays, percent",
+     "stated_value": 67.9,
+     "tool_call_id": "o27",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc14",
+     "text": "BUF offense RPO rate on scrimmage plays, percent",
+     "stated_value": 6.8,
+     "tool_call_id": "o28",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc15",
+     "text": "James Cook share of BUF designed rushes, percent",
+     "stated_value": 75.0,
+     "tool_call_id": "o29",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc16",
+     "text": "BUF designed rushes in sample",
+     "stated_value": 408.0,
+     "tool_call_id": "o29",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc17",
+     "text": "Khalil Shakir share of BUF targets, percent",
+     "stated_value": 20.9,
+     "tool_call_id": "o30",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc18",
+     "text": "DJ Moore share of BUF targets, percent",
+     "stated_value": 18.2,
+     "tool_call_id": "o30",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc19",
+     "text": "Dalton Kincaid share of BUF targets, percent",
+     "stated_value": 15.4,
+     "tool_call_id": "o30",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc20",
+     "text": "Keon Coleman share of BUF targets, percent",
+     "stated_value": 12.6,
+     "tool_call_id": "o30",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc21",
+     "text": "BUF offense average depth of target (air yards per pass attempt), yards",
+     "stated_value": 8.9,
+     "tool_call_id": "o31",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc22",
+     "text": "BUF offense explosive play rate, all plays, percent",
+     "stated_value": 10.9,
+     "tool_call_id": "o32",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc23",
+     "text": "MIA defense explosive play rate allowed, all plays, percent",
+     "stated_value": 9.8,
+     "tool_call_id": "o33",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc24",
+     "text": "MIA defense rank in explosive play rate allowed (1 = fewest allowed)",
+     "stated_value": 24.0,
+     "tool_call_id": "o34",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "special_teams_analyst": {
+   "role": "special_teams_analyst",
+   "prose": "Buffalo has made 93.8% [kc1] of 32 field goal tries [kc2] and 85.7% from 50-plus [kc3] on 7 attempts [kc4], while Miami has made 66.7% [kc5] of 9 long tries [kc6]. Keep Buffalo out of easy long-field-goal range rather than daring them late. Buffalo nets 42.3 yards per punt [kc7] on 35 punts [kc8], with 42.9% inside the 20 [kc9], and touchbacks on 14.6% of kickoffs [kc10] over 96 kickoffs [kc11]. Their kick returns average 28.5 yards [kc12] on 59 returns [kc13], so kicking away from that returner costs real field position; favor deep, directional kicks. Buffalo's punt returns average 8.0 yards [kc14] on 34 [kc15]. Miami's punt coverage allows 6.0 yards [kc16] on 44 [kc17], so Miami can afford to field punts.",
+   "claims": [
+    {
+     "claim_id": "kc1",
+     "text": "BUF field goal make rate, all distances, team season",
+     "stated_value": 93.8,
+     "tool_call_id": "k1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc2",
+     "text": "BUF field goal attempts, all distances, team season",
+     "stated_value": 32.0,
+     "tool_call_id": "k1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc3",
+     "text": "BUF field goal make rate, 50+ yards, team season",
+     "stated_value": 85.7,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc4",
+     "text": "BUF 50+ yard field goal attempts, team season",
+     "stated_value": 7.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc5",
+     "text": "MIA field goal make rate, 50+ yards, team season",
+     "stated_value": 66.7,
+     "tool_call_id": "k11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc6",
+     "text": "MIA 50+ yard field goal attempts, team season",
+     "stated_value": 9.0,
+     "tool_call_id": "k11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc7",
+     "text": "BUF punting net average, yards per punt, team season",
+     "stated_value": 42.3,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc8",
+     "text": "BUF punts counted in the net average, team season",
+     "stated_value": 35.0,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc9",
+     "text": "BUF punts landing inside the 20 rate, team season",
+     "stated_value": 42.9,
+     "tool_call_id": "k5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc10",
+     "text": "BUF kickoff touchback rate, team season",
+     "stated_value": 14.6,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc11",
+     "text": "BUF kickoffs, team season",
+     "stated_value": 96.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc12",
+     "text": "BUF kickoff return average by its return unit, yards per return, team season",
+     "stated_value": 28.5,
+     "tool_call_id": "k7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc13",
+     "text": "BUF kickoff returns, team season",
+     "stated_value": 59.0,
+     "tool_call_id": "k7",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc14",
+     "text": "BUF punt return average by its return unit, yards per return, team season",
+     "stated_value": 8.0,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc15",
+     "text": "BUF punt returns, team season",
+     "stated_value": 34.0,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc16",
+     "text": "MIA punt coverage allowed, yards per punt return, team season",
+     "stated_value": 6.0,
+     "tool_call_id": "k12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc17",
+     "text": "MIA punt returns allowed by coverage, team season",
+     "stated_value": 44.0,
+     "tool_call_id": "k12",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "matchup_analyst": {
+   "role": "matchup_analyst",
+   "prose": "Pass protection against Buffalo's pressure is the first decider. BUF sends five or more rushers on 33.4% of dropbacks [mc1] over 601 plays [mc2], and MIA has been sacked on 9.5% of dropbacks [mc3] over 507 plays [mc4]. Miami should lean on quick throws, chip releases and screens, and avoid long-developing dropbacks on early downs. Second, Buffalo goes to the pass on 93.1% of 3rd-and-long plays [mc5] over 72 plays [mc6]. Miami should disguise coverage and bring selective pressure on those downs. Third, the deep shot game: Khalil Shakir and DJ Moore draw 20.9% [mc7] and 18.2% [mc8] of Buffalo's targets, and MIA allows explosive plays on 9.8% of snaps [mc9] over 888 plays [mc10], 24th in the league [mc11]. Keep a safety over the top and rally to the ball on every throw past 20 yards. Fourth, Tyler Bass's range: he has made 85.7% [mc12] of 50-plus attempts [mc13], while Miami makes 66.7% from 50-plus [mc14] on 9 tries [mc15]. Keep Buffalo out of easy long-field-goal range rather than daring them late. Julius Brents is Questionable [mc16]; if he sits, give the perimeter help over the top and keep throws outside short.",
+   "claims": [
+    {
+     "claim_id": "mc1",
+     "text": "BUF defense blitz rate: share of opponent dropbacks with 5+ pass rushers, season, all plays, percent",
+     "stated_value": 33.4,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc2",
+     "text": "BUF defense dropbacks sample for blitz rate",
+     "stated_value": 601.0,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc3",
+     "text": "MIA offense sack rate allowed per dropback, season, percent",
+     "stated_value": 9.5,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc4",
+     "text": "MIA offense dropbacks sample for sack rate",
+     "stated_value": 507.0,
+     "tool_call_id": "d15",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc5",
+     "text": "BUF offense pass rate (dropback share) on 3rd-and-long, percent of plays",
+     "stated_value": 93.1,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc6",
+     "text": "Plays in BUF 3rd-and-long pass-rate sample",
+     "stated_value": 72.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc7",
+     "text": "Khalil Shakir share of BUF offense targets, percent",
+     "stated_value": 20.9,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc8",
+     "text": "DJ Moore share of BUF offense targets, percent",
+     "stated_value": 18.2,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc9",
+     "text": "MIA defense explosive play rate allowed, all plays, percent",
+     "stated_value": 9.8,
+     "tool_call_id": "m1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc10",
+     "text": "Plays in MIA defense explosive play rate allowed sample",
+     "stated_value": 888.0,
+     "tool_call_id": "m1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc11",
+     "text": "MIA defense rank in explosive play rate allowed, all plays (1 = fewest allowed)",
+     "stated_value": 24.0,
+     "tool_call_id": "m2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc12",
+     "text": "BUF field goal make rate, 50+ yards, team season, percent",
+     "stated_value": 85.7,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc13",
+     "text": "BUF 50+ yard field goal attempts",
+     "stated_value": 7.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc14",
+     "text": "MIA field goal make rate, 50+ yards, team season, percent",
+     "stated_value": 66.7,
+     "tool_call_id": "k11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc15",
+     "text": "MIA 50+ yard field goal attempts",
+     "stated_value": 9.0,
+     "tool_call_id": "k11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc16",
+     "text": "MIA CB Julius Brents game status on latest injury report, through week 16",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  }
+ },
+ "checks": [
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc21",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc21",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc22",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc22",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc23",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc23",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc24",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc24",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc25",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc25",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc26",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc26",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc21",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc21",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc22",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc22",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc23",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc23",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc24",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc24",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "check_log": [
+  {
+   "round": 1,
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "value",
+   "detail": "names no player in the 5-player result",
+   "text": "Buffalo injury report is current through week 16",
+   "stated_value": 16.0
+  },
+  {
+   "round": 1,
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 15",
+   "text": "BUF DT Greg Gaines average snap share per game, weeks 1-16",
+   "stated_value": 30.4
+  },
+  {
+   "round": 1,
+   "role": "injury_analyst",
+   "claim_id": "ic9",
+   "check": "value",
+   "detail": "names no player in the 5-player result",
+   "text": "Miami injury report is current through week 16",
+   "stated_value": 16.0
+  },
+  {
+   "round": 1,
+   "role": "injury_analyst",
+   "claim_id": "ic11",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 15",
+   "text": "MIA CB Julius Brents average snap share per game, weeks 1-16",
+   "stated_value": 74.9
+  },
+  {
+   "round": 1,
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 15",
+   "text": "MIA WR Jalen Reagor average snap share per game, weeks 1-16",
+   "stated_value": 16.5
+  },
+  {
+   "round": 1,
+   "role": "offense_analyst",
+   "claim_id": "oc23",
+   "check": "wording",
+   "detail": "the text says defense, but the call measures the offense",
+   "text": "MIA defense explosive play rate allowed, all plays, percent",
+   "stated_value": 8.6
+  },
+  {
+   "round": 1,
+   "role": "offense_analyst",
+   "claim_id": null,
+   "check": "prose",
+   "detail": "'1' in the prose: unlinked",
+   "text": null,
+   "stated_value": null
+  },
+  {
+   "round": 1,
+   "role": "special_teams_analyst",
+   "claim_id": "kc8",
+   "check": "wording",
+   "detail": "the call is for net average, the text doesn't say so",
+   "text": "BUF punts",
+   "stated_value": 35.0
+  },
+  {
+   "round": 1,
+   "role": "special_teams_analyst",
+   "claim_id": "kc18",
+   "check": "value",
+   "detail": "k9 special_teams_epa gives 0.085 (n_plays 409); stated 0.09",
+   "text": "BUF special-teams EPA per play",
+   "stated_value": 0.09
+  },
+  {
+   "round": 1,
+   "role": "matchup_analyst",
+   "claim_id": "mc9",
+   "check": "wording",
+   "detail": "the text says defense, but the call measures the offense",
+   "text": "MIA defense explosive play rate allowed, all plays, percent",
+   "stated_value": 8.6
+  },
+  {
+   "round": 1,
+   "role": "matchup_analyst",
+   "claim_id": "mc16",
+   "check": "wording",
+   "detail": "the text says weeks through 16, the data runs through week 15",
+   "text": "MIA CB Julius Brents average snap share per game, weeks 1-16, percent",
+   "stated_value": 74.9
+  }
+ ],
+ "checks_run": 2,
+ "dropped": [],
+ "report": {
+  "title": "BUF at MIA Week 17 Scouting Report: Bills Visit the Dolphins",
+  "summary": "Buffalo's third-and-long pass tendencies and motion-heavy attack demand disciplined coverage and safety help. Its blitz-heavy front tests Miami's protection on early downs, while Miami's own run game has been a weak point. Special teams and the status of Julius Brents add margin concerns in what could be a tight game.",
+  "sections": [
+   {
+    "heading": "Opponent offense",
+    "body": "Buffalo throws on 93.1% of third-and-long snaps [oc1] over 72 plays [oc2], well above its 56.4% dropback rate overall [oc3] across 935 plays [oc4], so the pass-heavy tilt comes from situation rather than a general lean. The passing game is efficient at 0.20 EPA per pass play [oc7] over 527 dropbacks [oc8]. Designed runs split almost evenly, with left 34.1% [oc9], middle 29.6% [oc10] and right 36.3% [oc11]. Play action appears on 23.7% of dropbacks [oc12] and motion on 67.9% of plays [oc13]. James Cook takes 75.0% of designed carries [oc15] over 408 rushes [oc16]. Khalil Shakir gets 20.9% of targets [oc17] and DJ Moore 18.2% [oc18], with an average target depth of 8.9 yards [oc21]. Miami allows explosive plays on 9.8% of snaps [oc23], ranking 24th [oc24] in the league. Expect aggressive third-and-long calls with motion and play action, and be ready for Shakir and Moore to get downfield."
+   },
+   {
+    "heading": "Opponent defense",
+    "body": "Buffalo sends five or more rushers on 33.4% of dropbacks [dc1] over 601 plays [dc2], 10th-highest in the league [dc3], producing a pressure proxy of 18.0% [dc5] and a 5.8% sack rate [dc6]. Miami's offense has been sacked on 9.5% of dropbacks [dc8] over 507 plays [dc9], so protection and the quick game must handle frequent pressure. Buffalo allows 0.02 EPA per play [dc10], 19th in the league [dc11], and a 45.6% success rate [dc12]. Miami's run offense has succeeded on 33.7% of carries [dc18] over 341 plays [dc19] at -0.10 EPA per run play [dc20], so lean on the run less. Buffalo allows touchdowns on 56.0% of red-zone drives [dc21] over 50 drives [dc22], and holds opponents to a 36.0% third-down conversion rate [dc23] over 186 plays [dc24]. Expect pressure on early downs and build red-zone and third-down calls around its blitz tendencies."
+   },
+   {
+    "heading": "Special teams",
+    "body": "Buffalo has made 93.8% [kc1] of 32 field goal tries [kc2] and 85.7% from 50-plus [kc3] on 7 attempts [kc4], while Miami has made 66.7% [kc5] of 9 long tries [kc6]. Keep Buffalo out of easy long-field-goal range rather than daring them late. Buffalo nets 42.3 yards per punt [kc7] on 35 punts [kc8]. Its kick returns average 28.5 yards [kc12] on 59 returns [kc13], so kicking away from that returner costs field position; favor deep, directional kicks. Miami's punt coverage allows 6.0 yards [kc16] on 44 returns [kc17], so Miami can afford to field punts."
+   },
+   {
+    "heading": "Injuries and availability",
+    "body": "Buffalo's latest report lists DT Greg Gaines as Out [ic1] with an ankle injury, and he has averaged a 30.4% snap share [ic2] over 10 games [ic3]. DE Landon Jackson is also Out [ic4] with a concussion, and LB Greg Rousseau is Questionable [ic5] despite a 68.5% snap share [ic6] over 13 games [ic7]. Miami's latest report lists CB Julius Brents as Questionable [ic8] on a 74.9% snap share [ic9] over 12 games [ic10]. WR Jalen Reagor is Out [ic11] with only a 16.5% snap share [ic12] over 4 games [ic13], a small sample. S Zayne Anderson [ic14] and G Jonah Savaiinaea [ic15] are also Out. Losing Gaines and Jackson thins Buffalo's front, so expect base-down looks and a heavier run commitment. If Brents sits, Miami's perimeter depth drops, which favors quick throws outside. Miami's quarterback is not on the report."
+   },
+   {
+    "heading": "Key matchups",
+    "body": "Pass protection against Buffalo's pressure is the first decider. Buffalo sends five or more rushers on 33.4% of dropbacks [mc1] over 601 plays [mc2], and Miami has been sacked on 9.5% of dropbacks [mc3] over 507 plays [mc4]. Lean on quick throws, chip releases and screens, and avoid long dropbacks on early downs. Second, Buffalo goes to the pass on 93.1% of third-and-long plays [mc5] over 72 plays [mc6], so disguise coverage and bring selective pressure on those downs. Third, the deep shot game: Khalil Shakir and DJ Moore draw 20.9% [mc7] and 18.2% [mc8] of Buffalo's targets, and Miami allows explosive plays on 9.8% of snaps [mc9] over 888 plays [mc10]. Keep a safety over the top and rally to the ball on throws downfield. Fourth, Buffalo's long-field-goal range: it has made 85.7% [mc12] of 50-plus attempts [mc13], while Miami makes 66.7% from 50-plus [mc14] on 9 tries [mc15]. Julius Brents is Questionable [mc16]; if he sits, give perimeter help over the top and keep throws outside short."
+   }
+  ]
+ },
+ "number_checks": [
+  {
+   "mention": {
+    "text": "93.1%",
+    "value": 93.1,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 339,
+    "claim_id": "oc1",
+    "group": 4,
+    "group_ids": [
+     "oc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "72",
+    "value": 72.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 380,
+    "claim_id": "oc2",
+    "group": 6,
+    "group_ids": [
+     "oc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "56.4%",
+    "value": 56.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 411,
+    "claim_id": "oc3",
+    "group": 8,
+    "group_ids": [
+     "oc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "935",
+    "value": 935.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 452,
+    "claim_id": "oc4",
+    "group": 10,
+    "group_ids": [
+     "oc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.20",
+    "value": 0.2,
+    "kind": "number",
+    "decimals": 2,
+    "start": 574,
+    "claim_id": "oc7",
+    "group": 13,
+    "group_ids": [
+     "oc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "527",
+    "value": 527.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 608,
+    "claim_id": "oc8",
+    "group": 15,
+    "group_ids": [
+     "oc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "34.1%",
+    "value": 34.1,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 674,
+    "claim_id": "oc9",
+    "group": 18,
+    "group_ids": [
+     "oc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "29.6%",
+    "value": 29.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 694,
+    "claim_id": "oc10",
+    "group": 20,
+    "group_ids": [
+     "oc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "36.3%",
+    "value": 36.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 717,
+    "claim_id": "oc11",
+    "group": 22,
+    "group_ids": [
+     "oc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "23.7%",
+    "value": 23.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 754,
+    "claim_id": "oc12",
+    "group": 25,
+    "group_ids": [
+     "oc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "67.9%",
+    "value": 67.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 794,
+    "claim_id": "oc13",
+    "group": 27,
+    "group_ids": [
+     "oc13"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "75.0%",
+    "value": 75.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 834,
+    "claim_id": "oc15",
+    "group": 30,
+    "group_ids": [
+     "oc15"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "408",
+    "value": 408.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 872,
+    "claim_id": "oc16",
+    "group": 32,
+    "group_ids": [
+     "oc16"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "20.9%",
+    "value": 20.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 910,
+    "claim_id": "oc17",
+    "group": 35,
+    "group_ids": [
+     "oc17"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.2%",
+    "value": 18.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 947,
+    "claim_id": "oc18",
+    "group": 37,
+    "group_ids": [
+     "oc18"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "8.9",
+    "value": 8.9,
+    "kind": "number",
+    "decimals": 1,
+    "start": 993,
+    "claim_id": "oc21",
+    "group": 39,
+    "group_ids": [
+     "oc21"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "9.8%",
+    "value": 9.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1043,
+    "claim_id": "oc23",
+    "group": 42,
+    "group_ids": [
+     "oc23"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "24th",
+    "value": 24.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 1073,
+    "claim_id": "oc24",
+    "group": 44,
+    "group_ids": [
+     "oc24"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "33.4%",
+    "value": 33.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1259,
+    "claim_id": "dc1",
+    "group": 48,
+    "group_ids": [
+     "dc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "601",
+    "value": 601.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1289,
+    "claim_id": "dc2",
+    "group": 50,
+    "group_ids": [
+     "dc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "10th",
+    "value": 10.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 1306,
+    "claim_id": "dc3",
+    "group": 52,
+    "group_ids": [
+     "dc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.0%",
+    "value": 18.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1370,
+    "claim_id": "dc5",
+    "group": 54,
+    "group_ids": [
+     "dc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "5.8%",
+    "value": 5.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1388,
+    "claim_id": "dc6",
+    "group": 56,
+    "group_ids": [
+     "dc6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "9.5%",
+    "value": 9.5,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1445,
+    "claim_id": "dc8",
+    "group": 59,
+    "group_ids": [
+     "dc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "507",
+    "value": 507.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1474,
+    "claim_id": "dc9",
+    "group": 61,
+    "group_ids": [
+     "dc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.02",
+    "value": 0.02,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1570,
+    "claim_id": "dc10",
+    "group": 64,
+    "group_ids": [
+     "dc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "19th",
+    "value": 19.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 1596,
+    "claim_id": "dc11",
+    "group": 66,
+    "group_ids": [
+     "dc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "45.6%",
+    "value": 45.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1629,
+    "claim_id": "dc12",
+    "group": 68,
+    "group_ids": [
+     "dc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "33.7%",
+    "value": 33.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1693,
+    "claim_id": "dc18",
+    "group": 71,
+    "group_ids": [
+     "dc18"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "341",
+    "value": 341.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1722,
+    "claim_id": "dc19",
+    "group": 73,
+    "group_ids": [
+     "dc19"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.10",
+    "value": -0.1,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1742,
+    "claim_id": "dc20",
+    "group": 75,
+    "group_ids": [
+     "dc20"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "56.0%",
+    "value": 56.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1827,
+    "claim_id": "dc21",
+    "group": 78,
+    "group_ids": [
+     "dc21"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "50",
+    "value": 50.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1864,
+    "claim_id": "dc22",
+    "group": 80,
+    "group_ids": [
+     "dc22"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "36.0%",
+    "value": 36.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1907,
+    "claim_id": "dc23",
+    "group": 82,
+    "group_ids": [
+     "dc23"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "186",
+    "value": 186.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1952,
+    "claim_id": "dc24",
+    "group": 84,
+    "group_ids": [
+     "dc24"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "93.8%",
+    "value": 93.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2088,
+    "claim_id": "kc1",
+    "group": 88,
+    "group_ids": [
+     "kc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "32",
+    "value": 32.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2103,
+    "claim_id": "kc2",
+    "group": 90,
+    "group_ids": [
+     "kc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "85.7%",
+    "value": 85.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2133,
+    "claim_id": "kc3",
+    "group": 92,
+    "group_ids": [
+     "kc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "7",
+    "value": 7.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2161,
+    "claim_id": "kc4",
+    "group": 94,
+    "group_ids": [
+     "kc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "66.7%",
+    "value": 66.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2200,
+    "claim_id": "kc5",
+    "group": 96,
+    "group_ids": [
+     "kc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "9",
+    "value": 9.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2215,
+    "claim_id": "kc6",
+    "group": 98,
+    "group_ids": [
+     "kc6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "42.3",
+    "value": 42.3,
+    "kind": "number",
+    "decimals": 1,
+    "start": 2325,
+    "claim_id": "kc7",
+    "group": 102,
+    "group_ids": [
+     "kc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "35",
+    "value": 35.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2354,
+    "claim_id": "kc8",
+    "group": 104,
+    "group_ids": [
+     "kc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "28.5",
+    "value": 28.5,
+    "kind": "number",
+    "decimals": 1,
+    "start": 2395,
+    "claim_id": "kc12",
+    "group": 107,
+    "group_ids": [
+     "kc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "59",
+    "value": 59.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2416,
+    "claim_id": "kc13",
+    "group": 109,
+    "group_ids": [
+     "kc13"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "6.0",
+    "value": 6.0,
+    "kind": "number",
+    "decimals": 1,
+    "start": 2552,
+    "claim_id": "kc16",
+    "group": 112,
+    "group_ids": [
+     "kc16"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "44",
+    "value": 44.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2572,
+    "claim_id": "kc17",
+    "group": 114,
+    "group_ids": [
+     "kc17"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "30.4%",
+    "value": 30.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2730,
+    "claim_id": "ic2",
+    "group": 118,
+    "group_ids": [
+     "ic2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "10",
+    "value": 10.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2758,
+    "claim_id": "ic3",
+    "group": 120,
+    "group_ids": [
+     "ic3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "68.5%",
+    "value": 68.5,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2882,
+    "claim_id": "ic6",
+    "group": 125,
+    "group_ids": [
+     "ic6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "13",
+    "value": 13.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2910,
+    "claim_id": "ic7",
+    "group": 127,
+    "group_ids": [
+     "ic7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "74.9%",
+    "value": 74.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2998,
+    "claim_id": "ic9",
+    "group": 131,
+    "group_ids": [
+     "ic9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "12",
+    "value": 12.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3026,
+    "claim_id": "ic10",
+    "group": 133,
+    "group_ids": [
+     "ic10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "16.5%",
+    "value": 16.5,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3085,
+    "claim_id": "ic12",
+    "group": 137,
+    "group_ids": [
+     "ic12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "4",
+    "value": 4.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3114,
+    "claim_id": "ic13",
+    "group": 139,
+    "group_ids": [
+     "ic13"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "33.4%",
+    "value": 33.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3547,
+    "claim_id": "mc1",
+    "group": 149,
+    "group_ids": [
+     "mc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "601",
+    "value": 601.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3577,
+    "claim_id": "mc2",
+    "group": 151,
+    "group_ids": [
+     "mc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "9.5%",
+    "value": 9.5,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3623,
+    "claim_id": "mc3",
+    "group": 153,
+    "group_ids": [
+     "mc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "507",
+    "value": 507.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3652,
+    "claim_id": "mc4",
+    "group": 155,
+    "group_ids": [
+     "mc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "93.1%",
+    "value": 93.1,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3795,
+    "claim_id": "mc5",
+    "group": 159,
+    "group_ids": [
+     "mc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "72",
+    "value": 72.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3836,
+    "claim_id": "mc6",
+    "group": 161,
+    "group_ids": [
+     "mc6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "20.9%",
+    "value": 20.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3977,
+    "claim_id": "mc7",
+    "group": 164,
+    "group_ids": [
+     "mc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.2%",
+    "value": 18.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3993,
+    "claim_id": "mc8",
+    "group": 166,
+    "group_ids": [
+     "mc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "9.8%",
+    "value": 9.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 4063,
+    "claim_id": "mc9",
+    "group": 168,
+    "group_ids": [
+     "mc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "888",
+    "value": 888.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 4088,
+    "claim_id": "mc10",
+    "group": 170,
+    "group_ids": [
+     "mc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "85.7%",
+    "value": 85.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 4229,
+    "claim_id": "mc12",
+    "group": 174,
+    "group_ids": [
+     "mc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "66.7%",
+    "value": 66.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 4288,
+    "claim_id": "mc14",
+    "group": 177,
+    "group_ids": [
+     "mc14"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "9",
+    "value": 9.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 4317,
+    "claim_id": "mc15",
+    "group": 179,
+    "group_ids": [
+     "mc15"
+    ]
+   },
+   "status": "ok"
+  }
+ ],
+ "name_problems": [],
+ "venue_problems": [],
+ "marker_problems": [],
+ "player_problems": [],
+ "editor_retries": [],
+ "tool_calls": [
+  {
+   "call_id": "d1",
+   "node": "defense_analyst",
+   "tool": "blitz_rate",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 33.44425956738768,
+    "n_plays": 601,
+    "query_meta": {
+     "tool": "blitz_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks faced with 5+ pass rushers (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d2",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 4.3610648918469215,
+    "n_plays": 601,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d3",
+   "node": "defense_analyst",
+   "tool": "pressure_proxy_rate",
+   "args": {
+    "team": "BUF",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 17.970049916805326,
+    "n_plays": 601,
+    "query_meta": {
+     "tool": "pressure_proxy_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Pressure proxy: percent of dropbacks with a sack or QB hit (defense). Not true pressure rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d4",
+   "node": "defense_analyst",
+   "tool": "sack_rate",
+   "args": {
+    "team": "BUF",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 5.823627287853577,
+    "n_plays": 601,
+    "query_meta": {
+     "tool": "sack_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks ending in a sack (defense).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d5",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "BUF",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.019043449160070166,
+    "n_plays": 922,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per all play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d6",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "BUF",
+    "side": "defense",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": -0.0036071002805232884,
+    "n_plays": 320,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "run"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per run play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d7",
+   "node": "defense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "BUF",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 45.5531453362256,
+    "n_plays": 922,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays with EPA > 0, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d8",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "BUF",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6.690625,
+    "n_plays": 320,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "play_kind": "run"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on run plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d9",
+   "node": "defense_analyst",
+   "tool": "red_zone_td_rate",
+   "args": {
+    "team": "BUF",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 56.00000000000001,
+    "n_plays": 50,
+    "query_meta": {
+     "tool": "red_zone_td_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of red-zone drives ending in a TD, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d10",
+   "node": "defense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "BUF",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 36.02150537634409,
+    "n_plays": 186,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d11",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "MIA",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6.653012048192771,
+    "n_plays": 415,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "play_kind": "run"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on run plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d12",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "MIA",
+    "side": "offense",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": -0.10308796932015497,
+    "n_plays": 341,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "run"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per run play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d13",
+   "node": "defense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "MIA",
+    "side": "offense",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 33.724340175953074,
+    "n_plays": 341,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "run"
+     },
+     "unit": "percent",
+     "definition": "Percent of run plays with EPA > 0, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d14",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "MIA",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 4.2283298097251585,
+    "n_plays": 473,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d15",
+   "node": "defense_analyst",
+   "tool": "sack_rate",
+   "args": {
+    "team": "MIA",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9.467455621301776,
+    "n_plays": 507,
+    "query_meta": {
+     "tool": "sack_rate",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks ending in a sack (offense).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d16",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "BUF",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6.20265780730897,
+    "n_plays": 602,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "play_kind": "pass"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on pass plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d17",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "BUF",
+    "side": "defense",
+    "feature": "play_action",
+    "early_downs_only": false,
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 19,
+    "n_plays": 922,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "feature": "play_action",
+      "early_downs_only": false,
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction",
+      "early_downs_only",
+      "feature"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 0.019043449160070166,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d18",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "BUF",
+    "side": "defense",
+    "feature": "play_action",
+    "early_downs_only": false,
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 19,
+    "n_plays": 922,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "feature": "play_action",
+      "early_downs_only": false,
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction",
+      "early_downs_only",
+      "feature"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 0.019043449160070166,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d19",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "BUF",
+    "side": "defense",
+    "early_downs_only": false,
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 19,
+    "n_plays": 922,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "early_downs_only": false,
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction",
+      "early_downs_only"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 0.019043449160070166,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d20",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "BUF",
+    "side": "defense",
+    "early_downs_only": false,
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 19,
+    "n_plays": 922,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "early_downs_only": false,
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction",
+      "early_downs_only"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 0.019043449160070166,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d21",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "success_rate",
+    "team": "BUF",
+    "side": "defense",
+    "early_downs_only": false,
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 22,
+    "n_plays": 922,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "success_rate",
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "early_downs_only": false,
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "success_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction",
+      "early_downs_only"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 45.5531453362256,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d22",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "blitz_rate",
+    "team": "BUF",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 10,
+    "n_plays": 601,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "blitz_rate",
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "blitz_rate",
+     "metric_args": {},
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "highest",
+     "team_value": 33.44425956738768,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d23",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "third_down_conversion_rate",
+    "team": "BUF",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9,
+    "n_plays": 186,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "third_down_conversion_rate",
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "third_down_conversion_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 36.02150537634409,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d24",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "red_zone_td_rate",
+    "team": "BUF",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 12,
+    "n_plays": 50,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "red_zone_td_rate",
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "red_zone_td_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 56.00000000000001,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d25",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "average_box_defenders",
+    "team": "BUF",
+    "play_kind": "run",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9,
+    "n_plays": 320,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "average_box_defenders",
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "play_kind": "run",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "average_box_defenders",
+     "metric_args": {
+      "play_kind": "run"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "highest",
+     "team_value": 6.690625,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d26",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 4.3610648918469215,
+    "n_plays": 601,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d27",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "pressure_proxy_rate",
+    "team": "BUF",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6,
+    "n_plays": 601,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "pressure_proxy_rate",
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "pressure_proxy_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (highest)",
+     "team_value": 17.970049916805326,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i1",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Greg Gaines",
+      "player_id": "00-0035667",
+      "position": "DT",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Keleki Latu",
+      "player_id": "00-0040363",
+      "position": "TE",
+      "status": "Out",
+      "injury": "Thumb",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Landon Jackson",
+      "player_id": "00-0040132",
+      "position": "DE",
+      "status": "Out",
+      "injury": "Concussion",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Zane Durant",
+      "player_id": "00-0041091",
+      "position": "DE",
+      "status": "Out",
+      "injury": "Neck",
+      "practice_status": "Full Participation in Practice"
+     },
+     {
+      "player": "Greg Rousseau",
+      "player_id": "00-0036914",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "Limited Participation in Practice"
+     }
+    ],
+    "n_plays": 5,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 16,
+     "weeks": [
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i2",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "MIA",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Jalen Reagor",
+      "player_id": "00-0036387",
+      "position": "WR",
+      "status": "Out",
+      "injury": "Groin",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Jonah Savaiinaea",
+      "player_id": "00-0040742",
+      "position": "G",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Zayne Anderson",
+      "player_id": "00-0036677",
+      "position": "S",
+      "status": "Out",
+      "injury": "Neck",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Julius Brents",
+      "player_id": "00-0039156",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "Limited Participation in Practice"
+     },
+     {
+      "player": "Trey Moore",
+      "player_id": "00-0041526",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "practice_status": "Full Participation in Practice"
+     }
+    ],
+    "n_plays": 5,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 16,
+     "weeks": [
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i3",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "BUF",
+    "player": "Greg Gaines",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 30.400000000000006,
+    "n_plays": 10,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Greg Gaines",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Greg Gaines's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      11,
+      13,
+      14,
+      15
+     ],
+     "n_games": 10
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i4",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "BUF",
+    "player": "Greg Rousseau",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 68.46153846153847,
+    "n_plays": 13,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Greg Rousseau",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Gregory Rousseau's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      16
+     ],
+     "n_games": 13
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i5",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "MIA",
+    "player": "Julius Brents",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 74.91666666666666,
+    "n_plays": 12,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Julius Brents",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Julius Brents's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      14,
+      15
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i6",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "MIA",
+    "player": "Jalen Reagor",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 16.499999999999996,
+    "n_plays": 4,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Jalen Reagor",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jalen Reagor's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      10,
+      13,
+      14,
+      15
+     ],
+     "n_games": 4
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o1",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "BUF",
+    "down": 3,
+    "distance": "long",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 93.05555555555556,
+    "n_plays": 72,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "down": 3,
+      "distance": "long",
+      "early_downs_only": false
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (down 3, long distance).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o2",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 56.36363636363636,
+    "n_plays": 935,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "down": null,
+      "distance": null,
+      "early_downs_only": false
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (all downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o3",
+   "node": "offense_analyst",
+   "tool": "pass_rate_over_expected",
+   "args": {
+    "team": "BUF",
+    "early_downs_only": true,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": -0.6145841633865665,
+    "n_plays": 738,
+    "query_meta": {
+     "tool": "pass_rate_over_expected",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "early_downs_only": true
+     },
+     "unit": "percentage_points",
+     "definition": "Mean pass_oe (early downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o4",
+   "node": "offense_analyst",
+   "tool": "pass_rate_over_expected",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": -0.8092890100125323,
+    "n_plays": 935,
+    "query_meta": {
+     "tool": "pass_rate_over_expected",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "early_downs_only": false
+     },
+     "unit": "percentage_points",
+     "definition": "Mean pass_oe (all downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o5",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "BUF",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.20034669800792645,
+    "n_plays": 527,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o6",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "BUF",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 34.074074074074076,
+    "n_plays": 405,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "direction": "left"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the left.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o7",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "BUF",
+    "direction": "middle",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 29.629629629629626,
+    "n_plays": 405,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "direction": "middle"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the middle.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o8",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "BUF",
+    "direction": "right",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 36.2962962962963,
+    "n_plays": 405,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "direction": "right"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the right.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o9",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "BUF",
+    "feature": "play_action",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 23.719165085388994,
+    "n_plays": 527,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "play_action"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks with play action (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o10",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "BUF",
+    "feature": "motion",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 67.9144385026738,
+    "n_plays": 935,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "motion"
+     },
+     "unit": "percent",
+     "definition": "Percent of scrimmage plays with motion (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o11",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "BUF",
+    "feature": "rpo",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6.8449197860962565,
+    "n_plays": 935,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "rpo"
+     },
+     "unit": "percent",
+     "definition": "Percent of scrimmage plays with rpo (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o12",
+   "node": "offense_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "BUF",
+    "kind": "target",
+    "top_n": 4,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "K.Shakir",
+      "full_name": "Khalil Shakir",
+      "player_id": "00-0037261",
+      "count": 91,
+      "share": 20.919540229885058
+     },
+     {
+      "player": "D.Moore",
+      "full_name": "DJ Moore",
+      "player_id": "00-0034827",
+      "count": 79,
+      "share": 18.160919540229884
+     },
+     {
+      "player": "D.Kincaid",
+      "full_name": "Dalton Kincaid",
+      "player_id": "00-0038933",
+      "count": 67,
+      "share": 15.402298850574713
+     },
+     {
+      "player": "K.Coleman",
+      "full_name": "Keon Coleman",
+      "player_id": "00-0039901",
+      "count": 55,
+      "share": 12.64367816091954
+     }
+    ],
+    "n_plays": 435,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "target",
+      "top_n": 4
+     },
+     "unit": "players",
+     "definition": "Top 4 players by team targets.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o13",
+   "node": "offense_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "BUF",
+    "kind": "rush",
+    "top_n": 3,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "J.Cook",
+      "full_name": "James Cook",
+      "player_id": "00-0037248",
+      "count": 306,
+      "share": 75.0
+     },
+     {
+      "player": "J.Allen",
+      "full_name": "Josh Allen",
+      "player_id": "00-0034857",
+      "count": 50,
+      "share": 12.254901960784315
+     },
+     {
+      "player": "R.Davis",
+      "full_name": "Ray Davis",
+      "player_id": "00-0039875",
+      "count": 24,
+      "share": 5.882352941176471
+     }
+    ],
+    "n_plays": 408,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "rush",
+      "top_n": 3
+     },
+     "unit": "players",
+     "definition": "Top 3 players by team rushs.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o14",
+   "node": "offense_analyst",
+   "tool": "average_depth_of_target",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 8.883771929824562,
+    "n_plays": 456,
+    "query_meta": {
+     "tool": "average_depth_of_target",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "yards",
+     "definition": "Mean air yards per pass attempt.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o15",
+   "node": "offense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "BUF",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 10.909090909090908,
+    "n_plays": 935,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays gaining 20+ yds (pass) or 10+ yds (run), by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o16",
+   "node": "offense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "MIA",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 8.608490566037736,
+    "n_plays": 848,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays gaining 20+ yds (pass) or 10+ yds (run), by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o17",
+   "node": "offense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "explosive_play_rate",
+    "team": "MIA",
+    "play_kind": "all",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 24,
+    "n_plays": 888,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "explosive_play_rate",
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "play_kind": "all",
+      "side": "defense"
+     },
+     "unit": "rank",
+     "metric": "explosive_play_rate",
+     "metric_args": {
+      "play_kind": "all",
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [],
+     "rank_1_is": "best (lowest)",
+     "team_value": 9.797297297297296,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k1",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "BUF",
+    "distance": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 93.75,
+    "n_plays": 32,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "distance": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (all yards).",
+     "weeks": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16
+     ],
+     "n_games": 13
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k2",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "BUF",
+    "distance": "50_plus",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 85.71428571428571,
+    "n_plays": 7,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "distance": "50_plus"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (50 plus yards).",
+     "weeks": [
+      8,
+      9,
+      11,
+      12
+     ],
+     "n_games": 4
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k3",
+   "node": "special_teams_analyst",
+   "tool": "kicker_summary",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "T.Bass",
+      "full_name": "Tyler Bass",
+      "fg_attempts": 32,
+      "fg_made": 30,
+      "longest_made": 57.0,
+      "xp_attempts": 47,
+      "xp_made": 42,
+      "first_week": 1,
+      "last_week": 16
+     }
+    ],
+    "n_plays": 32,
+    "query_meta": {
+     "tool": "kicker_summary",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Field goals and extra points by kicker.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k4",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "BUF",
+    "stat": "net_average",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 42.34285714285714,
+    "n_plays": 35,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "stat": "net_average"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting net average.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k5",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "BUF",
+    "stat": "inside_20_rate",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 42.857142857142854,
+    "n_plays": 35,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "stat": "inside_20_rate"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting inside 20 rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k6",
+   "node": "special_teams_analyst",
+   "tool": "kickoff_touchback_rate",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 14.583333333333334,
+    "n_plays": 96,
+    "query_meta": {
+     "tool": "kickoff_touchback_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "percent",
+     "definition": "Percent of kickoffs that are touchbacks.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k7",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "BUF",
+    "kind": "kickoff",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 28.52542372881356,
+    "n_plays": 59,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "kickoff",
+      "side": "offense"
+     },
+     "unit": "yards",
+     "definition": "Yards per kickoff return, by the return unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k8",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "BUF",
+    "kind": "punt",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 8.0,
+    "n_plays": 34,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "punt",
+      "side": "offense"
+     },
+     "unit": "yards",
+     "definition": "Yards per punt return, by the return unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k9",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.08481938028988062,
+    "n_plays": 409,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k10",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "MIA",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": -0.11634484789941939,
+    "n_plays": 376,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k11",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "MIA",
+    "distance": "50_plus",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 66.66666666666666,
+    "n_plays": 9,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "distance": "50_plus"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (50 plus yards).",
+     "weeks": [
+      2,
+      8,
+      9,
+      10,
+      11,
+      14,
+      16
+     ],
+     "n_games": 7
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k12",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "MIA",
+    "kind": "punt",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 5.9772727272727275,
+    "n_plays": 44,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "punt",
+      "side": "defense"
+     },
+     "unit": "yards",
+     "definition": "Yards per punt return, allowed by the coverage unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i7",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Greg Gaines",
+      "player_id": "00-0035667",
+      "position": "DT",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Keleki Latu",
+      "player_id": "00-0040363",
+      "position": "TE",
+      "status": "Out",
+      "injury": "Thumb",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Landon Jackson",
+      "player_id": "00-0040132",
+      "position": "DE",
+      "status": "Out",
+      "injury": "Concussion",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Zane Durant",
+      "player_id": "00-0041091",
+      "position": "DE",
+      "status": "Out",
+      "injury": "Neck",
+      "practice_status": "Full Participation in Practice"
+     },
+     {
+      "player": "Greg Rousseau",
+      "player_id": "00-0036914",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "Limited Participation in Practice"
+     }
+    ],
+    "n_plays": 5,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 16,
+     "weeks": [
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i8",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "MIA",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Jalen Reagor",
+      "player_id": "00-0036387",
+      "position": "WR",
+      "status": "Out",
+      "injury": "Groin",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Jonah Savaiinaea",
+      "player_id": "00-0040742",
+      "position": "G",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Zayne Anderson",
+      "player_id": "00-0036677",
+      "position": "S",
+      "status": "Out",
+      "injury": "Neck",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Julius Brents",
+      "player_id": "00-0039156",
+      "position": "CB",
+      "status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "Limited Participation in Practice"
+     },
+     {
+      "player": "Trey Moore",
+      "player_id": "00-0041526",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "practice_status": "Full Participation in Practice"
+     }
+    ],
+    "n_plays": 5,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 16,
+     "weeks": [
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i9",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "BUF",
+    "player": "Greg Gaines",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 30.400000000000006,
+    "n_plays": 10,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Greg Gaines",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Greg Gaines's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      11,
+      13,
+      14,
+      15
+     ],
+     "n_games": 10
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i10",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "BUF",
+    "player": "Greg Rousseau",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 68.46153846153847,
+    "n_plays": 13,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Greg Rousseau",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Gregory Rousseau's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      16
+     ],
+     "n_games": 13
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i11",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "MIA",
+    "player": "Julius Brents",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 74.91666666666666,
+    "n_plays": 12,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Julius Brents",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Julius Brents's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      14,
+      15
+     ],
+     "n_games": 12
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i12",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "MIA",
+    "player": "Jalen Reagor",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 16.499999999999996,
+    "n_plays": 4,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Jalen Reagor",
+      "last_n_weeks": null
+     },
+     "unit": "percent",
+     "definition": "Jalen Reagor's mean snap share per game, weeks 1-16.",
+     "weeks": [
+      10,
+      13,
+      14,
+      15
+     ],
+     "n_games": 4
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "m1",
+   "node": "matchup_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "MIA",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9.797297297297296,
+    "n_plays": 888,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays gaining 20+ yds (pass) or 10+ yds (run), allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "m2",
+   "node": "matchup_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "explosive_play_rate",
+    "team": "MIA",
+    "side": "defense",
+    "early_downs_only": false,
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 24,
+    "n_plays": 888,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "explosive_play_rate",
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "early_downs_only": false,
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "explosive_play_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction",
+      "early_downs_only"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 9.797297297297296,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o18",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "BUF",
+    "down": 3,
+    "distance": "long",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 93.05555555555556,
+    "n_plays": 72,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "down": 3,
+      "distance": "long",
+      "early_downs_only": false
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (down 3, long distance).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o19",
+   "node": "offense_analyst",
+   "tool": "pass_rate",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 56.36363636363636,
+    "n_plays": 935,
+    "query_meta": {
+     "tool": "pass_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "down": null,
+      "distance": null,
+      "early_downs_only": false
+     },
+     "unit": "percent",
+     "definition": "Percent of plays that are dropbacks (all downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o20",
+   "node": "offense_analyst",
+   "tool": "pass_rate_over_expected",
+   "args": {
+    "team": "BUF",
+    "early_downs_only": true,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": -0.6145841633865665,
+    "n_plays": 738,
+    "query_meta": {
+     "tool": "pass_rate_over_expected",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "early_downs_only": true
+     },
+     "unit": "percentage_points",
+     "definition": "Mean pass_oe (early downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o21",
+   "node": "offense_analyst",
+   "tool": "pass_rate_over_expected",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": -0.8092890100125323,
+    "n_plays": 935,
+    "query_meta": {
+     "tool": "pass_rate_over_expected",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "early_downs_only": false
+     },
+     "unit": "percentage_points",
+     "definition": "Mean pass_oe (all downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o22",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "BUF",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.20034669800792645,
+    "n_plays": 527,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o23",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "BUF",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 34.074074074074076,
+    "n_plays": 405,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "direction": "left"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the left.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o24",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "BUF",
+    "direction": "middle",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 29.629629629629626,
+    "n_plays": 405,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "direction": "middle"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the middle.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o25",
+   "node": "offense_analyst",
+   "tool": "run_direction_rate",
+   "args": {
+    "team": "BUF",
+    "direction": "right",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 36.2962962962963,
+    "n_plays": 405,
+    "query_meta": {
+     "tool": "run_direction_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "direction": "right"
+     },
+     "unit": "percent",
+     "definition": "Percent of designed runs to the right.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o26",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "BUF",
+    "feature": "play_action",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 23.719165085388994,
+    "n_plays": 527,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "play_action"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks with play action (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o27",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "BUF",
+    "feature": "motion",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 67.9144385026738,
+    "n_plays": 935,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "motion"
+     },
+     "unit": "percent",
+     "definition": "Percent of scrimmage plays with motion (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o28",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "BUF",
+    "feature": "rpo",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6.8449197860962565,
+    "n_plays": 935,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "rpo"
+     },
+     "unit": "percent",
+     "definition": "Percent of scrimmage plays with rpo (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o29",
+   "node": "offense_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "BUF",
+    "kind": "rush",
+    "top_n": 1,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "J.Cook",
+      "full_name": "James Cook",
+      "player_id": "00-0037248",
+      "count": 306,
+      "share": 75.0
+     }
+    ],
+    "n_plays": 408,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "rush",
+      "top_n": 1
+     },
+     "unit": "players",
+     "definition": "Top 1 players by team rushs.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o30",
+   "node": "offense_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "BUF",
+    "kind": "target",
+    "top_n": 4,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "K.Shakir",
+      "full_name": "Khalil Shakir",
+      "player_id": "00-0037261",
+      "count": 91,
+      "share": 20.919540229885058
+     },
+     {
+      "player": "D.Moore",
+      "full_name": "DJ Moore",
+      "player_id": "00-0034827",
+      "count": 79,
+      "share": 18.160919540229884
+     },
+     {
+      "player": "D.Kincaid",
+      "full_name": "Dalton Kincaid",
+      "player_id": "00-0038933",
+      "count": 67,
+      "share": 15.402298850574713
+     },
+     {
+      "player": "K.Coleman",
+      "full_name": "Keon Coleman",
+      "player_id": "00-0039901",
+      "count": 55,
+      "share": 12.64367816091954
+     }
+    ],
+    "n_plays": 435,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "target",
+      "top_n": 4
+     },
+     "unit": "players",
+     "definition": "Top 4 players by team targets.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o31",
+   "node": "offense_analyst",
+   "tool": "average_depth_of_target",
+   "args": {
+    "team": "BUF",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 8.883771929824562,
+    "n_plays": 456,
+    "query_meta": {
+     "tool": "average_depth_of_target",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "yards",
+     "definition": "Mean air yards per pass attempt.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o32",
+   "node": "offense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "BUF",
+    "side": "offense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 10.909090909090908,
+    "n_plays": 935,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "BUF",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays gaining 20+ yds (pass) or 10+ yds (run), by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o33",
+   "node": "offense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "MIA",
+    "side": "defense",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9.797297297297296,
+    "n_plays": 888,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of all plays gaining 20+ yds (pass) or 10+ yds (run), allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o34",
+   "node": "offense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "explosive_play_rate",
+    "team": "MIA",
+    "side": "defense",
+    "feature": "play_action",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 24,
+    "n_plays": 888,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "explosive_play_rate",
+      "team": "MIA",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "feature": "play_action",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "explosive_play_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction",
+      "feature"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 9.797297297297296,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  }
+ ],
+ "usage": [
+  {
+   "node": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 555,
+   "cache_read_input_tokens": 540,
+   "cache_creation_input_tokens": 181,
+   "latency_s": 3.695476683002198
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1718,
+   "cache_read_input_tokens": 6047,
+   "cache_creation_input_tokens": 408,
+   "latency_s": 7.146295487997122
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 472,
+   "cache_read_input_tokens": 6455,
+   "cache_creation_input_tokens": 4130,
+   "latency_s": 3.752141903009033
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 314,
+   "cache_read_input_tokens": 10585,
+   "cache_creation_input_tokens": 635,
+   "latency_s": 2.620316120010102
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 172,
+   "cache_read_input_tokens": 11220,
+   "cache_creation_input_tokens": 478,
+   "latency_s": 1.7636028160050046
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 213,
+   "cache_read_input_tokens": 11698,
+   "cache_creation_input_tokens": 331,
+   "latency_s": 2.1743416160170455
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 147,
+   "cache_read_input_tokens": 12029,
+   "cache_creation_input_tokens": 372,
+   "latency_s": 1.9037809110013768
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 636,
+   "cache_read_input_tokens": 12401,
+   "cache_creation_input_tokens": 304,
+   "latency_s": 3.0262652169913054
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4948,
+   "cache_read_input_tokens": 12705,
+   "cache_creation_input_tokens": 1666,
+   "latency_s": 19.8828082550026
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 118,
+   "cache_read_input_tokens": 3058,
+   "cache_creation_input_tokens": 461,
+   "latency_s": 0.9030495829938445
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 422,
+   "cache_read_input_tokens": 3519,
+   "cache_creation_input_tokens": 1017,
+   "latency_s": 1.734638758993242
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4273,
+   "cache_read_input_tokens": 4536,
+   "cache_creation_input_tokens": 963,
+   "latency_s": 16.592476361984154
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1596,
+   "cache_read_input_tokens": 7567,
+   "cache_creation_input_tokens": 399,
+   "latency_s": 5.416372570005478
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4161,
+   "cache_read_input_tokens": 7966,
+   "cache_creation_input_tokens": 4460,
+   "latency_s": 15.0579208030249
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 995,
+   "cache_read_input_tokens": 4478,
+   "cache_creation_input_tokens": 378,
+   "latency_s": 3.615491625008872
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4005,
+   "cache_read_input_tokens": 4856,
+   "cache_creation_input_tokens": 2735,
+   "latency_s": 14.785968192998553
+  },
+  {
+   "node": "matchup_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 3990,
+   "cache_read_input_tokens": 6522,
+   "cache_creation_input_tokens": 5150,
+   "latency_s": 16.129421919991728
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 273,
+   "cache_read_input_tokens": 3058,
+   "cache_creation_input_tokens": 1672,
+   "latency_s": 1.7384178180072922
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 558,
+   "cache_read_input_tokens": 4730,
+   "cache_creation_input_tokens": 1172,
+   "latency_s": 2.3664559489989188
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2947,
+   "cache_read_input_tokens": 5902,
+   "cache_creation_input_tokens": 1099,
+   "latency_s": 10.274095511995256
+  },
+  {
+   "node": "matchup_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 957,
+   "cache_read_input_tokens": 6522,
+   "cache_creation_input_tokens": 6439,
+   "latency_s": 4.5038902850064915
+  },
+  {
+   "node": "matchup_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3118,
+   "cache_read_input_tokens": 12961,
+   "cache_creation_input_tokens": 1314,
+   "latency_s": 10.37737499200739
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1602,
+   "cache_read_input_tokens": 7567,
+   "cache_creation_input_tokens": 1957,
+   "latency_s": 5.487737586983712
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4481,
+   "cache_read_input_tokens": 9524,
+   "cache_creation_input_tokens": 4379,
+   "latency_s": 15.489764564001234
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 3110,
+   "cache_read_input_tokens": 4478,
+   "cache_creation_input_tokens": 1607,
+   "latency_s": 11.386973190994468
+  },
+  {
+   "node": "editor",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 7551,
+   "cache_read_input_tokens": 770,
+   "cache_creation_input_tokens": 5977,
+   "latency_s": 27.11376329700579
+  }
+ ],
+ "cost_usd": {
+  "total": 0.034701,
+  "by_node": [
+   {
+    "node": "planner",
+    "cost_usd": 0.000306
+   },
+   {
+    "node": "defense_analyst",
+    "cost_usd": 0.006184
+   },
+   {
+    "node": "injury_analyst",
+    "cost_usd": 0.005343
+   },
+   {
+    "node": "offense_analyst",
+    "cost_usd": 0.007647
+   },
+   {
+    "node": "special_teams_analyst",
+    "cost_usd": 0.004784
+   },
+   {
+    "node": "matchup_analyst",
+    "cost_usd": 0.005906
+   },
+   {
+    "node": "editor",
+    "cost_usd": 0.004531
+   }
+  ]
+ }
+}

@@ -1,0 +1,8419 @@
+{
+ "config": "full_st",
+ "repeat": 1,
+ "created_at": "2027-01-02T00:41:12+00:00",
+ "models": {
+  "planner": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "offense_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "defense_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "injury_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "matchup_analyst": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  },
+  "fact_checker": {
+   "model": "claude-haiku-5-5",
+   "effort": "low"
+  },
+  "editor": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  },
+  "single_agent": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium"
+  }
+ },
+ "max_revision_loops": 2,
+ "request": {
+  "team": "DET",
+  "opponent": "CHI",
+  "season": 2026,
+  "week": 17,
+  "home": "CHI",
+  "through_week": 16
+ },
+ "plan": {
+  "offense_focus": [
+   "Does CHI's pass rate over expected on early downs (1st and 2nd down) suggest they will lean on the run or the pass against DET's defense?",
+   "How do CHI's EPA and success rate split between pass and run plays, and which play type should DET expect to carry the offense?",
+   "Where does CHI attack by depth of target and target share, and do their explosive plays come more often on deep throws or after play action?",
+   "How often does CHI use play action, motion, screens, and RPOs, and which of these produces their best success rate?",
+   "Does CHI convert third downs and score in the red zone at rates that make DET's stops on those downs critical?"
+  ],
+  "defense_focus": [
+   "How does CHI's defense rank on EPA allowed and success rate allowed against the run versus the pass?",
+   "Which run directions does CHI's defense give up the most yards on, and how does its box count (defenders in the box) change on early downs?",
+   "How often does CHI blitz, and does its sack plus QB hit rate (pressure proxy) rise enough to threaten DET's quarterback on passing downs?",
+   "Does CHI allow explosive plays at a high rate on deep targets, and how does DET's depth-of-target profile line up with that weakness?",
+   "Where does CHI's defense rank in third-down stops and red-zone touchdowns allowed, and which DET offensive situations match those weaknesses?"
+  ],
+  "injury_focus": [
+   "Which CHI starters on the offensive line, at receiver, and at running back are on the latest injury report or have reduced snap shares, and how would their absence shift CHI's target and rush shares?",
+   "Which CHI defensive starters (pass rushers, linebackers, or secondary) are limited, and how would their absence change CHI's blitz rate, box count, and pressure proxy?",
+   "Is DET's quarterback, receiving core, or key defensive player limited this week, and how would that change DET's target share distribution or run-defense plan against CHI?",
+   "Which CHI players with high target or rush shares are listed as questionable, and what backup would absorb those touches based on recent snap shares?"
+  ]
+ },
+ "draft": {
+  "defense_analyst": {
+   "role": "defense_analyst",
+   "prose": "CHI's defense is efficient against both phases but leaks in the red zone. Against the run it allows -0.03 EPA per play [dc1] on 310 plays [dc2] with a 40.3% success rate [dc3]. Against the pass it allows -0.02 EPA per play [dc4] on 550 dropbacks [dc5] and a 41.3% success rate [dc6], ranking 7th in success allowed across all plays [dc7]. Third-down defense is the best in the league at 30.3% conversions allowed [dc8] on 175 plays [dc9], ranked 1st [dc10]. Red-zone defense is softer: 54.5% of red-zone drives end in a touchdown [dc11] on a small sample of 44 drives [dc12], ranked 8th [dc13]. Box counts average 6.7 on run plays [dc14] and 6.2 on pass plays [dc15]. CHI sends five or more rushers on 31.6% of dropbacks [dc16], averaging 4.4 rushers [dc17], and its pressure proxy is 16.4% [dc18]. That blitz volume is a real threat on passing downs, so DET should keep quick throws and a back in protection ready. CHI allows explosives on 9.3% of pass plays [dc19], and DET's offense produces them on 9.0% of pass plays [dc20] over 532 plays [dc21]. Expect the explosive game to be the main route to beating CHI's efficient but blitz-heavy front, and keep the red-zone plan built around short-yardage reps.",
+   "claims": [
+    {
+     "claim_id": "dc1",
+     "text": "CHI defense EPA per run play allowed",
+     "stated_value": -0.03,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc2",
+     "text": "Sample size: CHI defense run plays",
+     "stated_value": 310.0,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc3",
+     "text": "CHI defense run success rate allowed (EPA>0)",
+     "stated_value": 40.3,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc4",
+     "text": "CHI defense EPA per pass play allowed",
+     "stated_value": -0.02,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc5",
+     "text": "Sample size: CHI defense pass plays (dropbacks)",
+     "stated_value": 550.0,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc6",
+     "text": "CHI defense pass success rate allowed (EPA>0)",
+     "stated_value": 41.3,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc7",
+     "text": "CHI defense overall success rate allowed, league rank (all plays)",
+     "stated_value": 7.0,
+     "tool_call_id": "d21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc8",
+     "text": "CHI defense third-down conversion rate allowed",
+     "stated_value": 30.3,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc9",
+     "text": "Sample size: CHI defense third-down plays",
+     "stated_value": 175.0,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc10",
+     "text": "CHI defense third-down conversion allowed, league rank (1 = best)",
+     "stated_value": 1.0,
+     "tool_call_id": "d22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc11",
+     "text": "CHI defense red-zone drives ending in touchdown allowed",
+     "stated_value": 54.5,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc12",
+     "text": "Sample size: CHI defense red-zone drives",
+     "stated_value": 44.0,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc13",
+     "text": "CHI defense red-zone TD rate allowed, league rank (1 = best)",
+     "stated_value": 8.0,
+     "tool_call_id": "d23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc14",
+     "text": "CHI defense average defenders in the box on run plays",
+     "stated_value": 6.7,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc15",
+     "text": "CHI defense average defenders in the box on pass plays",
+     "stated_value": 6.2,
+     "tool_call_id": "d6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc16",
+     "text": "CHI defense blitz rate (share of dropbacks with 5+ rushers)",
+     "stated_value": 31.6,
+     "tool_call_id": "d7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc17",
+     "text": "CHI defense average pass rushers per dropback",
+     "stated_value": 4.4,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc18",
+     "text": "CHI defense pressure proxy rate (sacks plus QB hits per dropback)",
+     "stated_value": 16.4,
+     "tool_call_id": "d8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc19",
+     "text": "CHI defense explosive pass play rate allowed (20+ yards)",
+     "stated_value": 9.3,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc20",
+     "text": "DET offense explosive pass play rate (20+ yards)",
+     "stated_value": 9.0,
+     "tool_call_id": "d27",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc21",
+     "text": "Sample size: DET offense pass plays",
+     "stated_value": 532.0,
+     "tool_call_id": "d27",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "injury_analyst": {
+   "role": "injury_analyst",
+   "prose": "CHI's week 16 report lists four players Out: LB Buddy Johnson (hamstring) [ic1], CB Clark Phillips III (knee) [ic2], S Elijah Hicks (toe) [ic3] and CB Kyler Gordon (hamstring) [ic4]. S Coby Bryant and S Dillon Thieneman are Questionable [ic5], and RB Zavier Scott is Questionable with a thumb injury [ic6]. Scott is not among CHI's top rushers, which are led by D'Andre Swift at 50.9% of team rushes [ic7] over 426 rushes [ic8], with Kyle Monangai at 30.8% [ic9]. DET's week 16 report lists WR Amon-Ra St. Brown as Questionable with rib soreness [ic10]. He commands 29.2% of team targets [ic11] over 483 targets [ic12]. Without him, the volume would shift toward Jameson Williams (19.0%) [ic13] and Sam LaPorta (18.0%) [ic14]. RB Isiah Pacheco is also Questionable with an ankle issue [ic15], and he holds only 3.6% of DET rushes [ic16] over 417 rushes [ic17], so his absence changes little in the run game. Two DET tackles, Blake Miller and Giovanni Manu, are listed Out [ic18].",
+   "claims": [
+    {
+     "claim_id": "ic1",
+     "text": "CHI injury report, Buddy Johnson (LB, hamstring) status, from week 16 report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic2",
+     "text": "CHI injury report, Clark Phillips III (CB, knee) status, from week 16 report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic3",
+     "text": "CHI injury report, Elijah Hicks (S, toe) status, from week 16 report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic4",
+     "text": "CHI injury report, Kyler Gordon (CB, hamstring) status, from week 16 report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic5",
+     "text": "CHI injury report, Coby Bryant and Dillon Thieneman (S) status, from week 16 report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic6",
+     "text": "CHI injury report, Zavier Scott (RB, thumb) status, from week 16 report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic7",
+     "text": "CHI team rush share of D'Andre Swift, team rush leader",
+     "stated_value": 50.9,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic8",
+     "text": "CHI team rush total sample, rush leaders",
+     "stated_value": 426.0,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic9",
+     "text": "CHI team rush share of Kyle Monangai",
+     "stated_value": 30.8,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic10",
+     "text": "DET injury report, Amon-Ra St. Brown (WR, ribs) status, from week 16 report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic11",
+     "text": "DET team target share of Amon-Ra St. Brown",
+     "stated_value": 29.2,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic12",
+     "text": "DET team target total sample, target leaders",
+     "stated_value": 483.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic13",
+     "text": "DET team target share of Jameson Williams",
+     "stated_value": 19.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic14",
+     "text": "DET team target share of Sam LaPorta",
+     "stated_value": 18.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic15",
+     "text": "DET injury report, Isiah Pacheco (RB, ankle) status, from week 16 report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic16",
+     "text": "DET team rush share of Isiah Pacheco",
+     "stated_value": 3.6,
+     "tool_call_id": "i4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic17",
+     "text": "DET team rush total sample for Isiah Pacheco share",
+     "stated_value": 417.0,
+     "tool_call_id": "i4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic18",
+     "text": "DET injury report, Blake Miller and Giovanni Manu (tackles) status, from week 16 report",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "offense_analyst": {
+   "role": "offense_analyst",
+   "prose": "CHI is not leaning on the run on early downs. Its pass rate over expected there is 0.26 percentage points [oc1] over 763 early-down plays [oc2], so DET should expect the pass as the default. The passing game carries the offense: pass EPA is 0.08 per play [oc3] over 570 pass plays [oc4], against 0.01 per run play [oc5]. Pass success is 48.4% [oc6] versus 41.5% on runs [oc7]. Expect DET to face a pass-first offense.\n\nThe targets concentrate on Luther Burden III at 21.3% [oc8] and Rome Odunze at 18.3% [oc9]. Average depth of target is 8.1 yards [oc10], so the core of the passing game is short-to-intermediate. Explosive plays come on 9.6% of pass plays [oc11]. The data does not split those explosives between deep throws and play action, so DET should account for both. Play action is used on 33.2% of dropbacks [oc12], motion on 52.9% of plays [oc13], screens on 10.5% of dropbacks [oc14] and RPOs on 4.5% of plays [oc15]. Motion is the most frequent pre-snap tool, but the data gives no success split for these features.\n\nCHI converts 43.9% of third downs [oc16] on 205 attempts [oc17] and scores touchdowns on 62.3% of red-zone drives [oc18] over 53 drives [oc19]. DET allows conversions on 41.3% of third downs [oc20] and touchdowns on 68.1% of red-zone trips [oc21]. Third-down and red-zone stops are where this game turns.",
+   "claims": [
+    {
+     "claim_id": "oc1",
+     "text": "CHI offense pass rate over expected on early downs (1st and 2nd), percentage points",
+     "stated_value": 0.26,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc2",
+     "text": "Sample size for CHI early-down pass rate over expected",
+     "stated_value": 763.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc3",
+     "text": "CHI offense EPA per pass play",
+     "stated_value": 0.08,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc4",
+     "text": "Sample size of CHI pass plays for EPA",
+     "stated_value": 570.0,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc5",
+     "text": "CHI offense EPA per run play",
+     "stated_value": 0.01,
+     "tool_call_id": "o3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc6",
+     "text": "CHI offense pass play success rate, percent",
+     "stated_value": 48.4,
+     "tool_call_id": "o4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc7",
+     "text": "CHI offense run play success rate, percent",
+     "stated_value": 41.5,
+     "tool_call_id": "o5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc8",
+     "text": "Luther Burden III share of CHI targets, percent",
+     "stated_value": 21.3,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc9",
+     "text": "Rome Odunze share of CHI targets, percent",
+     "stated_value": 18.3,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc10",
+     "text": "CHI offense average depth of target, yards",
+     "stated_value": 8.1,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc11",
+     "text": "CHI offense explosive pass play rate (20+ yards), percent",
+     "stated_value": 9.6,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc12",
+     "text": "CHI play action share of dropbacks, percent",
+     "stated_value": 33.2,
+     "tool_call_id": "o9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc13",
+     "text": "CHI pre-snap motion share of scrimmage plays, percent",
+     "stated_value": 52.9,
+     "tool_call_id": "o10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc14",
+     "text": "CHI screen share of dropbacks, percent",
+     "stated_value": 10.5,
+     "tool_call_id": "o11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc15",
+     "text": "CHI RPO share of scrimmage plays, percent",
+     "stated_value": 4.5,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc16",
+     "text": "CHI offense third-down conversion rate, percent",
+     "stated_value": 43.9,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc17",
+     "text": "Sample size of CHI third-down plays",
+     "stated_value": 205.0,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc18",
+     "text": "CHI offense red-zone drive touchdown rate, percent",
+     "stated_value": 62.3,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc19",
+     "text": "Sample size of CHI red-zone drives",
+     "stated_value": 53.0,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc20",
+     "text": "DET defense third-down conversion rate allowed, percent",
+     "stated_value": 41.3,
+     "tool_call_id": "o15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc21",
+     "text": "DET defense red-zone drive touchdown rate allowed, percent",
+     "stated_value": 68.1,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "special_teams_analyst": {
+   "role": "special_teams_analyst",
+   "prose": "Cairo Santos has handled every Chicago field goal and extra point this season, so there is no kicker change to prepare for. He has made 23 [kc1] of 29 [kc2] field goal tries (79.3% [kc3]) with a long make of 58.0 [kc4] yards, but he is only 50.0% [kc5] on 50-plus tries over 6 [kc6] attempts, so a long Chicago try late is a real decision point. Chicago punts net 42.3 [kc7] yards on 48 [kc8] punts, with 47.9% [kc9] landing inside the 20, and kickoffs are touchbacks just 17.6% [kc10] of the time on 85 [kc11] kicks, so expect returns. Chicago's returners average 24.3 [kc12] yards on 51 [kc13] kickoff returns and 6.0 [kc14] yards on 43 [kc15] punt returns. Detroit's punt coverage allows only 2.2 [kc16] yards on 37 [kc17] returns, so punting is a clean field-position edge for us. Chicago's special-teams EPA is 0.09 [kc18] per play over 396 [kc19] plays against Detroit's 0.06 [kc20] over 408 [kc21]. Detroit is 66.7% [kc22] from 50-plus on 6 [kc23] tries, so keep long-kick decisions tied to the kick distance and score.",
+   "claims": [
+    {
+     "claim_id": "kc1",
+     "text": "CHI field goals made by Cairo Santos, all distances, season",
+     "stated_value": 23.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc2",
+     "text": "CHI field goal attempts by Cairo Santos, all distances, season",
+     "stated_value": 29.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc3",
+     "text": "CHI field goal accuracy, all distances, offense kicking",
+     "stated_value": 79.3,
+     "tool_call_id": "k1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc4",
+     "text": "CHI longest made field goal by Cairo Santos, yards",
+     "stated_value": 58.0,
+     "tool_call_id": "k3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc5",
+     "text": "CHI field goal accuracy on 50-plus yard attempts",
+     "stated_value": 50.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc6",
+     "text": "CHI 50-plus yard field goal attempts",
+     "stated_value": 6.0,
+     "tool_call_id": "k2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc7",
+     "text": "CHI punting net average, yards per punt",
+     "stated_value": 42.3,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc8",
+     "text": "CHI punts, season",
+     "stated_value": 48.0,
+     "tool_call_id": "k4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc9",
+     "text": "CHI punt inside-the-20 rate",
+     "stated_value": 47.9,
+     "tool_call_id": "k5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc10",
+     "text": "CHI kickoff touchback rate",
+     "stated_value": 17.6,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc11",
+     "text": "CHI kickoffs, season",
+     "stated_value": 85.0,
+     "tool_call_id": "k6",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc12",
+     "text": "CHI kickoff return average by its return unit, yards per return",
+     "stated_value": 24.3,
+     "tool_call_id": "k7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc13",
+     "text": "CHI kickoff returns, season",
+     "stated_value": 51.0,
+     "tool_call_id": "k7",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc14",
+     "text": "CHI punt return average by its return unit, yards per return",
+     "stated_value": 6.0,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc15",
+     "text": "CHI punt returns, season",
+     "stated_value": 43.0,
+     "tool_call_id": "k8",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc16",
+     "text": "DET punt coverage yards allowed per return",
+     "stated_value": 2.2,
+     "tool_call_id": "k12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc17",
+     "text": "DET punt returns allowed by coverage unit, season",
+     "stated_value": 37.0,
+     "tool_call_id": "k12",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc18",
+     "text": "CHI special-teams EPA per play, offense side",
+     "stated_value": 0.09,
+     "tool_call_id": "k9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc19",
+     "text": "CHI special-teams plays, season",
+     "stated_value": 396.0,
+     "tool_call_id": "k9",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc20",
+     "text": "DET special-teams EPA per play",
+     "stated_value": 0.06,
+     "tool_call_id": "k10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc21",
+     "text": "DET special-teams plays, season",
+     "stated_value": 408.0,
+     "tool_call_id": "k10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc22",
+     "text": "DET field goal accuracy on 50-plus yard attempts",
+     "stated_value": 66.7,
+     "tool_call_id": "k11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc23",
+     "text": "DET 50-plus yard field goal attempts",
+     "stated_value": 6.0,
+     "tool_call_id": "k11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "matchup_analyst": {
+   "role": "matchup_analyst",
+   "prose": "Matchup one is CHI's pass game against DET's coverage. Chicago leans pass on early downs, running 0.26 percentage points over expected [mc1] on 763 early-down plays [mc2], with pass EPA of 0.08 per play [mc3]. Luther Burden III takes 21.3% of targets [mc4] and Rome Odunze 18.3% [mc5], and play action comes on 33.2% of dropbacks [mc6]. DET should keep its linebackers disciplined against play-action fakes and take away the short-to-intermediate throws these two live on. Matchup two is third downs and the red zone. CHI converts 43.9% of third downs [mc7] and scores on 62.3% of red-zone drives [mc8], while DET allows touchdowns on 68.1% of red-zone trips [mc9]. Build goal-to-go calls around short-yardage looks and make third-down stops the priority. Matchup three is CHI's blitz against DET's protection. CHI sends five or more rushers on 31.6% of dropbacks [mc10] with a 16.4% pressure proxy [mc11]. DET should max-protect with a back and quick game on passing downs, and look for shots off play action, since its offense produces explosives on 9.0% of pass plays [mc12]. Matchup four is Amon-Ra St. Brown's status. He is questionable and commands 29.2% of DET targets [mc13]. If he sits, Jameson Williams at 19.0% [mc14] and Sam LaPorta at 18.0% [mc15] absorb the volume, and the passing plan has to be built around them.",
+   "claims": [
+    {
+     "claim_id": "mc1",
+     "text": "CHI offense pass rate over expected on early downs (1st and 2nd), percentage points",
+     "stated_value": 0.26,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc2",
+     "text": "Sample size: CHI early-down plays for pass rate over expected",
+     "stated_value": 763.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc3",
+     "text": "CHI offense EPA per pass play",
+     "stated_value": 0.08,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc4",
+     "text": "Luther Burden III share of CHI targets, percent",
+     "stated_value": 21.3,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc5",
+     "text": "Rome Odunze share of CHI targets, percent",
+     "stated_value": 18.3,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc6",
+     "text": "CHI play action share of dropbacks, percent",
+     "stated_value": 33.2,
+     "tool_call_id": "o9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc7",
+     "text": "CHI offense third-down conversion rate, percent",
+     "stated_value": 43.9,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc8",
+     "text": "CHI offense red-zone drive touchdown rate, percent",
+     "stated_value": 62.3,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc9",
+     "text": "DET defense red-zone drive touchdown rate allowed, percent",
+     "stated_value": 68.1,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc10",
+     "text": "CHI defense blitz rate (share of dropbacks with 5+ rushers), percent",
+     "stated_value": 31.6,
+     "tool_call_id": "d7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc11",
+     "text": "CHI defense pressure proxy rate (sacks plus QB hits per dropback), percent",
+     "stated_value": 16.4,
+     "tool_call_id": "d8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc12",
+     "text": "DET offense explosive pass play rate (20+ yards), percent",
+     "stated_value": 9.0,
+     "tool_call_id": "d27",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc13",
+     "text": "DET team target share of Amon-Ra St. Brown, percent",
+     "stated_value": 29.2,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc14",
+     "text": "DET team target share of Jameson Williams, percent",
+     "stated_value": 19.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc15",
+     "text": "DET team target share of Sam LaPorta, percent",
+     "stated_value": 18.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  }
+ },
+ "sections": {
+  "defense_analyst": {
+   "role": "defense_analyst",
+   "prose": "CHI's defense is efficient against both phases but leaks in the red zone. Against the run it allows -0.03 EPA per play [dc1] on 310 plays [dc2] with a 40.3% success rate [dc3]. Against the pass it allows -0.02 EPA per play [dc4] on 550 dropbacks [dc5] and a 41.3% success rate [dc6], ranking 7th in success allowed across all plays [dc7]. Third-down defense is the best in the league at 30.3% conversions allowed [dc8] on 175 plays [dc9], ranked 1st [dc10]. Red-zone defense is softer: 54.5% of red-zone drives end in a touchdown [dc11] on a small sample of 44 drives [dc12], ranked 8th [dc13]. Box counts average 6.7 on run plays [dc14] and 6.2 on pass plays [dc15]. CHI sends five or more rushers on 31.6% of dropbacks [dc16], averaging 4.4 rushers [dc17], and its pressure proxy is 16.4% [dc18]. That blitz volume is a real threat on passing downs, so DET should keep quick throws and a back in protection ready. CHI allows explosives on 9.3% of pass plays [dc19], and DET's offense produces them on 9.0% of pass plays [dc20] over 532 plays [dc21]. Expect the explosive game to be the main route to beating CHI's efficient but blitz-heavy front, and keep the red-zone plan built around short-yardage reps.",
+   "claims": [
+    {
+     "claim_id": "dc1",
+     "text": "CHI defense EPA per run play allowed",
+     "stated_value": -0.03,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc2",
+     "text": "Sample size: CHI defense run plays",
+     "stated_value": 310.0,
+     "tool_call_id": "d1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc3",
+     "text": "CHI defense run success rate allowed (EPA>0)",
+     "stated_value": 40.3,
+     "tool_call_id": "d3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc4",
+     "text": "CHI defense EPA per pass play allowed",
+     "stated_value": -0.02,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc5",
+     "text": "Sample size: CHI defense pass plays (dropbacks)",
+     "stated_value": 550.0,
+     "tool_call_id": "d2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc6",
+     "text": "CHI defense pass success rate allowed (EPA>0)",
+     "stated_value": 41.3,
+     "tool_call_id": "d4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc7",
+     "text": "CHI defense overall success rate allowed, league rank (all plays)",
+     "stated_value": 7.0,
+     "tool_call_id": "d21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc8",
+     "text": "CHI defense third-down conversion rate allowed",
+     "stated_value": 30.3,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc9",
+     "text": "Sample size: CHI defense third-down plays",
+     "stated_value": 175.0,
+     "tool_call_id": "d10",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc10",
+     "text": "CHI defense third-down conversion allowed, league rank (1 = best)",
+     "stated_value": 1.0,
+     "tool_call_id": "d22",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc11",
+     "text": "CHI defense red-zone drives ending in touchdown allowed",
+     "stated_value": 54.5,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc12",
+     "text": "Sample size: CHI defense red-zone drives",
+     "stated_value": 44.0,
+     "tool_call_id": "d11",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "dc13",
+     "text": "CHI defense red-zone TD rate allowed, league rank (1 = best)",
+     "stated_value": 8.0,
+     "tool_call_id": "d23",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc14",
+     "text": "CHI defense average defenders in the box on run plays",
+     "stated_value": 6.7,
+     "tool_call_id": "d5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc15",
+     "text": "CHI defense average defenders in the box on pass plays",
+     "stated_value": 6.2,
+     "tool_call_id": "d6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc16",
+     "text": "CHI defense blitz rate (share of dropbacks with 5+ rushers)",
+     "stated_value": 31.6,
+     "tool_call_id": "d7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc17",
+     "text": "CHI defense average pass rushers per dropback",
+     "stated_value": 4.4,
+     "tool_call_id": "d12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc18",
+     "text": "CHI defense pressure proxy rate (sacks plus QB hits per dropback)",
+     "stated_value": 16.4,
+     "tool_call_id": "d8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc19",
+     "text": "CHI defense explosive pass play rate allowed (20+ yards)",
+     "stated_value": 9.3,
+     "tool_call_id": "d9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc20",
+     "text": "DET offense explosive pass play rate (20+ yards)",
+     "stated_value": 9.0,
+     "tool_call_id": "d27",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "dc21",
+     "text": "Sample size: DET offense pass plays",
+     "stated_value": 532.0,
+     "tool_call_id": "d27",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "injury_analyst": {
+   "role": "injury_analyst",
+   "prose": "CHI's week 16 report lists four players Out: LB Buddy Johnson (hamstring) [ic1], CB Clark Phillips III (knee) [ic2], S Elijah Hicks (toe) [ic3] and CB Kyler Gordon (hamstring) [ic4]. S Coby Bryant and S Dillon Thieneman are Questionable [ic5], and RB Zavier Scott is Questionable with a thumb injury [ic6]. Scott is not among CHI's top rushers, which are led by D'Andre Swift at 50.9% of team rushes [ic7] over 426 rushes [ic8], with Kyle Monangai at 30.8% [ic9]. DET's week 16 report lists WR Amon-Ra St. Brown as Questionable with rib soreness [ic10]. He commands 29.2% of team targets [ic11] over 483 targets [ic12]. Without him, the volume would shift toward Jameson Williams (19.0%) [ic13] and Sam LaPorta (18.0%) [ic14]. RB Isiah Pacheco is also Questionable with an ankle issue [ic15], and he holds only 3.6% of DET rushes [ic16] over 417 rushes [ic17], so his absence changes little in the run game. Two DET tackles, Blake Miller and Giovanni Manu, are listed Out [ic18].",
+   "claims": [
+    {
+     "claim_id": "ic1",
+     "text": "CHI injury report, Buddy Johnson (LB, hamstring) status, from week 16 report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic2",
+     "text": "CHI injury report, Clark Phillips III (CB, knee) status, from week 16 report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic3",
+     "text": "CHI injury report, Elijah Hicks (S, toe) status, from week 16 report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic4",
+     "text": "CHI injury report, Kyler Gordon (CB, hamstring) status, from week 16 report",
+     "stated_value": "Out",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic5",
+     "text": "CHI injury report, Coby Bryant and Dillon Thieneman (S) status, from week 16 report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic6",
+     "text": "CHI injury report, Zavier Scott (RB, thumb) status, from week 16 report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic7",
+     "text": "CHI team rush share of D'Andre Swift, team rush leader",
+     "stated_value": 50.9,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic8",
+     "text": "CHI team rush total sample, rush leaders",
+     "stated_value": 426.0,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic9",
+     "text": "CHI team rush share of Kyle Monangai",
+     "stated_value": 30.8,
+     "tool_call_id": "i5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic10",
+     "text": "DET injury report, Amon-Ra St. Brown (WR, ribs) status, from week 16 report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic11",
+     "text": "DET team target share of Amon-Ra St. Brown",
+     "stated_value": 29.2,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic12",
+     "text": "DET team target total sample, target leaders",
+     "stated_value": 483.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic13",
+     "text": "DET team target share of Jameson Williams",
+     "stated_value": 19.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic14",
+     "text": "DET team target share of Sam LaPorta",
+     "stated_value": 18.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic15",
+     "text": "DET injury report, Isiah Pacheco (RB, ankle) status, from week 16 report",
+     "stated_value": "Questionable",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic16",
+     "text": "DET team rush share of Isiah Pacheco",
+     "stated_value": 3.6,
+     "tool_call_id": "i4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "ic17",
+     "text": "DET team rush total sample for Isiah Pacheco share",
+     "stated_value": 417.0,
+     "tool_call_id": "i4",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "ic18",
+     "text": "DET injury report, Blake Miller and Giovanni Manu (tackles) status, from week 16 report",
+     "stated_value": "Out",
+     "tool_call_id": "i2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "offense_analyst": {
+   "role": "offense_analyst",
+   "prose": "CHI is not leaning on the run on early downs. Its pass rate over expected there is 0.26 percentage points [oc1] over 763 early-down plays [oc2], so DET should expect the pass as the default. The passing game carries the offense: pass EPA is 0.08 per play [oc3] over 570 pass plays [oc4], against 0.01 per run play [oc5]. Pass success is 48.4% [oc6] versus 41.5% on runs [oc7]. Expect DET to face a pass-first offense.\n\nThe targets concentrate on Luther Burden III at 21.3% [oc8] and Rome Odunze at 18.3% [oc9]. Average depth of target is 8.1 yards [oc10], so the core of the passing game is short-to-intermediate. Explosive plays come on 9.6% of pass plays [oc11]. The data does not split those explosives between deep throws and play action, so DET should account for both. Play action is used on 33.2% of dropbacks [oc12], motion on 52.9% of plays [oc13], screens on 10.5% of dropbacks [oc14] and RPOs on 4.5% of plays [oc15]. Motion is the most frequent pre-snap tool, but the data gives no success split for these features.\n\nCHI converts 43.9% of third downs [oc16] on 205 attempts [oc17] and scores touchdowns on 62.3% of red-zone drives [oc18] over 53 drives [oc19]. DET allows conversions on 41.3% of third downs [oc20] and touchdowns on 68.1% of red-zone trips [oc21]. Third-down and red-zone stops are where this game turns.",
+   "claims": [
+    {
+     "claim_id": "oc1",
+     "text": "CHI offense pass rate over expected on early downs (1st and 2nd), percentage points",
+     "stated_value": 0.26,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc2",
+     "text": "Sample size for CHI early-down pass rate over expected",
+     "stated_value": 763.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc3",
+     "text": "CHI offense EPA per pass play",
+     "stated_value": 0.08,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc4",
+     "text": "Sample size of CHI pass plays for EPA",
+     "stated_value": 570.0,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc5",
+     "text": "CHI offense EPA per run play",
+     "stated_value": 0.01,
+     "tool_call_id": "o3",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc6",
+     "text": "CHI offense pass play success rate, percent",
+     "stated_value": 48.4,
+     "tool_call_id": "o4",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc7",
+     "text": "CHI offense run play success rate, percent",
+     "stated_value": 41.5,
+     "tool_call_id": "o5",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc8",
+     "text": "Luther Burden III share of CHI targets, percent",
+     "stated_value": 21.3,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc9",
+     "text": "Rome Odunze share of CHI targets, percent",
+     "stated_value": 18.3,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc10",
+     "text": "CHI offense average depth of target, yards",
+     "stated_value": 8.1,
+     "tool_call_id": "o6",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc11",
+     "text": "CHI offense explosive pass play rate (20+ yards), percent",
+     "stated_value": 9.6,
+     "tool_call_id": "o8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc12",
+     "text": "CHI play action share of dropbacks, percent",
+     "stated_value": 33.2,
+     "tool_call_id": "o9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc13",
+     "text": "CHI pre-snap motion share of scrimmage plays, percent",
+     "stated_value": 52.9,
+     "tool_call_id": "o10",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc14",
+     "text": "CHI screen share of dropbacks, percent",
+     "stated_value": 10.5,
+     "tool_call_id": "o11",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc15",
+     "text": "CHI RPO share of scrimmage plays, percent",
+     "stated_value": 4.5,
+     "tool_call_id": "o12",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc16",
+     "text": "CHI offense third-down conversion rate, percent",
+     "stated_value": 43.9,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc17",
+     "text": "Sample size of CHI third-down plays",
+     "stated_value": 205.0,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc18",
+     "text": "CHI offense red-zone drive touchdown rate, percent",
+     "stated_value": 62.3,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc19",
+     "text": "Sample size of CHI red-zone drives",
+     "stated_value": 53.0,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "oc20",
+     "text": "DET defense third-down conversion rate allowed, percent",
+     "stated_value": 41.3,
+     "tool_call_id": "o15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "oc21",
+     "text": "DET defense red-zone drive touchdown rate allowed, percent",
+     "stated_value": 68.1,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  },
+  "special_teams_analyst": {
+   "role": "special_teams_analyst",
+   "prose": "Cairo Santos has handled every Chicago field goal and extra point, so there is no kicker change to prepare for. He has made 23 [kc1] of 29 [kc2] tries (79.3% [kc3]) with a long make of 58.0 [kc4] yards, but he is only 50.0% [kc5] on 50-plus tries over 6 [kc6] attempts, so a long Chicago try late is a real decision point. Chicago punts net 42.3 [kc7] yards on 48 [kc8] punts, with 47.9% [kc9] landing inside the 20, so field position will be earned by Detroit's coverage. Kickoffs are touchbacks just 17.6% [kc10] of the time on 85 [kc11] kicks, and Chicago's return unit averages 24.3 [kc12] yards on 51 [kc13] kickoff returns, so keep kickoffs in play only when the hang time and placement are right. Detroit's punt coverage allows 2.2 [kc14] yards on 37 [kc15] punt returns, while Chicago's punt returners average 6.0 [kc16] yards on 43 [kc17] returns. Detroit is 66.7% [kc18] from 50-plus on 6 [kc19] tries, so keep long-kick decisions tied to distance and score.",
+   "claims": [
+    {
+     "claim_id": "kc1",
+     "text": "CHI field goals made by Cairo Santos, all distances, season",
+     "stated_value": 23.0,
+     "tool_call_id": "k15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc2",
+     "text": "CHI field goal attempts by Cairo Santos, all distances, season",
+     "stated_value": 29.0,
+     "tool_call_id": "k15",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc3",
+     "text": "CHI field goal accuracy, all distances, offense kicking, season",
+     "stated_value": 79.3,
+     "tool_call_id": "k13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc4",
+     "text": "CHI longest made field goal by Cairo Santos, yards",
+     "stated_value": 58.0,
+     "tool_call_id": "k15",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc5",
+     "text": "CHI field goal accuracy on 50-plus yard attempts, season",
+     "stated_value": 50.0,
+     "tool_call_id": "k14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc6",
+     "text": "CHI 50-plus yard field goal attempts, season",
+     "stated_value": 6.0,
+     "tool_call_id": "k14",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc7",
+     "text": "CHI punting net average, yards per punt, season",
+     "stated_value": 42.3,
+     "tool_call_id": "k16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc8",
+     "text": "CHI punts counted in the net average, season",
+     "stated_value": 48.0,
+     "tool_call_id": "k16",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc9",
+     "text": "CHI punt inside-the-20 rate, season",
+     "stated_value": 47.9,
+     "tool_call_id": "k17",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc10",
+     "text": "CHI kickoff touchback rate, season",
+     "stated_value": 17.6,
+     "tool_call_id": "k18",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc11",
+     "text": "CHI kickoffs, season",
+     "stated_value": 85.0,
+     "tool_call_id": "k18",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc12",
+     "text": "CHI kickoff return average by its return unit, yards per return, season",
+     "stated_value": 24.3,
+     "tool_call_id": "k19",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc13",
+     "text": "CHI kickoff returns by its return unit, season",
+     "stated_value": 51.0,
+     "tool_call_id": "k19",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc14",
+     "text": "DET punt coverage yards allowed per punt return, season",
+     "stated_value": 2.2,
+     "tool_call_id": "k21",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc15",
+     "text": "DET punt returns allowed by coverage unit, season",
+     "stated_value": 37.0,
+     "tool_call_id": "k21",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc16",
+     "text": "CHI punt return average by its return unit, yards per return, season",
+     "stated_value": 6.0,
+     "tool_call_id": "k20",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc17",
+     "text": "CHI punt returns by its return unit, season",
+     "stated_value": 43.0,
+     "tool_call_id": "k20",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "kc18",
+     "text": "DET field goal accuracy on 50-plus yard attempts, season",
+     "stated_value": 66.7,
+     "tool_call_id": "k24",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "kc19",
+     "text": "DET 50-plus yard field goal attempts, season",
+     "stated_value": 6.0,
+     "tool_call_id": "k24",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    }
+   ],
+   "unsourced": []
+  },
+  "matchup_analyst": {
+   "role": "matchup_analyst",
+   "prose": "Matchup one is CHI's pass game against DET's coverage. Chicago leans pass on early downs, running 0.26 percentage points over expected [mc1] on 763 early-down plays [mc2], with pass EPA of 0.08 per play [mc3]. Luther Burden III takes 21.3% of targets [mc4] and Rome Odunze 18.3% [mc5], and play action comes on 33.2% of dropbacks [mc6]. DET should keep its linebackers disciplined against play-action fakes and take away the short-to-intermediate throws these two live on. Matchup two is third downs and the red zone. CHI converts 43.9% of third downs [mc7] and scores on 62.3% of red-zone drives [mc8], while DET allows touchdowns on 68.1% of red-zone trips [mc9]. Build goal-to-go calls around short-yardage looks and make third-down stops the priority. Matchup three is CHI's blitz against DET's protection. CHI sends five or more rushers on 31.6% of dropbacks [mc10] with a 16.4% pressure proxy [mc11]. DET should max-protect with a back and quick game on passing downs, and look for shots off play action, since its offense produces explosives on 9.0% of pass plays [mc12]. Matchup four is Amon-Ra St. Brown's status. He is questionable and commands 29.2% of DET targets [mc13]. If he sits, Jameson Williams at 19.0% [mc14] and Sam LaPorta at 18.0% [mc15] absorb the volume, and the passing plan has to be built around them.",
+   "claims": [
+    {
+     "claim_id": "mc1",
+     "text": "CHI offense pass rate over expected on early downs (1st and 2nd), percentage points",
+     "stated_value": 0.26,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc2",
+     "text": "Sample size: CHI early-down plays for pass rate over expected",
+     "stated_value": 763.0,
+     "tool_call_id": "o1",
+     "derived_from": null,
+     "op": null,
+     "measure": "n_plays"
+    },
+    {
+     "claim_id": "mc3",
+     "text": "CHI offense EPA per pass play",
+     "stated_value": 0.08,
+     "tool_call_id": "o2",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc4",
+     "text": "Luther Burden III share of CHI targets, percent",
+     "stated_value": 21.3,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc5",
+     "text": "Rome Odunze share of CHI targets, percent",
+     "stated_value": 18.3,
+     "tool_call_id": "o7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc6",
+     "text": "CHI play action share of dropbacks, percent",
+     "stated_value": 33.2,
+     "tool_call_id": "o9",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc7",
+     "text": "CHI offense third-down conversion rate, percent",
+     "stated_value": 43.9,
+     "tool_call_id": "o13",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc8",
+     "text": "CHI offense red-zone drive touchdown rate, percent",
+     "stated_value": 62.3,
+     "tool_call_id": "o14",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc9",
+     "text": "DET defense red-zone drive touchdown rate allowed, percent",
+     "stated_value": 68.1,
+     "tool_call_id": "o16",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc10",
+     "text": "CHI defense blitz rate (share of dropbacks with 5+ rushers), percent",
+     "stated_value": 31.6,
+     "tool_call_id": "d7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc11",
+     "text": "CHI defense pressure proxy rate (sacks plus QB hits per dropback), percent",
+     "stated_value": 16.4,
+     "tool_call_id": "d8",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc12",
+     "text": "DET offense explosive pass play rate (20+ yards), percent",
+     "stated_value": 9.0,
+     "tool_call_id": "d27",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc13",
+     "text": "DET team target share of Amon-Ra St. Brown, percent",
+     "stated_value": 29.2,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc14",
+     "text": "DET team target share of Jameson Williams, percent",
+     "stated_value": 19.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    },
+    {
+     "claim_id": "mc15",
+     "text": "DET team target share of Sam LaPorta, percent",
+     "stated_value": 18.0,
+     "tool_call_id": "i7",
+     "derived_from": null,
+     "op": null,
+     "measure": "value"
+    }
+   ],
+   "unsourced": []
+  }
+ },
+ "checks": [
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc21",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "defense_analyst",
+   "claim_id": "dc21",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "injury_analyst",
+   "claim_id": "ic18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc20",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc20",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc21",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "offense_analyst",
+   "claim_id": "oc21",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc16",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc16",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc17",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc17",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc18",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc18",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc19",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "special_teams_analyst",
+   "claim_id": "kc19",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc1",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc1",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc2",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc2",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc3",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc3",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc4",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc4",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc5",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc5",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc6",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc6",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc7",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc7",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc8",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc8",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc9",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc9",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc10",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc10",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc11",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc11",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc12",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc12",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc13",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc13",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc14",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc14",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc15",
+   "check": "value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "role": "matchup_analyst",
+   "claim_id": "mc15",
+   "check": "wording",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "check_log": [
+  {
+   "round": 1,
+   "role": "special_teams_analyst",
+   "claim_id": "kc8",
+   "check": "wording",
+   "detail": "the call is for net average, the text doesn't say so",
+   "text": "CHI punts, season",
+   "stated_value": 48.0
+  }
+ ],
+ "checks_run": 2,
+ "dropped": [],
+ "report": {
+  "title": "DET at CHI Week 17 Scouting Report: Detroit Lions at Chicago Bears",
+  "summary": "Chicago leans on a pass-first offense built around Luther Burden III and Rome Odunze, with explosives on 9.6% [oc11] of pass plays. Its defense is efficient and ranks 1st on third downs [dc10], but its red zone is softer. Detroit's game plan hinges on third downs, the red zone and protection against a blitz-heavy front. St. Brown's questionable status is the main injury question.",
+  "sections": [
+   {
+    "heading": "Opponent offense",
+    "body": "Chicago is not leaning on the run on early downs, with a pass rate over expected of 0.26 percentage points [oc1] over 763 early-down plays [oc2]. The passing game carries the offense: pass EPA is 0.08 per play [oc3] over 570 pass plays [oc4], against 0.01 per run play [oc5]. Targets concentrate on Luther Burden III at 21.3% [oc8] and Rome Odunze at 18.3% [oc9], with an average depth of target of 8.1 yards [oc10], so the core of the passing game is short-to-intermediate. Play action is used on 33.2% of dropbacks [oc12] and motion on 52.9% of plays [oc13]. Chicago converts 43.9% of third downs [oc16] on 205 attempts [oc17] and scores on 62.3% of red-zone drives [oc18] over 53 drives [oc19]."
+   },
+   {
+    "heading": "Opponent defense",
+    "body": "The Chicago defense is efficient against both phases but leaks in the red zone. Against the run it allows -0.03 EPA per play [dc1] on 310 plays [dc2], and against the pass -0.02 EPA per play [dc4] on 550 dropbacks [dc5], ranking 7th in success allowed overall [dc7]. Third-down defense is the best in the league at 30.3% conversions allowed [dc8] on 175 plays [dc9], ranked 1st [dc10]. Red-zone defense is softer, with 54.5% of drives ending in a touchdown [dc11] on 44 drives [dc12], ranked 8th [dc13]. It sends extra pressure on 31.6% of dropbacks [dc16], with a pressure proxy of 16.4% [dc18], so keep quick throws and a back in protection ready. Chicago allows explosives on 9.3% of pass plays [dc19], and Detroit produces them on 9.0% [dc20] over 532 plays [dc21]."
+   },
+   {
+    "heading": "Special teams",
+    "body": "Cairo Santos has handled every Chicago field goal and extra point, so there is no kicker change to prepare for. He has made 23 [kc1] of 29 [kc2] tries (79.3% [kc3]), but he is only 50.0% [kc5] on long tries over 6 [kc6] attempts, so a long Chicago try late is a real decision point. Chicago punts net 42.3 [kc7] yards on 48 [kc8] punts, with 47.9% [kc9] landing deep, so field position will be earned by Detroit's coverage. Kickoffs are touchbacks just 17.6% [kc10] of the time on 85 [kc11] kicks. Detroit is 66.7% [kc18] from long range over 6 [kc19] tries, so keep long-kick decisions tied to distance and score."
+   },
+   {
+    "heading": "Injuries and availability",
+    "body": "Chicago's latest report lists linebacker Buddy Johnson, cornerbacks Clark Phillips III and Kyler Gordon, and safety Elijah Hicks as Out. Safeties Coby Bryant and Dillon Thieneman are Questionable, and running back Zavier Scott is Questionable with a thumb injury. Scott is not among Chicago's top rushers, which are led by D'Andre Swift at 50.9% of team rushes [ic7] over 426 rushes [ic8], with Kyle Monangai at 30.8% [ic9]. Detroit's Amon-Ra St. Brown is Questionable with rib soreness and commands 29.2% of team targets [ic11] over 483 targets [ic12]. Blake Miller and Giovanni Manu are listed Out. Isiah Pacheco is Questionable with an ankle issue, but he holds only 3.6% of Detroit rushes [ic16] over 417 rushes [ic17]."
+   },
+   {
+    "heading": "Key matchups",
+    "body": "The pass game is the central matchup. Chicago runs 0.26 percentage points over expected [mc1] on 763 early-down plays [mc2] with pass EPA of 0.08 per play [mc3], and Burden and Odunze take 21.3% [mc4] and 18.3% [mc5] of targets, with play action on 33.2% of dropbacks [mc6]. Detroit should keep its linebackers disciplined against play-action fakes and take away the short-to-intermediate throws. Third downs and the red zone decide the game: Chicago converts 43.9% [mc7] and scores on 62.3% [mc8] of red-zone drives, while Detroit allows touchdowns on 68.1% of red-zone trips [mc9]. Chicago's blitz rate is 31.6% [mc10] with a 16.4% pressure proxy [mc11], so Detroit should max-protect with a back on passing downs and look for shots off play action, since its offense produces explosives on 9.0% of pass plays [mc12]. If St. Brown sits, Jameson Williams at 19.0% [mc14] and Sam LaPorta at 18.0% [mc15] absorb the volume, with St. Brown's 29.2% [mc13] share to redistribute."
+   }
+  ]
+ },
+ "number_checks": [
+  {
+   "mention": {
+    "text": "9.6%",
+    "value": 9.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 105,
+    "claim_id": "oc11",
+    "group": 1,
+    "group_ids": [
+     "oc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "1st",
+    "value": 1.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 167,
+    "claim_id": "dc10",
+    "group": 4,
+    "group_ids": [
+     "dc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.26",
+    "value": 0.26,
+    "kind": "number",
+    "decimals": 2,
+    "start": 468,
+    "claim_id": "oc1",
+    "group": 10,
+    "group_ids": [
+     "oc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "763",
+    "value": 763.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 502,
+    "claim_id": "oc2",
+    "group": 12,
+    "group_ids": [
+     "oc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.08",
+    "value": 0.08,
+    "kind": "number",
+    "decimals": 2,
+    "start": 580,
+    "claim_id": "oc3",
+    "group": 15,
+    "group_ids": [
+     "oc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "570",
+    "value": 570.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 605,
+    "claim_id": "oc4",
+    "group": 17,
+    "group_ids": [
+     "oc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.01",
+    "value": 0.01,
+    "kind": "number",
+    "decimals": 2,
+    "start": 635,
+    "claim_id": "oc5",
+    "group": 19,
+    "group_ids": [
+     "oc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "21.3%",
+    "value": 21.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 704,
+    "claim_id": "oc8",
+    "group": 22,
+    "group_ids": [
+     "oc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.3%",
+    "value": 18.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 735,
+    "claim_id": "oc9",
+    "group": 24,
+    "group_ids": [
+     "oc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "8.1",
+    "value": 8.1,
+    "kind": "number",
+    "decimals": 1,
+    "start": 783,
+    "claim_id": "oc10",
+    "group": 26,
+    "group_ids": [
+     "oc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "33.2%",
+    "value": 33.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 882,
+    "claim_id": "oc12",
+    "group": 29,
+    "group_ids": [
+     "oc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "52.9%",
+    "value": 52.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 922,
+    "claim_id": "oc13",
+    "group": 31,
+    "group_ids": [
+     "oc13"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "43.9%",
+    "value": 43.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 962,
+    "claim_id": "oc16",
+    "group": 34,
+    "group_ids": [
+     "oc16"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "205",
+    "value": 205.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 993,
+    "claim_id": "oc17",
+    "group": 36,
+    "group_ids": [
+     "oc17"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "62.3%",
+    "value": 62.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1027,
+    "claim_id": "oc18",
+    "group": 38,
+    "group_ids": [
+     "oc18"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "53",
+    "value": 53.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1064,
+    "claim_id": "oc19",
+    "group": 40,
+    "group_ids": [
+     "oc19"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.03",
+    "value": -0.03,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1189,
+    "claim_id": "dc1",
+    "group": 44,
+    "group_ids": [
+     "dc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "310",
+    "value": 310.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1217,
+    "claim_id": "dc2",
+    "group": 46,
+    "group_ids": [
+     "dc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "-0.02",
+    "value": -0.02,
+    "kind": "number",
+    "decimals": 2,
+    "start": 1255,
+    "claim_id": "dc4",
+    "group": 48,
+    "group_ids": [
+     "dc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "550",
+    "value": 550.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1283,
+    "claim_id": "dc5",
+    "group": 50,
+    "group_ids": [
+     "dc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "7th",
+    "value": 7.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 1312,
+    "claim_id": "dc7",
+    "group": 52,
+    "group_ids": [
+     "dc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "30.3%",
+    "value": 30.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1398,
+    "claim_id": "dc8",
+    "group": 55,
+    "group_ids": [
+     "dc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "175",
+    "value": 175.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1433,
+    "claim_id": "dc9",
+    "group": 57,
+    "group_ids": [
+     "dc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "1st",
+    "value": 1.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 1457,
+    "claim_id": "dc10",
+    "group": 59,
+    "group_ids": [
+     "dc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "54.5%",
+    "value": 54.5,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1502,
+    "claim_id": "dc11",
+    "group": 62,
+    "group_ids": [
+     "dc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "44",
+    "value": 44.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1550,
+    "claim_id": "dc12",
+    "group": 64,
+    "group_ids": [
+     "dc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "8th",
+    "value": 8.0,
+    "kind": "ordinal",
+    "decimals": 0,
+    "start": 1575,
+    "claim_id": "dc13",
+    "group": 66,
+    "group_ids": [
+     "dc13"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "31.6%",
+    "value": 31.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1614,
+    "claim_id": "dc16",
+    "group": 69,
+    "group_ids": [
+     "dc16"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "16.4%",
+    "value": 16.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1666,
+    "claim_id": "dc18",
+    "group": 71,
+    "group_ids": [
+     "dc18"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "9.3%",
+    "value": 9.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1762,
+    "claim_id": "dc19",
+    "group": 74,
+    "group_ids": [
+     "dc19"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "9.0%",
+    "value": 9.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 1818,
+    "claim_id": "dc20",
+    "group": 76,
+    "group_ids": [
+     "dc20"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "532",
+    "value": 532.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1835,
+    "claim_id": "dc21",
+    "group": 78,
+    "group_ids": [
+     "dc21"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "23",
+    "value": 23.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1978,
+    "claim_id": "kc1",
+    "group": 82,
+    "group_ids": [
+     "kc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "29",
+    "value": 29.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 1990,
+    "claim_id": "kc2",
+    "group": 84,
+    "group_ids": [
+     "kc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "79.3%",
+    "value": 79.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2006,
+    "claim_id": "kc3",
+    "group": 86,
+    "group_ids": [
+     "kc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "50.0%",
+    "value": 50.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2035,
+    "claim_id": "kc5",
+    "group": 88,
+    "group_ids": [
+     "kc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "6",
+    "value": 6.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2066,
+    "claim_id": "kc6",
+    "group": 90,
+    "group_ids": [
+     "kc6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "42.3",
+    "value": 42.3,
+    "kind": "number",
+    "decimals": 1,
+    "start": 2155,
+    "claim_id": "kc7",
+    "group": 93,
+    "group_ids": [
+     "kc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "48",
+    "value": 48.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2175,
+    "claim_id": "kc8",
+    "group": 95,
+    "group_ids": [
+     "kc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "47.9%",
+    "value": 47.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2196,
+    "claim_id": "kc9",
+    "group": 97,
+    "group_ids": [
+     "kc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "17.6%",
+    "value": 17.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2307,
+    "claim_id": "kc10",
+    "group": 100,
+    "group_ids": [
+     "kc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "85",
+    "value": 85.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2335,
+    "claim_id": "kc11",
+    "group": 102,
+    "group_ids": [
+     "kc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "66.7%",
+    "value": 66.7,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2363,
+    "claim_id": "kc18",
+    "group": 105,
+    "group_ids": [
+     "kc18"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "6",
+    "value": 6.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2397,
+    "claim_id": "kc19",
+    "group": 107,
+    "group_ids": [
+     "kc19"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "50.9%",
+    "value": 50.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2810,
+    "claim_id": "ic7",
+    "group": 112,
+    "group_ids": [
+     "ic7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "426",
+    "value": 426.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 2842,
+    "claim_id": "ic8",
+    "group": 114,
+    "group_ids": [
+     "ic8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "30.8%",
+    "value": 30.8,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2882,
+    "claim_id": "ic9",
+    "group": 116,
+    "group_ids": [
+     "ic9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "29.2%",
+    "value": 29.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 2970,
+    "claim_id": "ic11",
+    "group": 120,
+    "group_ids": [
+     "ic11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "483",
+    "value": 483.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3004,
+    "claim_id": "ic12",
+    "group": 122,
+    "group_ids": [
+     "ic12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "3.6%",
+    "value": 3.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3140,
+    "claim_id": "ic16",
+    "group": 126,
+    "group_ids": [
+     "ic16"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "417",
+    "value": 417.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3175,
+    "claim_id": "ic17",
+    "group": 128,
+    "group_ids": [
+     "ic17"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.26",
+    "value": 0.26,
+    "kind": "number",
+    "decimals": 2,
+    "start": 3246,
+    "claim_id": "mc1",
+    "group": 132,
+    "group_ids": [
+     "mc1"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "763",
+    "value": 763.0,
+    "kind": "number",
+    "decimals": 0,
+    "start": 3292,
+    "claim_id": "mc2",
+    "group": 134,
+    "group_ids": [
+     "mc2"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "0.08",
+    "value": 0.08,
+    "kind": "number",
+    "decimals": 2,
+    "start": 3336,
+    "claim_id": "mc3",
+    "group": 136,
+    "group_ids": [
+     "mc3"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "21.3%",
+    "value": 21.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3384,
+    "claim_id": "mc4",
+    "group": 138,
+    "group_ids": [
+     "mc4"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.3%",
+    "value": 18.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3400,
+    "claim_id": "mc5",
+    "group": 140,
+    "group_ids": [
+     "mc5"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "33.2%",
+    "value": 33.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3444,
+    "claim_id": "mc6",
+    "group": 142,
+    "group_ids": [
+     "mc6"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "43.9%",
+    "value": 43.9,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3655,
+    "claim_id": "mc7",
+    "group": 146,
+    "group_ids": [
+     "mc7"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "62.3%",
+    "value": 62.3,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3681,
+    "claim_id": "mc8",
+    "group": 148,
+    "group_ids": [
+     "mc8"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "68.1%",
+    "value": 68.1,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3748,
+    "claim_id": "mc9",
+    "group": 150,
+    "group_ids": [
+     "mc9"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "31.6%",
+    "value": 31.6,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3803,
+    "claim_id": "mc10",
+    "group": 153,
+    "group_ids": [
+     "mc10"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "16.4%",
+    "value": 16.4,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3823,
+    "claim_id": "mc11",
+    "group": 155,
+    "group_ids": [
+     "mc11"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "9.0%",
+    "value": 9.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 3988,
+    "claim_id": "mc12",
+    "group": 157,
+    "group_ids": [
+     "mc12"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "19.0%",
+    "value": 19.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 4054,
+    "claim_id": "mc14",
+    "group": 161,
+    "group_ids": [
+     "mc14"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "18.0%",
+    "value": 18.0,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 4086,
+    "claim_id": "mc15",
+    "group": 163,
+    "group_ids": [
+     "mc15"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "mention": {
+    "text": "29.2%",
+    "value": 29.2,
+    "kind": "percent",
+    "decimals": 1,
+    "start": 4135,
+    "claim_id": "mc13",
+    "group": 166,
+    "group_ids": [
+     "mc13"
+    ]
+   },
+   "status": "ok"
+  }
+ ],
+ "name_problems": [],
+ "venue_problems": [],
+ "marker_problems": [],
+ "player_problems": [],
+ "editor_retries": [],
+ "tool_calls": [
+  {
+   "call_id": "d1",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "CHI",
+    "side": "defense",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": -0.025903515872768342,
+    "n_plays": 310,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "run"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per run play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d2",
+   "node": "defense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "CHI",
+    "side": "defense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": -0.023825176617019918,
+    "n_plays": 550,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d3",
+   "node": "defense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "CHI",
+    "side": "defense",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 40.32258064516129,
+    "n_plays": 310,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "run"
+     },
+     "unit": "percent",
+     "definition": "Percent of run plays with EPA > 0, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d4",
+   "node": "defense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "CHI",
+    "side": "defense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 41.27272727272727,
+    "n_plays": 550,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "pass"
+     },
+     "unit": "percent",
+     "definition": "Percent of pass plays with EPA > 0, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d5",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "CHI",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6.709677419354839,
+    "n_plays": 310,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "play_kind": "run"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on run plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d6",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "CHI",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6.210909090909091,
+    "n_plays": 550,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "play_kind": "pass"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on pass plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d7",
+   "node": "defense_analyst",
+   "tool": "blitz_rate",
+   "args": {
+    "team": "CHI",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 31.636363636363633,
+    "n_plays": 550,
+    "query_meta": {
+     "tool": "blitz_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks faced with 5+ pass rushers (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d8",
+   "node": "defense_analyst",
+   "tool": "pressure_proxy_rate",
+   "args": {
+    "team": "CHI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 16.363636363636363,
+    "n_plays": 550,
+    "query_meta": {
+     "tool": "pressure_proxy_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Pressure proxy: percent of dropbacks with a sack or QB hit (defense). Not true pressure rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d9",
+   "node": "defense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "CHI",
+    "side": "defense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9.272727272727273,
+    "n_plays": 550,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "play_kind": "pass"
+     },
+     "unit": "percent",
+     "definition": "Percent of pass plays gaining 20+ yds (pass) or 10+ yds (run), allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d10",
+   "node": "defense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "CHI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 30.28571428571429,
+    "n_plays": 175,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d11",
+   "node": "defense_analyst",
+   "tool": "red_zone_td_rate",
+   "args": {
+    "team": "CHI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 54.54545454545454,
+    "n_plays": 44,
+    "query_meta": {
+     "tool": "red_zone_td_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of red-zone drives ending in a TD, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d12",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "CHI",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 4.430909090909091,
+    "n_plays": 550,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d13",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "DET",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6.264367816091954,
+    "n_plays": 957,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "play_kind": "all"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on all plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d14",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "CHI",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6.390697674418605,
+    "n_plays": 860,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "play_kind": "all"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on all plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d15",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "DET",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 4.354198473282443,
+    "n_plays": 655,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d16",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "DET",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 4.354198473282443,
+    "n_plays": 655,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d17",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "CHI",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9,
+    "n_plays": 860,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.02457434541851061,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d18",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "CHI",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9,
+    "n_plays": 860,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.02457434541851061,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d19",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "CHI",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9,
+    "n_plays": 860,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.02457434541851061,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d20",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "CHI",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9,
+    "n_plays": 860,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.02457434541851061,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d21",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "success_rate",
+    "team": "CHI",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 7,
+    "n_plays": 860,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "success_rate",
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "success_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 40.93023255813954,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d22",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "third_down_conversion_rate",
+    "team": "CHI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 1,
+    "n_plays": 175,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "third_down_conversion_rate",
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "rank",
+     "metric": "third_down_conversion_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [],
+     "rank_1_is": "best (lowest)",
+     "team_value": 30.28571428571429,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d23",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "red_zone_td_rate",
+    "team": "CHI",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 8,
+    "n_plays": 44,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "red_zone_td_rate",
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "rank",
+     "metric": "red_zone_td_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [],
+     "rank_1_is": "best (lowest)",
+     "team_value": 54.54545454545454,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d24",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "explosive_play_rate",
+    "team": "CHI",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 20,
+    "n_plays": 860,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "explosive_play_rate",
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "explosive_play_rate",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": 9.41860465116279,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d25",
+   "node": "defense_analyst",
+   "tool": "average_pass_rushers",
+   "args": {
+    "team": "CHI",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 4.430909090909091,
+    "n_plays": 550,
+    "query_meta": {
+     "tool": "average_pass_rushers",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "rushers",
+     "definition": "Mean pass rushers per dropback faced (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d26",
+   "node": "defense_analyst",
+   "tool": "average_box_defenders",
+   "args": {
+    "team": "DET",
+    "play_kind": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 6.264367816091954,
+    "n_plays": 957,
+    "query_meta": {
+     "tool": "average_box_defenders",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "play_kind": "all"
+     },
+     "unit": "defenders",
+     "definition": "Mean defenders in the box on all plays (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d27",
+   "node": "defense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "DET",
+    "side": "offense",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9.022556390977442,
+    "n_plays": 532,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "percent",
+     "definition": "Percent of pass plays gaining 20+ yds (pass) or 10+ yds (run), by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d28",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "CHI",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9,
+    "n_plays": 860,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.02457434541851061,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d29",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "CHI",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9,
+    "n_plays": 860,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.02457434541851061,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d30",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "CHI",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9,
+    "n_plays": 860,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.02457434541851061,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "d31",
+   "node": "defense_analyst",
+   "tool": "league_rank",
+   "args": {
+    "metric": "epa_per_play",
+    "team": "CHI",
+    "side": "defense",
+    "direction": "left",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9,
+    "n_plays": 860,
+    "query_meta": {
+     "tool": "league_rank",
+     "args": {
+      "metric": "epa_per_play",
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense",
+      "direction": "left"
+     },
+     "unit": "rank",
+     "metric": "epa_per_play",
+     "metric_args": {
+      "side": "defense"
+     },
+     "n_teams": 32,
+     "ignored_splits": [
+      "direction"
+     ],
+     "rank_1_is": "best (lowest)",
+     "team_value": -0.02457434541851061,
+     "tied": false,
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i1",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "CHI",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Buddy Johnson",
+      "player_id": "00-0036870",
+      "position": "LB",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Clark Phillips III",
+      "player_id": "00-0038568",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Elijah Hicks",
+      "player_id": "00-0037096",
+      "position": "S",
+      "status": "Out",
+      "injury": "Toe",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Kyler Gordon",
+      "player_id": "00-0038111",
+      "position": "CB",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Coby Bryant",
+      "player_id": "00-0038136",
+      "position": "S",
+      "status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "Limited Participation in Practice"
+     },
+     {
+      "player": "Dillon Thieneman",
+      "player_id": "00-0041538",
+      "position": "S",
+      "status": "Questionable",
+      "injury": "Concussion",
+      "practice_status": "Full Participation in Practice"
+     },
+     {
+      "player": "Zavier Scott",
+      "player_id": "00-0038440",
+      "position": "RB",
+      "status": "Questionable",
+      "injury": "Thumb",
+      "practice_status": "Full Participation in Practice"
+     }
+    ],
+    "n_plays": 7,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 16,
+     "weeks": [
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i2",
+   "node": "injury_analyst",
+   "tool": "injury_report",
+   "args": {
+    "team": "DET",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "Blake Miller",
+      "player_id": "00-0041439",
+      "position": "T",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Giovanni Manu",
+      "player_id": "00-0039362",
+      "position": "T",
+      "status": "Out",
+      "injury": "Achilles",
+      "practice_status": "Full Participation in Practice"
+     },
+     {
+      "player": "Thomas Harper",
+      "player_id": "00-0039660",
+      "position": "S",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Amon-Ra St. Brown",
+      "player_id": "00-0036963",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Ribs",
+      "practice_status": "Limited Participation in Practice"
+     },
+     {
+      "player": "Devin Cochran",
+      "player_id": "00-0037414",
+      "position": "T",
+      "status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "Limited Participation in Practice"
+     },
+     {
+      "player": "Isiah Pacheco",
+      "player_id": "00-0037197",
+      "position": "RB",
+      "status": "Questionable",
+      "injury": "Ankle",
+      "practice_status": "Limited Participation in Practice"
+     },
+     {
+      "player": "Trevor Nowaske",
+      "player_id": "00-0038660",
+      "position": "LB",
+      "status": "Questionable",
+      "injury": "Illness",
+      "practice_status": "Did Not Participate In Practice"
+     },
+     {
+      "player": "Tyler Lacy",
+      "player_id": "00-0038940",
+      "position": "DE",
+      "status": "Questionable",
+      "injury": "Shoulder",
+      "practice_status": "Limited Participation in Practice"
+     }
+    ],
+    "n_plays": 8,
+    "query_meta": {
+     "tool": "injury_report",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Game statuses on the latest injury report up to through_week.",
+     "report_week": 16,
+     "weeks": [
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i3",
+   "node": "injury_analyst",
+   "tool": "player_share",
+   "args": {
+    "team": "DET",
+    "player": "Amon-Ra St. Brown",
+    "kind": "target",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": null,
+   "error": "player 'Amon-Ra St. Brown' not found for DET; use usage_leaders to list players"
+  },
+  {
+   "call_id": "i4",
+   "node": "injury_analyst",
+   "tool": "player_share",
+   "args": {
+    "team": "DET",
+    "player": "Isiah Pacheco",
+    "kind": "rush",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 3.597122302158273,
+    "n_plays": 417,
+    "query_meta": {
+     "tool": "player_share",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Isiah Pacheco",
+      "kind": "rush"
+     },
+     "unit": "percent",
+     "definition": "I.Pacheco's percent of team rushs.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15,
+     "player": {
+      "id": "00-0037197",
+      "name": "I.Pacheco",
+      "full_name": "Isiah Pacheco",
+      "count": 15
+     }
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i5",
+   "node": "injury_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "CHI",
+    "kind": "rush",
+    "top_n": 5,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "D.Swift",
+      "full_name": "D'Andre Swift",
+      "player_id": "00-0036275",
+      "count": 217,
+      "share": 50.93896713615023
+     },
+     {
+      "player": "K.Monangai",
+      "full_name": "Kyle Monangai",
+      "player_id": "00-0040236",
+      "count": 131,
+      "share": 30.751173708920188
+     },
+     {
+      "player": "R.Johnson",
+      "full_name": "Roschon Johnson",
+      "player_id": "00-0039021",
+      "count": 29,
+      "share": 6.807511737089202
+     },
+     {
+      "player": "S.Ahmed",
+      "full_name": "Salvon Ahmed",
+      "player_id": "00-0036020",
+      "count": 18,
+      "share": 4.225352112676056
+     },
+     {
+      "player": "C.Williams",
+      "full_name": "Caleb Williams",
+      "player_id": "00-0039918",
+      "count": 14,
+      "share": 3.2863849765258215
+     }
+    ],
+    "n_plays": 426,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "rush",
+      "top_n": 5
+     },
+     "unit": "players",
+     "definition": "Top 5 players by team rushs.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i6",
+   "node": "injury_analyst",
+   "tool": "player_share",
+   "args": {
+    "team": "CHI",
+    "player": "Zavier Scott",
+    "kind": "rush",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": null,
+   "error": "player 'Zavier Scott' not found for CHI; use usage_leaders to list players"
+  },
+  {
+   "call_id": "i7",
+   "node": "injury_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "DET",
+    "kind": "target",
+    "top_n": 5,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "A.St. Brown",
+      "full_name": "Amon-Ra St. Brown",
+      "player_id": "00-0036963",
+      "count": 141,
+      "share": 29.19254658385093
+     },
+     {
+      "player": "J.Williams",
+      "full_name": "Jameson Williams",
+      "player_id": "00-0037240",
+      "count": 92,
+      "share": 19.047619047619047
+     },
+     {
+      "player": "S.LaPorta",
+      "full_name": "Sam LaPorta",
+      "player_id": "00-0039065",
+      "count": 87,
+      "share": 18.012422360248447
+     },
+     {
+      "player": "J.Gibbs",
+      "full_name": "Jahmyr Gibbs",
+      "player_id": "00-0039139",
+      "count": 78,
+      "share": 16.149068322981368
+     },
+     {
+      "player": "I.TeSlaa",
+      "full_name": "Isaac TeSlaa",
+      "player_id": "00-0040669",
+      "count": 36,
+      "share": 7.453416149068323
+     }
+    ],
+    "n_plays": 483,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "target",
+      "top_n": 5
+     },
+     "unit": "players",
+     "definition": "Top 5 players by team targets.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i8",
+   "node": "injury_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "CHI",
+    "kind": "target",
+    "top_n": 5,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "L.Burden",
+      "full_name": "Luther Burden III",
+      "player_id": "00-0040735",
+      "count": 99,
+      "share": 21.29032258064516
+     },
+     {
+      "player": "R.Odunze",
+      "full_name": "Rome Odunze",
+      "player_id": "00-0039919",
+      "count": 85,
+      "share": 18.27956989247312
+     },
+     {
+      "player": "K.Raymond",
+      "full_name": "Kalif Raymond",
+      "player_id": "00-0032464",
+      "count": 70,
+      "share": 15.053763440860216
+     },
+     {
+      "player": "C.Loveland",
+      "full_name": "Colston Loveland",
+      "player_id": "00-0040126",
+      "count": 66,
+      "share": 14.193548387096774
+     },
+     {
+      "player": "D.Swift",
+      "full_name": "D'Andre Swift",
+      "player_id": "00-0036275",
+      "count": 47,
+      "share": 10.10752688172043
+     }
+    ],
+    "n_plays": 465,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "target",
+      "top_n": 5
+     },
+     "unit": "players",
+     "definition": "Top 5 players by team targets.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "i9",
+   "node": "injury_analyst",
+   "tool": "snap_share",
+   "args": {
+    "team": "DET",
+    "player": "Isiah Pacheco",
+    "last_n_weeks": 4,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 42.0,
+    "n_plays": 1,
+    "query_meta": {
+     "tool": "snap_share",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "player": "Isiah Pacheco",
+      "last_n_weeks": 4
+     },
+     "unit": "percent",
+     "definition": "Isiah Pacheco's mean snap share per game, weeks 13-16.",
+     "weeks": [
+      14
+     ],
+     "n_games": 1
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o1",
+   "node": "offense_analyst",
+   "tool": "pass_rate_over_expected",
+   "args": {
+    "team": "CHI",
+    "early_downs_only": true,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.2631117695964492,
+    "n_plays": 763,
+    "query_meta": {
+     "tool": "pass_rate_over_expected",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "early_downs_only": true
+     },
+     "unit": "percentage_points",
+     "definition": "Mean pass_oe (early downs).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o2",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "CHI",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.07821552590048823,
+    "n_plays": 570,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o3",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "CHI",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.006800287888955867,
+    "n_plays": 426,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "run"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per run play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o4",
+   "node": "offense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "CHI",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 48.421052631578945,
+    "n_plays": 570,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "percent",
+     "definition": "Percent of pass plays with EPA > 0, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o5",
+   "node": "offense_analyst",
+   "tool": "success_rate",
+   "args": {
+    "team": "CHI",
+    "play_kind": "run",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 41.54929577464789,
+    "n_plays": 426,
+    "query_meta": {
+     "tool": "success_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "run"
+     },
+     "unit": "percent",
+     "definition": "Percent of run plays with EPA > 0, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o6",
+   "node": "offense_analyst",
+   "tool": "average_depth_of_target",
+   "args": {
+    "team": "CHI",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 8.12375249500998,
+    "n_plays": 501,
+    "query_meta": {
+     "tool": "average_depth_of_target",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "yards",
+     "definition": "Mean air yards per pass attempt.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o7",
+   "node": "offense_analyst",
+   "tool": "usage_leaders",
+   "args": {
+    "team": "CHI",
+    "kind": "target",
+    "top_n": 5,
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "L.Burden",
+      "full_name": "Luther Burden III",
+      "player_id": "00-0040735",
+      "count": 99,
+      "share": 21.29032258064516
+     },
+     {
+      "player": "R.Odunze",
+      "full_name": "Rome Odunze",
+      "player_id": "00-0039919",
+      "count": 85,
+      "share": 18.27956989247312
+     },
+     {
+      "player": "K.Raymond",
+      "full_name": "Kalif Raymond",
+      "player_id": "00-0032464",
+      "count": 70,
+      "share": 15.053763440860216
+     },
+     {
+      "player": "C.Loveland",
+      "full_name": "Colston Loveland",
+      "player_id": "00-0040126",
+      "count": 66,
+      "share": 14.193548387096774
+     },
+     {
+      "player": "D.Swift",
+      "full_name": "D'Andre Swift",
+      "player_id": "00-0036275",
+      "count": 47,
+      "share": 10.10752688172043
+     }
+    ],
+    "n_plays": 465,
+    "query_meta": {
+     "tool": "usage_leaders",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "target",
+      "top_n": 5
+     },
+     "unit": "players",
+     "definition": "Top 5 players by team targets.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o8",
+   "node": "offense_analyst",
+   "tool": "explosive_play_rate",
+   "args": {
+    "team": "CHI",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 9.649122807017543,
+    "n_plays": 570,
+    "query_meta": {
+     "tool": "explosive_play_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "percent",
+     "definition": "Percent of pass plays gaining 20+ yds (pass) or 10+ yds (run), by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o9",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "CHI",
+    "feature": "play_action",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 33.1578947368421,
+    "n_plays": 570,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "play_action"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks with play action (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o10",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "CHI",
+    "feature": "motion",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 52.911646586345384,
+    "n_plays": 996,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "motion"
+     },
+     "unit": "percent",
+     "definition": "Percent of scrimmage plays with motion (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o11",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "CHI",
+    "feature": "screen",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 10.526315789473683,
+    "n_plays": 570,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "screen"
+     },
+     "unit": "percent",
+     "definition": "Percent of dropbacks with screen (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o12",
+   "node": "offense_analyst",
+   "tool": "ftn_play_rate",
+   "args": {
+    "team": "CHI",
+    "feature": "rpo",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 4.518072289156627,
+    "n_plays": 996,
+    "query_meta": {
+     "tool": "ftn_play_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "feature": "rpo"
+     },
+     "unit": "percent",
+     "definition": "Percent of scrimmage plays with rpo (FTN charting).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o13",
+   "node": "offense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "CHI",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 43.90243902439025,
+    "n_plays": 205,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o14",
+   "node": "offense_analyst",
+   "tool": "red_zone_td_rate",
+   "args": {
+    "team": "CHI",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 62.264150943396224,
+    "n_plays": 53,
+    "query_meta": {
+     "tool": "red_zone_td_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense"
+     },
+     "unit": "percent",
+     "definition": "Percent of red-zone drives ending in a TD, by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o15",
+   "node": "offense_analyst",
+   "tool": "third_down_conversion_rate",
+   "args": {
+    "team": "DET",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 41.29353233830846,
+    "n_plays": 201,
+    "query_meta": {
+     "tool": "third_down_conversion_rate",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of third-down plays converted, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o16",
+   "node": "offense_analyst",
+   "tool": "red_zone_td_rate",
+   "args": {
+    "team": "DET",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 68.08510638297872,
+    "n_plays": 47,
+    "query_meta": {
+     "tool": "red_zone_td_rate",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "side": "defense"
+     },
+     "unit": "percent",
+     "definition": "Percent of red-zone drives ending in a TD, allowed by the defense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "o17",
+   "node": "offense_analyst",
+   "tool": "epa_per_play",
+   "args": {
+    "team": "DET",
+    "play_kind": "pass",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.1733963269694257,
+    "n_plays": 532,
+    "query_meta": {
+     "tool": "epa_per_play",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "side": "offense",
+      "play_kind": "pass"
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per pass play by the offense.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k1",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "CHI",
+    "distance": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 79.3103448275862,
+    "n_plays": 29,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "distance": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (all yards).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k2",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "CHI",
+    "distance": "50_plus",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 50.0,
+    "n_plays": 6,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "distance": "50_plus"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (50 plus yards).",
+     "weeks": [
+      2,
+      6,
+      7,
+      15
+     ],
+     "n_games": 4
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k3",
+   "node": "special_teams_analyst",
+   "tool": "kicker_summary",
+   "args": {
+    "team": "CHI",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "C.Santos",
+      "full_name": "Cairo Santos",
+      "fg_attempts": 29,
+      "fg_made": 23,
+      "longest_made": 58.0,
+      "xp_attempts": 47,
+      "xp_made": 45,
+      "first_week": 1,
+      "last_week": 16
+     }
+    ],
+    "n_plays": 29,
+    "query_meta": {
+     "tool": "kicker_summary",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Field goals and extra points by kicker.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k4",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "CHI",
+    "stat": "net_average",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 42.3125,
+    "n_plays": 48,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "stat": "net_average"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting net average.",
+     "weeks": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k5",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "CHI",
+    "stat": "inside_20_rate",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 47.91666666666667,
+    "n_plays": 48,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "stat": "inside_20_rate"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting inside 20 rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k6",
+   "node": "special_teams_analyst",
+   "tool": "kickoff_touchback_rate",
+   "args": {
+    "team": "CHI",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 17.647058823529413,
+    "n_plays": 85,
+    "query_meta": {
+     "tool": "kickoff_touchback_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "percent",
+     "definition": "Percent of kickoffs that are touchbacks.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k7",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "CHI",
+    "kind": "kickoff",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 24.333333333333332,
+    "n_plays": 51,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "kickoff",
+      "side": "offense"
+     },
+     "unit": "yards",
+     "definition": "Yards per kickoff return, by the return unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k8",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "CHI",
+    "kind": "punt",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 5.976744186046512,
+    "n_plays": 43,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "punt",
+      "side": "offense"
+     },
+     "unit": "yards",
+     "definition": "Yards per punt return, by the return unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k9",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "CHI",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.08655278124669398,
+    "n_plays": 396,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k10",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "DET",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.059476882238127804,
+    "n_plays": 408,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k11",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "DET",
+    "distance": "50_plus",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 66.66666666666666,
+    "n_plays": 6,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "distance": "50_plus"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (50 plus yards).",
+     "weeks": [
+      4,
+      11,
+      13,
+      14,
+      15
+     ],
+     "n_games": 5
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k12",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "DET",
+    "kind": "punt",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 2.1621621621621623,
+    "n_plays": 37,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "punt",
+      "side": "defense"
+     },
+     "unit": "yards",
+     "definition": "Yards per punt return, allowed by the coverage unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k13",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "CHI",
+    "distance": "all",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 79.3103448275862,
+    "n_plays": 29,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "distance": "all"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (all yards).",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k14",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "CHI",
+    "distance": "50_plus",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 50.0,
+    "n_plays": 6,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "distance": "50_plus"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (50 plus yards).",
+     "weeks": [
+      2,
+      6,
+      7,
+      15
+     ],
+     "n_games": 4
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k15",
+   "node": "special_teams_analyst",
+   "tool": "kicker_summary",
+   "args": {
+    "team": "CHI",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": [
+     {
+      "player": "C.Santos",
+      "full_name": "Cairo Santos",
+      "fg_attempts": 29,
+      "fg_made": 23,
+      "longest_made": 58.0,
+      "xp_attempts": 47,
+      "xp_made": 45,
+      "first_week": 1,
+      "last_week": 16
+     }
+    ],
+    "n_plays": 29,
+    "query_meta": {
+     "tool": "kicker_summary",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "players",
+     "definition": "Field goals and extra points by kicker.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k16",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "CHI",
+    "stat": "net_average",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 42.3125,
+    "n_plays": 48,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "stat": "net_average"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting net average.",
+     "weeks": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k17",
+   "node": "special_teams_analyst",
+   "tool": "punting",
+   "args": {
+    "team": "CHI",
+    "stat": "inside_20_rate",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 47.91666666666667,
+    "n_plays": 48,
+    "query_meta": {
+     "tool": "punting",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "stat": "inside_20_rate"
+     },
+     "unit": "yards_or_percent",
+     "definition": "Punting inside 20 rate.",
+     "weeks": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k18",
+   "node": "special_teams_analyst",
+   "tool": "kickoff_touchback_rate",
+   "args": {
+    "team": "CHI",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 17.647058823529413,
+    "n_plays": 85,
+    "query_meta": {
+     "tool": "kickoff_touchback_rate",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "percent",
+     "definition": "Percent of kickoffs that are touchbacks.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k19",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "CHI",
+    "kind": "kickoff",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 24.333333333333332,
+    "n_plays": 51,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "kickoff",
+      "side": "offense"
+     },
+     "unit": "yards",
+     "definition": "Yards per kickoff return, by the return unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k20",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "CHI",
+    "kind": "punt",
+    "side": "offense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 5.976744186046512,
+    "n_plays": 43,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "punt",
+      "side": "offense"
+     },
+     "unit": "yards",
+     "definition": "Yards per punt return, by the return unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k21",
+   "node": "special_teams_analyst",
+   "tool": "return_average",
+   "args": {
+    "team": "DET",
+    "kind": "punt",
+    "side": "defense",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 2.1621621621621623,
+    "n_plays": 37,
+    "query_meta": {
+     "tool": "return_average",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "kind": "punt",
+      "side": "defense"
+     },
+     "unit": "yards",
+     "definition": "Yards per punt return, allowed by the coverage unit.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 14
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k22",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "CHI",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.08655278124669398,
+    "n_plays": 396,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "CHI",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k23",
+   "node": "special_teams_analyst",
+   "tool": "special_teams_epa",
+   "args": {
+    "team": "DET",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 0.059476882238127804,
+    "n_plays": 408,
+    "query_meta": {
+     "tool": "special_teams_epa",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16
+     },
+     "unit": "epa_per_play",
+     "definition": "Mean EPA per special-teams play, from the team's side.",
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "n_games": 15
+    }
+   },
+   "error": null
+  },
+  {
+   "call_id": "k24",
+   "node": "special_teams_analyst",
+   "tool": "field_goal_rate",
+   "args": {
+    "team": "DET",
+    "distance": "50_plus",
+    "season": 2026,
+    "through_week": 16
+   },
+   "result": {
+    "value": 66.66666666666666,
+    "n_plays": 6,
+    "query_meta": {
+     "tool": "field_goal_rate",
+     "args": {
+      "team": "DET",
+      "season": 2026,
+      "through_week": 16,
+      "distance": "50_plus"
+     },
+     "unit": "percent",
+     "definition": "Percent of field goal attempts made (50 plus yards).",
+     "weeks": [
+      4,
+      11,
+      13,
+      14,
+      15
+     ],
+     "n_games": 5
+    }
+   },
+   "error": null
+  }
+ ],
+ "usage": [
+  {
+   "node": "planner",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 790,
+   "cache_read_input_tokens": 540,
+   "cache_creation_input_tokens": 172,
+   "latency_s": 4.774421687005088
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1494,
+   "cache_read_input_tokens": 6047,
+   "cache_creation_input_tokens": 437,
+   "latency_s": 5.655412622989388
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 576,
+   "cache_read_input_tokens": 6484,
+   "cache_creation_input_tokens": 3793,
+   "latency_s": 3.4974450189911295
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 202,
+   "cache_read_input_tokens": 10277,
+   "cache_creation_input_tokens": 905,
+   "latency_s": 1.9689604660088662
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 152,
+   "cache_read_input_tokens": 11182,
+   "cache_creation_input_tokens": 353,
+   "latency_s": 1.6577658060123213
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 841,
+   "cache_read_input_tokens": 11535,
+   "cache_creation_input_tokens": 303,
+   "latency_s": 3.5731167440244462
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 359,
+   "cache_read_input_tokens": 11838,
+   "cache_creation_input_tokens": 2181,
+   "latency_s": 2.9600684930046555
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 152,
+   "cache_read_input_tokens": 14019,
+   "cache_creation_input_tokens": 511,
+   "latency_s": 1.5338510760047939
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 151,
+   "cache_read_input_tokens": 14530,
+   "cache_creation_input_tokens": 305,
+   "latency_s": 1.7249871059902944
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 162,
+   "cache_read_input_tokens": 14835,
+   "cache_creation_input_tokens": 304,
+   "latency_s": 1.6076884260110091
+  },
+  {
+   "node": "defense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4881,
+   "cache_read_input_tokens": 15139,
+   "cache_creation_input_tokens": 315,
+   "latency_s": 20.823654921987327
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 125,
+   "cache_read_input_tokens": 3058,
+   "cache_creation_input_tokens": 511,
+   "latency_s": 1.0074762800068129
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 591,
+   "cache_read_input_tokens": 3569,
+   "cache_creation_input_tokens": 1388,
+   "latency_s": 2.4390372979978565
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 486,
+   "cache_read_input_tokens": 4957,
+   "cache_creation_input_tokens": 1324,
+   "latency_s": 2.0839436879905406
+  },
+  {
+   "node": "injury_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 3820,
+   "cache_read_input_tokens": 6281,
+   "cache_creation_input_tokens": 1400,
+   "latency_s": 14.315649986005155
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1504,
+   "cache_read_input_tokens": 7567,
+   "cache_creation_input_tokens": 410,
+   "latency_s": 5.064904736995231
+  },
+  {
+   "node": "offense_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4175,
+   "cache_read_input_tokens": 7977,
+   "cache_creation_input_tokens": 4284,
+   "latency_s": 15.774350697989576
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1022,
+   "cache_read_input_tokens": 4478,
+   "cache_creation_input_tokens": 370,
+   "latency_s": 3.731288436014438
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 4615,
+   "cache_read_input_tokens": 4848,
+   "cache_creation_input_tokens": 2756,
+   "latency_s": 17.740776018996257
+  },
+  {
+   "node": "matchup_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 4066,
+   "cache_read_input_tokens": 6522,
+   "cache_creation_input_tokens": 5147,
+   "latency_s": 15.920191956014605
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 1039,
+   "cache_read_input_tokens": 4478,
+   "cache_creation_input_tokens": 1711,
+   "latency_s": 3.724743450002279
+  },
+  {
+   "node": "special_teams_analyst",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 2,
+   "output_tokens": 2906,
+   "cache_read_input_tokens": 6189,
+   "cache_creation_input_tokens": 2773,
+   "latency_s": 10.443183752999175
+  },
+  {
+   "node": "editor",
+   "model": "claude-haiku-5-5",
+   "input_tokens": 4,
+   "output_tokens": 7680,
+   "cache_read_input_tokens": 770,
+   "cache_creation_input_tokens": 6037,
+   "latency_s": 27.808485279005254
+  }
+ ],
+ "cost_usd": {
+  "total": 0.027383,
+  "by_node": [
+   {
+    "node": "planner",
+    "cost_usd": 0.000422
+   },
+   {
+    "node": "defense_analyst",
+    "cost_usd": 0.006822
+   },
+   {
+    "node": "injury_analyst",
+    "cost_usd": 0.003269
+   },
+   {
+    "node": "offense_analyst",
+    "cost_usd": 0.003582
+   },
+   {
+    "node": "special_teams_analyst",
+    "cost_usd": 0.005943
+   },
+   {
+    "node": "matchup_analyst",
+    "cost_usd": 0.002742
+   },
+   {
+    "node": "editor",
+    "cost_usd": 0.004603
+   }
+  ]
+ }
+}
